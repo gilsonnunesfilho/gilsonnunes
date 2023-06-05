@@ -11,8 +11,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang='en'>
-      <body className=''>{children}</body>
+    <html lang="en">
+      <body className="bg-white text-black dark:bg-black dark:text-white">
+        {children}
+      </body>
     </html>
   )
 }
