@@ -60,12 +60,12 @@ export function QuickAccess() {
       asChild
       onValueChange={setCurrentOpen}
       delayDuration={0}>
-      <motion.nav className="rounded-3xl bg-black text-white dark:bg-white dark:text-black">
-        <NavigationMenuList>
+      <motion.nav className="grid w-full place-content-center">
+        <NavigationMenuList className="rounded-3xl bg-black text-white dark:bg-white dark:text-black">
           <NavigationMenuItem
             value="quickAccess"
-            className="grid justify-items-center">
-            <NavigationMenuTrigger className="flex items-center p-2">
+            className="flex max-lg:flex-col-reverse lg:flex-col">
+            <NavigationMenuTrigger className="mx-auto flex p-2">
               <Image
                 src={AVATAR}
                 width={160}
@@ -92,7 +92,7 @@ export function QuickAccess() {
               {currentOpen === 'quickAccess' && (
                 <NavigationMenuContent forceMount>
                   <motion.div
-                    className="relative grid place-content-center overflow-hidden"
+                    className="relative grid overflow-hidden"
                     variants={{
                       hidden: { width: 0, height: 0 },
                       visible: {
@@ -107,7 +107,7 @@ export function QuickAccess() {
                     initial="hidden"
                     animate="visible"
                     exit="hidden">
-                    <ul className="grid w-[30rem] grid-cols-3 grid-rows-2 gap-2 p-4">
+                    <ul className="grid w-[min(100vw_-_2.5rem,_25.5rem)] grid-cols-[repeat(auto-fit,_minmax(7.5rem,_1fr))] gap-2 p-4">
                       {quickAccessLinks.map(
                         ({ label, href, shortcut, icon: Icon }) => (
                           <motion.li
@@ -139,14 +139,14 @@ export function QuickAccess() {
                         ),
                       )}
                     </ul>
-                    <div className="flex items-center justify-center gap-2 pb-3">
+                    {/* <div className="flex items-center justify-center gap-2 pb-3">
                       <StarFour weight="bold" />
-                      <span>Avaliable to work</span>
+                      <span>Available to work</span>
                       <span>•</span>
                       <span>
                         {today.getMonth()} / {today.getFullYear()}
                       </span>
-                    </div>
+                    </div> */}
                   </motion.div>
                 </NavigationMenuContent>
               )}
