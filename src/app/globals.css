@@ -1,3 +1,14 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+a,
+button,
+input,
+textarea,
+select,
+label,
+optgroup,
+option {
+  -webkit-tap-highlight-color: transparent;
+}

@@ -1,15 +1,57 @@
+import { clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
+import Link from 'next/link'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
+
+const cards = items.map((level, i) => {
+  return {
+    level,
+    client: clients[i % clients.length],
+  }
+})
 
 export function PortfolioGrid() {
   return (
     <section className="mx-auto max-w-screen-2xl">
+      {/* <pre>{JSON.stringify(cards, null, 2)}</pre> */}
       <Tiles22>
-        {items.map((n, i) => {
+        {cards.map(({ level, client }, i) => {
           const contrast = i % 23
           const safeContrast = (contrast % 5) + 1
-          return <Tile key={i + 1} level={n} contrast={safeContrast} />
+          return (
+            <Tile key={i + 1} level={level} contrast={safeContrast}>
+              <Link
+                href={`/works/${client.slug}`}
+                style={
+                  {
+                    borderRadius: 'inherit',
+                    '--bg-light': client.themes.light.background,
+                    '--fg-light': client.themes.light.foreground,
+                    '--accent-light': client.themes.light.accent,
+                    '--bg-dark': client.themes.dark.background,
+                    '--fg-dark': client.themes.dark.foreground,
+                    '--accent-dark': client.themes.dark.accent,
+                  } as CSSWithVars
+                }
+                className="absolute inset-0 flex flex-col overflow-hidden bg-[--bg-light] text-[--fg-light] dark:bg-[--bg-dark] dark:text-[--fg-dark]">
+                <header className="p-4">
+                  <h3 className="text-xs font-bold">{client.name}</h3>
+                </header>
+                <div className="flex flex-1 items-end justify-end p-4">
+                  <div
+                    style={
+                      {
+                        '--accent-light': client.themes.light.accent,
+                        '--accent-dark': client.themes.dark.accent,
+                      } as CSSWithVars
+                    }
+                    className="h-6 w-6 rounded-full bg-[--accent-light] dark:bg-[--accent-dark]"
+                  />
+                </div>
+              </Link>
+            </Tile>
+          )
         })}
       </Tiles22>
     </section>
@@ -37,6 +79,23 @@ export function Tile({ className, level, contrast, ...props }: TileProps) {
         return (className = 'col-[span_3] row-[span_3]')
     }
   }
+
+  function getLevelMd() {
+    let className: string
+    switch (level) {
+      case 1:
+        return (className = 'md:col-[span_2] md:row-[span_1]')
+      case 2:
+        return (className = 'md:col-[span_4] md:row-[span_1]')
+      case 3:
+        return (className = 'md:col-[span_4] md:row-[span_2]')
+      case 4:
+        return (className = 'md:col-[span_4] md:row-[span_3]')
+      case 5:
+        return (className = 'md:col-[span_6] md:row-[span_3]')
+    }
+  }
+
   function getLevelLg() {
     let className: string
     switch (level) {
@@ -88,10 +147,11 @@ export function Tile({ className, level, contrast, ...props }: TileProps) {
   return (
     <div
       className={cn(
-        'grid min-h-[4rem] place-content-center rounded-lg',
+        'relative min-h-[4rem] rounded-lg',
         getContrastLight(),
         getContrastDark(),
         getLevelBase(),
+        getLevelMd(),
         getLevelLg(),
         className,
       )}
@@ -107,8 +167,9 @@ export function Tiles({ className, ...props }: TilesProps) {
     <div
       className={cn(
         'grid grid-flow-dense p-5',
-        'gap-2 lg:gap-5',
+        'gap-1.5 md:gap-2 lg:gap-2.5',
         'grid-cols-[repeat(5,_1fr)]',
+        'md:grid-cols-[repeat(12,_1fr)]',
         'lg:grid-cols-[repeat(10,_1fr)] lg:grid-rows-[repeat(12,_1fr)]',
         className,
       )}

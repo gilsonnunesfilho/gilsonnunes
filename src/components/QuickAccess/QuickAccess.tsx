@@ -6,7 +6,6 @@ import {
   IdentificationCard,
   CursorClick,
   Shapes,
-  StarFour,
   FileText,
   Users,
 } from '@/components/Icon'
@@ -65,7 +64,7 @@ export function QuickAccess() {
           <NavigationMenuItem
             value="quickAccess"
             className="flex max-lg:flex-col-reverse lg:flex-col">
-            <NavigationMenuTrigger className="mx-auto flex p-2">
+            <NavigationMenuTrigger className="pointer-events-auto mx-auto flex p-2">
               <Image
                 src={AVATAR}
                 width={160}
@@ -96,7 +95,7 @@ export function QuickAccess() {
               {currentOpen === 'quickAccess' && (
                 <NavigationMenuContent forceMount>
                   <motion.div
-                    className="relative grid overflow-hidden"
+                    className="pointer-events-auto relative grid overflow-hidden"
                     variants={{
                       hidden: { width: 0, height: 0 },
                       visible: {
