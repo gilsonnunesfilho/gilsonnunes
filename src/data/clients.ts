@@ -3,14 +3,14 @@ export type Client = {
   name: string
   themes: {
     light: {
-      background: string
-      foreground: string
-      accent: string
+      background?: string
+      foreground?: string
+      accent?: string
     }
     dark: {
-      background: string
-      foreground: string
-      accent: string
+      background?: string
+      foreground?: string
+      accent?: string
     }
   }
 }
@@ -163,22 +163,6 @@ export const clients = [
     },
   },
   {
-    slug: 'sinalvida',
-    name: 'Sinalvida',
-    themes: {
-      light: {
-        accent: '#FDCA2B',
-        background: '#FDCA2B',
-        foreground: '#000000',
-      },
-      dark: {
-        accent: '#FDCA2B',
-        background: '#121212',
-        foreground: '#FDCA2B',
-      },
-    },
-  },
-  {
     slug: 'portland-construcoes',
     name: 'Portland Construções',
     themes: {
@@ -287,6 +271,118 @@ export const clients = [
         accent: '#E54D2E',
         background: '#181925',
         foreground: '#F9F8F9',
+      },
+    },
+  },
+  {
+    slug: 'papa-capim',
+    name: 'Papa Capim',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: 'parraxaxa',
+    name: 'Parraxaxá',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: '1',
+    name: '',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: '2',
+    name: '',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: '3',
+    name: '',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: '4',
+    name: '',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+    },
+  },
+  {
+    slug: '5',
+    name: '',
+    themes: {
+      light: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
+      },
+      dark: {
+        accent: undefined,
+        background: undefined,
+        foreground: undefined,
       },
     },
   },

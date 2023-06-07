@@ -1,36 +1,67 @@
 'use client'
 
 import { clients } from '@/data/clients'
+import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
 export default function Page({ params }: { params: { slug: string } }) {
   const router = useRouter()
   const client = clients.find((client) => client.slug === params.slug)
 
-  return (
-    <div
-      style={{
-        backgroundColor: client?.themes.light.background,
-        color: client?.themes.light.foreground,
-      }}
-      className="fixed inset-10 z-10 grid place-content-center rounded-3xl">
-      <button onClick={() => router.back()}>Close</button>
-      <div className="text-center">
-        <h1 className="text-4xl font-bold">{client?.name}</h1>
-      </div>
+  function handleBack() {
+    router.back()
+  }
 
-      <div className="flex justify-between gap-4">
-        {Number(params.slug) > 0 && (
-          <button
-            onClick={() => router.push(`/works/${Number(params.slug) - 1}`)}>
-            Prev
-          </button>
-        )}
+  function handleKeyPress(event: KeyboardEvent) {
+    if (event.key === 'Escape') {
+      handleBack()
+    }
+  }
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyPress)
+
+    return () => {
+      document.removeEventListener('keydown', handleKeyPress)
+    }
+  }, [])
+
+  return (
+    <motion.div
+      layoutId={params.slug}
+      transition={{ duration: 1 }}
+      onLayoutAnimationStart={() => {
+        console.log('inicio modal')
+      }}
+      onLayoutAnimationComplete={() => {
+        console.log('fim modal')
+      }}
+      style={
+        {
+          '--bg-light': client?.themes.light.background,
+          '--fg-light': client?.themes.light.foreground,
+          '--accent-light': client?.themes.light.accent,
+          '--bg-dark': client?.themes.dark.background,
+          '--fg-dark': client?.themes.dark.foreground,
+          '--accent-dark': client?.themes.dark.accent,
+        } as CSSWithVars
+      }
+      className="fixed inset-10 z-10 rounded-3xl bg-[--bg-light] text-[--fg-light] dark:bg-[--bg-dark] dark:text-[--fg-dark]">
+      <div className="p-4">
+        <header className="">
+          <motion.h1
+            layoutId={client?.slug + '_heading'}
+            className="text-4xl font-bold leading-normal">
+            {client?.name}
+          </motion.h1>
+        </header>
         <button
-          onClick={() => router.push(`/works/${Number(params.slug) + 1}`)}>
-          Next
+          className="rounded bg-[--accent-light] px-4 py-2 text-sm font-semibold text-white dark:bg-[--accent-dark] dark:text-black"
+          onClick={handleBack}>
+          Close
         </button>
       </div>
-    </div>
+    </motion.div>
   )
 }
