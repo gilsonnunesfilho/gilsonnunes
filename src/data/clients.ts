@@ -16,9 +16,10 @@ export const clientSchema = z.object({
   themes: themeSchema.optional(),
 })
 
-export type Client = z.infer<typeof clientSchema>
+export const clientsSchema = clientSchema.array()
 
-export type Clients = Readonly<Client[]>
+export type Client = z.infer<typeof clientSchema>
+export type Clients = z.infer<typeof clientsSchema>
 
 export const clients = [
   {
@@ -341,6 +342,6 @@ export const clients = [
   //     },
   //   },
   // },
-] as const satisfies Clients
+] as const satisfies Readonly<Clients>
 
 export type ClientSlug = (typeof clients)[number]['slug']
