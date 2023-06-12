@@ -1,18 +1,22 @@
-type ThemeNames = 'light' | 'dark'
+import { z } from 'zod'
 
-type ThemeProperties = {
-  accent: string
-  background: string
-  foreground: string
-}
+export const themeNamesSchema = z.enum(['light', 'dark'])
 
-type Theme = Record<ThemeNames, ThemeProperties>
+export const themePropertiesSchema = z.object({
+  accent: z.string(),
+  background: z.string(),
+  foreground: z.string(),
+})
 
-export type Client = {
-  slug: string
-  name: string
-  themes?: Partial<Theme>
-}
+export const themeSchema = z.record(themeNamesSchema, themePropertiesSchema)
+
+export const clientSchema = z.object({
+  slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+  name: z.string(),
+  themes: themeSchema.optional(),
+})
+
+export type Client = z.infer<typeof clientSchema>
 
 export type Clients = Readonly<Client[]>
 

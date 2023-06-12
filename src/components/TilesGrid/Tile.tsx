@@ -2,7 +2,7 @@
 
 import * as Card from '@/components/Card'
 import { XCircle } from '@/components/Icon'
-import { clients } from '@/data/clients'
+import { clientSchema, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import * as Dialog from '@radix-ui/react-dialog'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -28,6 +28,8 @@ export function Tile({
   const [isEntering, setIsEntering] = useState(false)
   const [isLeaving, setIsLeaving] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
+
+  const { name, slug } = clientSchema.parse(client)
 
   function getLevelBase() {
     switch (level) {
@@ -102,7 +104,7 @@ export function Tile({
           )}
           {...props}>
           <motion.div
-            layoutId={client.slug}
+            layoutId={slug}
             layoutRoot
             transition={{
               type: 'spring',
@@ -115,13 +117,13 @@ export function Tile({
             onLayoutAnimationComplete={() => setIsLeaving(false)}
             className="h-full w-full">
             <Card.Root asChild>
-              <motion.div layoutId={'root' + client.slug}>
+              <motion.div layoutId={'root' + slug}>
                 <Card.Header client={client} contrast={contrast} asChild>
                   <motion.header
-                    layoutId={'header' + client.slug}
+                    layoutId={'header' + slug}
                     className="flex h-full flex-col">
                     <Card.Title className="mt-auto truncate text-xs">
-                      {client.name}
+                      {name}
                     </Card.Title>
                   </motion.header>
                 </Card.Header>
@@ -141,7 +143,7 @@ export function Tile({
                 className="fixed inset-0 z-10 grid justify-center bg-black/5 backdrop-blur-xl">
                 <Dialog.Content onPointerDownOutside={() => setIsOpen(false)}>
                   <motion.div
-                    layoutId={client.slug}
+                    layoutId={slug}
                     layoutRoot
                     style={{
                       zIndex: isEntering ? 9991 : undefined,
@@ -158,7 +160,7 @@ export function Tile({
                     className="w-[100vw] max-w-screen-md">
                     <Card.Root asChild>
                       <motion.div
-                        layoutId={'root' + client.slug}
+                        layoutId={'root' + slug}
                         className="max-h-[100svh] rounded-b-none rounded-t-none md:mt-[5rem] md:max-h-[calc(100svh_-_5rem)] md:rounded-t-3xl">
                         <div className="[overflow:overlay]">
                           <Card.Header
@@ -166,11 +168,11 @@ export function Tile({
                             contrast={contrast}
                             asChild>
                             <motion.header
-                              layoutId={'header' + client.slug}
+                              layoutId={'header' + slug}
                               className="flex min-h-[18.5rem] flex-col">
                               <Dialog.Title asChild>
                                 <Card.Title className="mt-auto truncate">
-                                  {client.name}
+                                  {name}
                                 </Card.Title>
                               </Dialog.Title>
                               <Dialog.Description>

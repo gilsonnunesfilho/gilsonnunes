@@ -1,4 +1,4 @@
-import { Client } from '@/data/clients'
+import { Client, clientSchema } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { Slot } from '@radix-ui/react-slot'
 import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
@@ -14,6 +14,9 @@ export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
   forwardedRef,
 ) {
   const Tag = asChild ? Slot : 'header'
+
+  const { themes } = clientSchema.parse(client)
+
   function getContrastLight() {
     switch (contrast) {
       case 1:
@@ -48,19 +51,19 @@ export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
     <Tag
       style={
         {
-          '--bg-light': client.themes?.light?.background,
-          '--fg-light': client.themes?.light?.foreground,
-          '--accent-light': client.themes?.light?.accent,
-          '--bg-dark': client.themes?.dark?.background,
-          '--fg-dark': client.themes?.dark?.foreground,
-          '--accent-dark': client.themes?.dark?.accent,
+          '--bg-light': themes?.light?.background,
+          '--fg-light': themes?.light?.foreground,
+          '--accent-light': themes?.light?.accent,
+          '--bg-dark': themes?.dark?.background,
+          '--fg-dark': themes?.dark?.foreground,
+          '--accent-dark': themes?.dark?.accent,
         } as CSSWithVars
       }
       className={cn(
-        client.themes && client.themes.light
+        themes?.light
           ? 'bg-[--bg-light] text-[--fg-light]'
           : getContrastLight(),
-        client.themes && client.themes.dark
+        themes?.dark
           ? 'dark:bg-[--bg-dark] dark:text-[--fg-dark]'
           : getContrastDark(),
         'h-full w-full px-3 py-2',
