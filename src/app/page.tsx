@@ -1,4 +1,4 @@
-import { PortfolioGrid } from '@/components/PortfolioGrid'
+import { TilesGrid } from '@/components/TilesGrid'
 import { QuickAccess } from '@/components/QuickAccess'
 import Link from 'next/link'
 
@@ -29,9 +29,9 @@ export default function Home() {
         </div>
       </div>
       <section>
-        <PortfolioGrid />
+        <TilesGrid />
       </section>
-      <div className="h-[100vh]" />
+      <div className="h-[50vh]" />
     </div>
   )
 }

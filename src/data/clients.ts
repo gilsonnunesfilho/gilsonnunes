@@ -1,18 +1,17 @@
+type ThemeNames = 'light' | 'dark'
+
+type ThemeProperties = {
+  accent: string
+  background: string
+  foreground: string
+}
+
+type Theme = Record<ThemeNames, ThemeProperties>
+
 export type Client = {
   slug: string
   name: string
-  themes: {
-    light: {
-      background?: string
-      foreground?: string
-      accent?: string
-    }
-    dark: {
-      background?: string
-      foreground?: string
-      accent?: string
-    }
-  }
+  themes?: Partial<Theme>
 }
 
 export type Clients = Readonly<Client[]>
@@ -76,7 +75,7 @@ export const clients = [
         foreground: '#C8102E',
       },
       dark: {
-        accent: '#ffffff',
+        accent: '#FFFFFF',
         background: '#1D1D1D',
         foreground: '#C8102E',
       },
@@ -136,13 +135,13 @@ export const clients = [
     themes: {
       light: {
         accent: '#87BD4F',
-        background: '#eeeeee',
+        background: '#EEEEEE',
         foreground: '#183F73',
       },
       dark: {
         accent: '#87BD4F',
         background: '#183F73',
-        foreground: '#ffffff',
+        foreground: '#FFFFFF',
       },
     },
   },
@@ -174,7 +173,7 @@ export const clients = [
       dark: {
         accent: '#D7552A',
         background: '#616564',
-        foreground: '#ffffff',
+        foreground: '#FFFFFF',
       },
     },
   },
@@ -188,9 +187,9 @@ export const clients = [
         foreground: '#4CB6A4',
       },
       dark: {
-        accent: '#ffffff',
+        accent: '#FFFFFF',
         background: '#008675',
-        foreground: '#ffffff',
+        foreground: '#FFFFFF',
       },
     },
   },
@@ -210,22 +209,6 @@ export const clients = [
       },
     },
   },
-  // {
-  //   slug: 'paper-lab',
-  //   name: 'Paper Lab',
-  //   themes: {
-  //     light: {
-  //       accent: '#007879',
-  //       background: '#FFF7E3',
-  //       foreground: '#97301E',
-  //     },
-  //     dark: {
-  //       accent: '#A0E9EE',
-  //       background: '#211D1D',
-  //       foreground: '#FF83C4',
-  //     },
-  //   },
-  // },
   {
     slug: 'fluido-cms',
     name: 'Fluido CMS',
@@ -238,7 +221,7 @@ export const clients = [
       dark: {
         accent: '#0A84FF',
         background: '#1C1C1E',
-        foreground: '#ffffff',
+        foreground: '#FFFFFF',
       },
     },
   },
@@ -279,14 +262,14 @@ export const clients = [
     name: 'Papa Capim',
     themes: {
       light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#FDD26E',
+        background: '#64A70B',
+        foreground: '#000',
       },
       dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#64A70B',
+        background: '#21396E',
+        foreground: '#FFF',
       },
     },
   },
@@ -295,95 +278,65 @@ export const clients = [
     name: 'Parraxaxá',
     themes: {
       light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#33AACC',
+        background: '#EBE5D8',
+        foreground: '#4F3324',
       },
       dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#EECC88',
+        background: '#4F3324',
+        foreground: '#EBE5D8',
       },
     },
   },
   {
-    slug: '1',
-    name: '',
+    slug: 'voz-comunicacao',
+    name: 'VOZ Comunicação',
     themes: {
       light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#F15830',
+        background: '#F2F2F2',
+        foreground: '#242625',
       },
       dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
+        accent: '#F15830',
+        background: '#242625',
+        foreground: '#FFFFFF',
       },
     },
   },
   {
-    slug: '2',
-    name: '',
-    themes: {
-      light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-      dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-    },
+    slug: 'suprema-papeis',
+    name: 'Suprema Papeis',
   },
   {
-    slug: '3',
-    name: '',
-    themes: {
-      light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-      dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-    },
+    slug: 'kit-festas-48',
+    name: 'Kit Festas 48',
   },
   {
-    slug: '4',
-    name: '',
-    themes: {
-      light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-      dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-    },
+    slug: 'surfix',
+    name: 'Surfix',
   },
   {
-    slug: '5',
-    name: '',
-    themes: {
-      light: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-      dark: {
-        accent: undefined,
-        background: undefined,
-        foreground: undefined,
-      },
-    },
+    slug: 'nusa-deli',
+    name: 'Nusa Deli',
   },
+  // {
+  //   slug: 'paper-lab',
+  //   name: 'Paper Lab',
+  //   themes: {
+  //     light: {
+  //       accent: '#007879',
+  //       background: '#FFF7E3',
+  //       foreground: '#97301E',
+  //     },
+  //     dark: {
+  //       accent: '#A0E9EE',
+  //       background: '#211D1D',
+  //       foreground: '#FF83C4',
+  //     },
+  //   },
+  // },
 ] as const satisfies Clients
+
+export type ClientSlug = (typeof clients)[number]['slug']
