@@ -1,6 +1,6 @@
 'use client'
 
-import { clients } from '@/data/clients'
+import { clientSchema, clients } from '@/data/clients'
 import { motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useEffect } from 'react'
@@ -8,6 +8,8 @@ import { useEffect } from 'react'
 export default function Page({ params }: { params: { slug: string } }) {
   const router = useRouter()
   const client = clients.find((client) => client.slug === params.slug)
+
+  const { name, slug, themes } = clientSchema.parse(client)
 
   function handleBack() {
     router.back()
@@ -39,21 +41,21 @@ export default function Page({ params }: { params: { slug: string } }) {
       }}
       style={
         {
-          '--bg-light': client?.themes.light.background,
-          '--fg-light': client?.themes.light.foreground,
-          '--accent-light': client?.themes.light.accent,
-          '--bg-dark': client?.themes.dark.background,
-          '--fg-dark': client?.themes.dark.foreground,
-          '--accent-dark': client?.themes.dark.accent,
+          '--bg-light': themes?.light?.background,
+          '--fg-light': themes?.light?.foreground,
+          '--accent-light': themes?.light?.accent,
+          '--bg-dark': themes?.dark?.background,
+          '--fg-dark': themes?.dark?.foreground,
+          '--accent-dark': themes?.dark?.accent,
         } as CSSWithVars
       }
       className="fixed inset-10 z-10 rounded-3xl bg-[--bg-light] text-[--fg-light] dark:bg-[--bg-dark] dark:text-[--fg-dark]">
       <div className="p-4">
         <header className="">
           <motion.h1
-            layoutId={client?.slug + '_heading'}
+            layoutId={slug + '_heading'}
             className="text-4xl font-bold leading-normal">
-            {client?.name}
+            {name}
           </motion.h1>
         </header>
         <button
