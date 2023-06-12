@@ -80,9 +80,14 @@ export function Tile({
     <Dialog.Root onOpenChange={setIsOpen}>
       <Dialog.Trigger asChild>
         <motion.button
+          initial="resting"
           whileHover="hovering"
           whileTap="taping"
           variants={{
+            resting: {
+              zIndex: undefined,
+              scale: 1,
+            },
             hovering: {
               zIndex: 1,
               scale: 1.1,
@@ -161,7 +166,7 @@ export function Tile({
                     <Card.Root asChild>
                       <motion.div
                         layoutId={'root' + slug}
-                        className="max-h-[100svh] rounded-b-none rounded-t-none md:mt-[5rem] md:max-h-[calc(100svh_-_5rem)] md:rounded-t-3xl">
+                        className="max-h-[100dvh] rounded-b-none rounded-t-none md:mt-[5rem] md:max-h-[calc(100dvh_-_5rem)] md:rounded-t-3xl">
                         <div className="[overflow:overlay]">
                           <Card.Header
                             client={client}
