@@ -1,0 +1,103 @@
+'use client'
+
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { LayoutGroup, motion } from 'framer-motion'
+import { cn } from '@/utils/cn'
+
+type ItemProps = {
+  slug: string
+}
+
+export function ItemOpen({ slug }: ItemProps) {
+  const [isOpening, setIsOpening] = useState(false)
+  const router = useRouter()
+
+  return (
+    <>
+      <div className="fixed inset-0 z-50">
+        <LayoutGroup id={slug}>
+          <motion.div
+            onClick={() => {
+              router.push('/test')
+            }}
+            initial={{
+              opacity: 0,
+            }}
+            exit={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            className="absolute inset-0 bg-white/50"
+          />
+          <motion.div
+            onLayoutAnimationStart={() => setIsOpening(true)}
+            onLayoutAnimationComplete={() => setIsOpening(false)}
+            layoutId="item"
+            animate={{
+              borderTopLeftRadius: 40,
+              borderTopRightRadius: 40,
+              borderBottomLeftRadius: 0,
+              borderBottomRightRadius: 0,
+            }}
+            className="absolute inset-0 m-auto mt-32 grid w-full max-w-3xl grid-rows-[24rem_1fr] overflow-hidden bg-white dark:bg-neutral-900">
+            <motion.div
+              layoutId="intro"
+              className={cn(
+                'flex h-96 p-5 text-white',
+                'bg-blue-600',
+                isOpening ? 'bg-green-600' : 'bg-blue-600',
+              )}>
+              <motion.div
+                layoutRoot
+                layoutId="content"
+                className="relative mt-auto">
+                <motion.div layoutId="header" className="overflow-hidden">
+                  <motion.h2
+                    layout="position"
+                    className="truncate text-xl font-bold leading-normal">
+                    {slug}
+                  </motion.h2>
+                </motion.div>
+
+                <motion.div layoutId="paragraph" className="overflow-hidden">
+                  <motion.p layout="position" className="truncate">
+                    Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                  </motion.p>
+                </motion.div>
+              </motion.div>
+            </motion.div>
+            <section className="space-y-4 p-5">
+              <p>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Rerum
+                officia repellat harum, necessitatibus deserunt perspiciatis est
+                magni veniam! Blanditiis recusandae ut error iure neque dolore
+                exercitationem magnam optio non accusantium.
+              </p>
+              <p>
+                Lorem ipsum, dolor sit amet consectetur adipisicing elit. Modi
+                illo expedita perferendis maxime provident. Alias, illo at, ab
+                consectetur deserunt dolor culpa cumque repellat odio harum
+                commodi pariatur inventore corrupti.
+              </p>
+              <p>
+                Lorem ipsum dolor, sit amet consectetur adipisicing elit. Eius
+                laudantium, deleniti enim necessitatibus rem vel aut nobis
+                delectus officia molestias distinctio maiores corrupti
+                accusantium atque fugiat nam? Tenetur, earum inventore!
+              </p>
+              <p>
+                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Odio
+                minima autem facilis quos est voluptatum animi recusandae
+                inventore earum unde, ad dolorem tempora reprehenderit. Tempore
+                veniam temporibus doloribus commodi eaque.
+              </p>
+            </section>
+          </motion.div>
+        </LayoutGroup>
+      </div>
+    </>
+  )
+}

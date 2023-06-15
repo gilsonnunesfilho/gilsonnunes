@@ -1,5 +1,25 @@
 import { clients, clientSchema } from '@/data/clients'
+import { Metadata } from 'next'
 import Link from 'next/link'
+
+type Props = {
+  params: { slug: string }
+}
+
+export async function generateStaticParams() {
+  return clients.map((client) => ({
+    slug: client.slug,
+  }))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const resClient = clients.find((client) => client.slug === params.slug)
+  const client = clientSchema.parse(resClient)
+
+  return {
+    title: client?.name,
+  }
+}
 
 export default function Page({ params }: { params: { slug: string } }) {
   const client = clients.find((client) => client.slug === params.slug)

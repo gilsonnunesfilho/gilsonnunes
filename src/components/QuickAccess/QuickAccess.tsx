@@ -8,6 +8,7 @@ import {
   Shapes,
   FileText,
   Users,
+  StarFour,
 } from '@/components/Icon'
 import {
   NavigationMenuContent,
@@ -75,7 +76,7 @@ export function QuickAccess() {
               <div className="px-2 text-start">
                 <div className="font-bold">Gilson</div>
                 <div className="text-xs">
-                  Quick access <kbd>/</kbd>
+                  Quick access <kbd className="sr-only">/</kbd>
                 </div>
               </div>
               <motion.div
@@ -133,7 +134,10 @@ export function QuickAccess() {
                                 href={href}
                                 className="grid justify-items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 hover:bg-white/10 dark:hover:bg-black/10">
                                 <Icon size="2rem" />
-                                <div>
+                                <div className="lg:hidden">{label}</div>
+                                <div
+                                  className="max-lg:hidden"
+                                  aria-label={label}>
                                   {renderLabelWithShortcut(label, shortcut)}
                                 </div>
                               </Link>
@@ -142,14 +146,14 @@ export function QuickAccess() {
                         ),
                       )}
                     </ul>
-                    {/* <div className="flex items-center justify-center gap-2 pb-3">
+                    <div className="flex items-center justify-center gap-2 pb-3">
                       <StarFour weight="bold" />
                       <span>Available to work</span>
                       <span>•</span>
                       <span>
                         {today.getMonth()} / {today.getFullYear()}
                       </span>
-                    </div> */}
+                    </div>
                   </motion.div>
                 </NavigationMenuContent>
               )}

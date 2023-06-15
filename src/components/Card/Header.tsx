@@ -6,46 +6,45 @@ import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
 type HeaderProps = ComponentPropsWithoutRef<'header'> & {
   asChild?: boolean
   client: Client
-  contrast: number
 }
 
 export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
-  { asChild, className, client, contrast, ...props },
+  { asChild, className, client, ...props },
   forwardedRef,
 ) {
   const Tag = asChild ? Slot : 'header'
 
   const { themes } = clientSchema.parse(client)
 
-  function getContrastLight() {
-    switch (contrast) {
-      case 1:
-        return (className = 'bg-neutral-50')
-      case 2:
-        return (className = 'bg-neutral-100')
-      case 3:
-        return (className = 'bg-neutral-200')
-      case 4:
-        return (className = 'bg-neutral-300')
-      case 5:
-        return (className = 'bg-neutral-400')
-    }
-  }
+  // function getContrastLight() {
+  //   switch (contrast) {
+  //     case 1:
+  //       return (className = 'bg-neutral-50')
+  //     case 2:
+  //       return (className = 'bg-neutral-100')
+  //     case 3:
+  //       return (className = 'bg-neutral-200')
+  //     case 4:
+  //       return (className = 'bg-neutral-300')
+  //     case 5:
+  //       return (className = 'bg-neutral-400')
+  //   }
+  // }
 
-  function getContrastDark() {
-    switch (contrast) {
-      case 1:
-        return (className = 'dark:bg-neutral-950')
-      case 2:
-        return (className = 'dark:bg-neutral-900')
-      case 3:
-        return (className = 'dark:bg-neutral-800')
-      case 4:
-        return (className = 'dark:bg-neutral-700')
-      case 5:
-        return (className = 'dark:bg-neutral-600')
-    }
-  }
+  // function getContrastDark() {
+  //   switch (contrast) {
+  //     case 1:
+  //       return (className = 'dark:bg-neutral-950')
+  //     case 2:
+  //       return (className = 'dark:bg-neutral-900')
+  //     case 3:
+  //       return (className = 'dark:bg-neutral-800')
+  //     case 4:
+  //       return (className = 'dark:bg-neutral-700')
+  //     case 5:
+  //       return (className = 'dark:bg-neutral-600')
+  //   }
+  // }
 
   return (
     <Tag
@@ -60,12 +59,8 @@ export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
         } as CSSWithVars
       }
       className={cn(
-        themes?.light
-          ? 'bg-[--bg-light] text-[--fg-light]'
-          : getContrastLight(),
-        themes?.dark
-          ? 'dark:bg-[--bg-dark] dark:text-[--fg-dark]'
-          : getContrastDark(),
+        themes?.light && 'bg-[--bg-light] text-[--fg-light]',
+        themes?.dark && 'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
         'h-full w-full px-3 py-2',
         className,
       )}

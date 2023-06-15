@@ -7,16 +7,16 @@ export const metadata = {
 
 export default function RootLayout({
   children,
-}: // details,
-{
+  details,
+}: {
   children: React.ReactNode
-  // details: React.ReactNode
+  details: React.ReactNode
 }) {
   return (
     <html lang="en">
       <body className="bg-white text-black dark:bg-black dark:text-white">
         {children}
-        {/* {details} */}
+        {details}
       </body>
     </html>
   )
