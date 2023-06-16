@@ -30,7 +30,7 @@ const cards = items.map((level, i) => {
 
 export function Project() {
   return (
-    <Tiles22>
+    <Tiles22 className="mx-auto max-w-screen-2xl">
       {cards.map(({ client, level }) => (
         <Item key={client.slug} level={level} client={client} />
       ))}
@@ -54,9 +54,9 @@ function Item({ client, level }: ItemProps) {
           getLevelLg(level),
           'relative min-w-0',
         )}>
-        <MotionConfig transition={{ type: 'spring', duration: 1 }}>
+        <MotionConfig transition={{ type: 'spring', duration: 5 }}>
           {pathname !== `/works/${client.slug}` ? (
-            <ItemClosed slug={client.slug} />
+            <ItemClosed client={client} />
           ) : null}
         </MotionConfig>
       </div>

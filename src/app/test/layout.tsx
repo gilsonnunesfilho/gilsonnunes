@@ -1,4 +1,5 @@
-import { ReactNode } from 'react'
+import { ReactNode, Suspense } from 'react'
+import { NavigationEvents } from './NavigationEvents'
 
 export default function Layout({
   children,
@@ -9,6 +10,9 @@ export default function Layout({
 }) {
   return (
     <>
+      <Suspense fallback={null}>
+        <NavigationEvents />
+      </Suspense>
       {children}
       {details}
     </>

@@ -3,6 +3,7 @@
 import { Square } from '@/app/test/Square'
 import { ItemOpen } from '@/components/ItemOpen'
 import { clientSchema, clients } from '@/data/clients'
+import { MotionConfig } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
@@ -17,7 +18,9 @@ export default function Page({ params }: Props) {
 
   return (
     <>
-      {pathname !== '/test' ? <ItemOpen slug={client.slug} /> : null}
+      <MotionConfig transition={{ type: 'spring', duration: 5 }}>
+        {pathname !== '/test' ? <ItemOpen client={client} /> : null}
+      </MotionConfig>
 
       {/* {pathname !== '/test' ? (
         <div className="fixed left-0 top-0">
