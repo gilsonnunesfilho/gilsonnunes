@@ -3,9 +3,8 @@
 import { ItemClosed } from '@/components/ItemClosed'
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
-import { MotionConfig } from 'framer-motion'
-import { Tiles22 } from '../TilesGrid/Tiles'
 import { usePathname } from 'next/navigation'
+import { Tiles22 } from '../TilesGrid/Tiles'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -31,7 +30,7 @@ const cards = items.map((level, i) => {
 export function Project() {
   return (
     <Tiles22 className="relative mx-auto max-w-screen-2xl">
-      <div
+      {/* <div
         className={cn(
           '[--line-color:rgb(0_0_0_/_.15)]',
           'dark:[--line-color:rgb(255_255_255_/_.15)]',
@@ -66,7 +65,7 @@ export function Project() {
           '[background-size:1px_5px]',
           'absolute -bottom-40 -top-40 right-0 w-px bg-white',
         )}
-      />
+      /> */}
       {cards.map(({ client, level }, index) => (
         <Item key={client.slug} level={level} index={index} client={client} />
       ))}

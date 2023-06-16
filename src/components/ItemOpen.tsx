@@ -2,8 +2,13 @@
 
 import { Client } from '@/data/clients'
 import { cn } from '@/utils/cn'
-import { LayoutGroup, MotionConfig, motion } from 'framer-motion'
-import { useRouter } from 'next/navigation'
+import {
+  AnimatePresence,
+  LayoutGroup,
+  MotionConfig,
+  motion,
+} from 'framer-motion'
+import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 type ItemProps = {
@@ -13,6 +18,7 @@ type ItemProps = {
 export function ItemOpen({ client }: ItemProps) {
   const [isOpening, setIsOpening] = useState(false)
   const router = useRouter()
+  const pathname = usePathname()
 
   return (
     <>

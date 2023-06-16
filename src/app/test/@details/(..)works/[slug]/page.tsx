@@ -2,7 +2,7 @@
 
 import { ItemOpen } from '@/components/ItemOpen'
 import { clientSchema, clients } from '@/data/clients'
-import { MotionConfig } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 
 type Props = {
@@ -20,5 +20,13 @@ export default function Page({ params }: Props) {
   const currentClient = clients.find((client) => client.slug === params.slug)
   const client = clientSchema.parse(currentClient)
 
-  return <>{pathname !== '/test' ? <ItemOpen client={client} /> : null}</>
+  return (
+    <>
+      {pathname !== '/test' ? (
+        <>
+          <ItemOpen client={client} />{' '}
+        </>
+      ) : null}
+    </>
+  )
 }
