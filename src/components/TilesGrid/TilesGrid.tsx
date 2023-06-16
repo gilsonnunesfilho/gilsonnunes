@@ -7,8 +7,7 @@ import { Tiles22 } from './Tiles'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
-
-const sortedClients = clients
+export const sortedClients = clients
   .map((client) => client)
   .sort((a, b) => {
     if (b.name.toLowerCase() > a.name.toLowerCase()) {

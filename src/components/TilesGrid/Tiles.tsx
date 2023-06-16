@@ -8,7 +8,7 @@ export function Tiles({ className, ...props }: TilesProps) {
       className={cn(
         'grid grid-flow-dense p-5',
         'gap-1.5 md:gap-2 lg:gap-2.5',
-        'grid-cols-[repeat(5,_1fr)]',
+        'auto-rows-[5rem] grid-cols-[repeat(5,_1fr)]',
         'md:grid-cols-[repeat(12,_1fr)]',
         'lg:grid-cols-[repeat(10,_1fr)] lg:grid-rows-[repeat(12,_1fr)]',
         className,

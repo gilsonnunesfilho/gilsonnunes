@@ -30,9 +30,45 @@ const cards = items.map((level, i) => {
 
 export function Project() {
   return (
-    <Tiles22 className="mx-auto max-w-screen-2xl">
-      {cards.map(({ client, level }) => (
-        <Item key={client.slug} level={level} client={client} />
+    <Tiles22 className="relative mx-auto max-w-screen-2xl">
+      <div
+        className={cn(
+          '[--line-color:rgb(0_0_0_/_.15)]',
+          'dark:[--line-color:rgb(255_255_255_/_.15)]',
+          '[background:linear-gradient(to_right,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
+          '[background-size:5px_1px]',
+          'absolute -left-40 -right-40 top-0 h-px bg-white',
+        )}
+      />
+      <div
+        className={cn(
+          '[--line-color:rgb(0_0_0_/_.15)]',
+          'dark:[--line-color:rgb(255_255_255_/_.15)]',
+          '[background:linear-gradient(to_right,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
+          '[background-size:5px_1px]',
+          'absolute -left-40 -right-40 bottom-0 h-px bg-white',
+        )}
+      />
+      <div
+        className={cn(
+          '[--line-color:rgb(0_0_0_/_.15)]',
+          'dark:[--line-color:rgb(255_255_255_/_.15)]',
+          '[background:linear-gradient(to_bottom,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
+          '[background-size:1px_5px]',
+          'absolute -bottom-40 -top-40 left-0 w-px bg-white',
+        )}
+      />
+      <div
+        className={cn(
+          '[--line-color:rgb(0_0_0_/_.15)]',
+          'dark:[--line-color:rgb(255_255_255_/_.15)]',
+          '[background:linear-gradient(to_bottom,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
+          '[background-size:1px_5px]',
+          'absolute -bottom-40 -top-40 right-0 w-px bg-white',
+        )}
+      />
+      {cards.map(({ client, level }, index) => (
+        <Item key={client.slug} level={level} index={index} client={client} />
       ))}
     </Tiles22>
   )
@@ -41,9 +77,10 @@ export function Project() {
 type ItemProps = {
   client: Client
   level: number
+  index: number
 }
 
-function Item({ client, level }: ItemProps) {
+function Item({ client, level, index }: ItemProps) {
   const pathname = usePathname()
   return (
     <>
@@ -54,11 +91,9 @@ function Item({ client, level }: ItemProps) {
           getLevelLg(level),
           'relative min-w-0',
         )}>
-        <MotionConfig transition={{ type: 'spring', duration: 5 }}>
-          {pathname !== `/works/${client.slug}` ? (
-            <ItemClosed client={client} />
-          ) : null}
-        </MotionConfig>
+        {pathname !== `/works/${client.slug}` ? (
+          <ItemClosed client={client} />
+        ) : null}
       </div>
     </>
   )

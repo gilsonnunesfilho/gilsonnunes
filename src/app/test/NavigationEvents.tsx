@@ -1,21 +1,15 @@
 'use client'
 
-import { useEffect } from 'react'
+import { restoreScrollPosition } from '@/utils/scrollMemory'
 import { usePathname, useSearchParams } from 'next/navigation'
-import {
-  hasSameScrollPosition,
-  restoreScrollPosition,
-} from '@/utils/scrollMemory'
+import { useEffect } from 'react'
 
 export function NavigationEvents() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (!hasSameScrollPosition()) {
-      restoreScrollPosition()
-    }
-    const url = `${pathname}?${searchParams}`
+    restoreScrollPosition()
   }, [pathname, searchParams])
 
   return null

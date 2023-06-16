@@ -87,7 +87,7 @@ export function QuickAccess() {
                 <CaretCircleDown
                   weight="fill"
                   size="1.5rem"
-                  className="max-lg:rotate-180"
+                  className="max-md:rotate-180"
                 />
               </motion.div>
             </NavigationMenuTrigger>
