@@ -12,3 +12,7 @@ optgroup,
 option {
   -webkit-tap-highlight-color: transparent;
 }
+
+html {
+  color-scheme: light dark;
+}

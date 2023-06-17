@@ -32,7 +32,7 @@ export default function Layout({
             animate={{
               opacity: 1,
             }}
-            className="fixed inset-0 z-10 bg-black/5 backdrop-blur-lg"
+            className="fixed inset-0 z-10 bg-white/80 dark:bg-black/80 "
           />
         )}
       </AnimatePresence>

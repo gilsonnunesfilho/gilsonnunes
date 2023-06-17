@@ -71,7 +71,7 @@ export function ItemOpen({ client }: ItemProps) {
                 <motion.div
                   layoutRoot
                   layoutId="content"
-                  className="relative mt-auto">
+                  className="relative mt-auto grid">
                   <motion.div layoutId="header" className="overflow-hidden">
                     <motion.h2
                       layout="position"
@@ -82,7 +82,7 @@ export function ItemOpen({ client }: ItemProps) {
 
                   <motion.div layoutId="paragraph" className="overflow-hidden">
                     <motion.p layout="position" className="truncate">
-                      Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                      Lorem, ipsum dolor sit
                     </motion.p>
                   </motion.div>
                 </motion.div>

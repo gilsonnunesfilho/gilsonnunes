@@ -59,7 +59,7 @@ export function ItemClosed({ client }: ItemProps) {
 
                   <motion.div layoutId="paragraph" className="overflow-hidden">
                     {/* <motion.p layout="position" className="truncate">
-                    Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+                    Lorem, ipsum dolor sit
                   </motion.p> */}
                   </motion.div>
                 </motion.div>
