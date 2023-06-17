@@ -50,3 +50,5 @@ export const AnimatedText = forwardRef<
     />
   )
 })
+
+AnimatedText.displayName = 'AnimatedText'

@@ -2,8 +2,8 @@
 
 import { ItemOpen } from '@/components/ItemOpen'
 import { clientSchema, clients } from '@/data/clients'
-import { AnimatePresence, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
+import { Suspense } from 'react'
 
 type Props = {
   params: { slug: string }
@@ -24,7 +24,9 @@ export default function Page({ params }: Props) {
     <>
       {pathname !== '/test' ? (
         <>
-          <ItemOpen client={client} />{' '}
+          <Suspense fallback="loading">
+            <ItemOpen client={client} />{' '}
+          </Suspense>
         </>
       ) : null}
     </>
