@@ -1,6 +1,6 @@
 'use client'
 
-import { Client } from '@/data/clients'
+import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import {
   AnimatePresence,
@@ -10,6 +10,7 @@ import {
 } from 'framer-motion'
 import { usePathname, useRouter } from 'next/navigation'
 import { useState } from 'react'
+import { sortedClients } from './TilesGrid'
 
 type ItemProps = {
   client: Client
@@ -18,7 +19,12 @@ type ItemProps = {
 export function ItemOpen({ client }: ItemProps) {
   const [isOpening, setIsOpening] = useState(false)
   const router = useRouter()
-  const pathname = usePathname()
+  const clientIndex = sortedClients.findIndex((c) => c.slug === client.slug)
+  const prevClient =
+    sortedClients[
+      clientIndex === 0 ? sortedClients.length - 1 : clientIndex - 1
+    ]
+  const nextClient = sortedClients[(clientIndex + 1) % sortedClients.length]
 
   return (
     <>
@@ -54,19 +60,30 @@ export function ItemOpen({ client }: ItemProps) {
               onLayoutAnimationStart={() => setIsOpening(true)}
               onLayoutAnimationComplete={() => setIsOpening(false)}
               layoutId="item"
-              style={{
-                borderTopLeftRadius: 40,
-                borderTopRightRadius: 40,
-                borderBottomLeftRadius: 0,
-                borderBottomRightRadius: 0,
-              }}
-              className="absolute inset-0 m-auto mt-10 grid w-full max-w-3xl grid-rows-[24rem_1fr] bg-white [overflow:overlay] dark:bg-neutral-900">
+              style={
+                {
+                  '--rounded-t': '40px',
+                  '--rounded-b': '0px',
+                } as CSSWithVars
+              }
+              className="absolute inset-0 m-auto grid w-full max-w-3xl grid-rows-[24rem_1fr] bg-white [overflow:overlay] dark:bg-neutral-900 md:mt-10 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]">
               <motion.div
                 layoutId="intro"
+                style={
+                  {
+                    '--bg-light': client.themes?.light?.background,
+                    '--fg-light': client.themes?.light?.foreground,
+                    '--accent-light': client.themes?.light?.accent,
+                    '--bg-dark': client.themes?.dark?.background,
+                    '--fg-dark': client.themes?.dark?.foreground,
+                    '--accent-dark': client.themes?.dark?.accent,
+                  } as CSSWithVars
+                }
                 className={cn(
-                  'flex h-96 p-5 text-white',
-                  'bg-blue-600',
-                  // isOpening ? 'bg-green-600' : 'bg-blue-600',
+                  client.themes?.light && 'bg-[--bg-light] text-[--fg-light]',
+                  client.themes?.dark &&
+                    'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
+                  'flex h-96 p-5',
                 )}>
                 <motion.div
                   layoutRoot
@@ -87,7 +104,17 @@ export function ItemOpen({ client }: ItemProps) {
                   </motion.div>
                 </motion.div>
               </motion.div>
-              <article>
+              <article className="pb-32">
+                <div className="flex justify-between gap-5 p-5">
+                  <button
+                    onClick={() => router.push('/works/' + prevClient.slug)}>
+                    Prev: {prevClient.name}
+                  </button>
+                  <button
+                    onClick={() => router.push('/works/' + nextClient.slug)}>
+                    Next: {nextClient.name}
+                  </button>
+                </div>
                 {Array(3)
                   .fill(null)
                   .map((_, i) => (

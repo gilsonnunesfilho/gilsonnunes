@@ -31,22 +31,36 @@ export function ItemClosed({ client }: ItemProps) {
           }}
           className="absolute inset-0 z-20"
         />
-        <div className={cn('relative h-full', isClosing && 'z-10')}>
+        <div className={cn('relative h-full', isClosing && 'z-[11]')}>
           <LayoutGroup id={client.slug}>
             <motion.div
               layoutId="item"
               onLayoutAnimationStart={() => setIsClosing(true)}
               onLayoutAnimationComplete={() => setIsClosing(false)}
-              style={{
-                borderRadius: 10,
-              }}
-              className="relative h-full w-full overflow-hidden bg-white dark:bg-neutral-900">
+              style={
+                {
+                  '--rounded-t': '10px',
+                  '--rounded-b': '10px',
+                } as CSSWithVars
+              }
+              className="relative h-full w-full overflow-hidden rounded-b-[--rounded-b] rounded-t-[--rounded-t] bg-white dark:bg-neutral-900">
               <motion.div
                 layoutId="intro"
+                style={
+                  {
+                    '--bg-light': client.themes?.light?.background,
+                    '--fg-light': client.themes?.light?.foreground,
+                    '--accent-light': client.themes?.light?.accent,
+                    '--bg-dark': client.themes?.dark?.background,
+                    '--fg-dark': client.themes?.dark?.foreground,
+                    '--accent-dark': client.themes?.dark?.accent,
+                  } as CSSWithVars
+                }
                 className={cn(
-                  'h-full p-5 text-white',
-                  'bg-slate-600',
-                  // isClosing ? 'bg-pink-800' : 'bg-blue-800',
+                  client.themes?.light && 'bg-[--bg-light] text-[--fg-light]',
+                  client.themes?.dark &&
+                    'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
+                  'h-full p-5',
                 )}>
                 <motion.div layoutRoot layoutId="content" className="relative">
                   <motion.div layoutId="header" className="overflow-hidden">

@@ -9,7 +9,7 @@ type Props = {
   params: { slug: string }
 }
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return clients.map((client) => ({
     slug: client.slug,
   }))

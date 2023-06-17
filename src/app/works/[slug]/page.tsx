@@ -6,18 +6,28 @@ type Props = {
   params: { slug: string }
 }
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return clients.map((client) => ({
     slug: client.slug,
   }))
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const resClient = clients.find((client) => client.slug === params.slug)
-  const client = clientSchema.parse(resClient)
+export function generateMetadata({ params }: Props): Metadata {
+  const currentClient = clients.find((client) => client.slug === params.slug)
+  const client = clientSchema.parse(currentClient)
 
   return {
-    title: client?.name,
+    title: client.name,
+    themeColor: [
+      {
+        media: '(prefers-color-scheme: light)',
+        color: client.themes?.light?.accent || 'white',
+      },
+      {
+        media: '(prefers-color-scheme: dark)',
+        color: client.themes?.dark?.accent || 'black',
+      },
+    ],
   }
 }
 

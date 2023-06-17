@@ -1,5 +1,10 @@
 import './globals.css'
 
+type Props = {
+  children: React.ReactNode
+  // details: React.ReactNode
+}
+
 export const metadata = {
   title: 'Gilson Nunes',
   description: 'Lead designer and developer at Fluido',
@@ -7,16 +12,13 @@ export const metadata = {
 
 export default function RootLayout({
   children,
-  details,
-}: {
-  children: React.ReactNode
-  details: React.ReactNode
-}) {
+}: // details,
+Props) {
   return (
     <html lang="en">
-      <body className="bg-white text-black dark:bg-black dark:text-white">
+      <body className="bg-white text-neutral-600 dark:bg-black dark:text-neutral-400">
         {children}
-        {details}
+        {/* {details} */}
       </body>
     </html>
   )
