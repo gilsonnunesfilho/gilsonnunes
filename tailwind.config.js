@@ -28,7 +28,11 @@ module.exports = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    require('./src/tailwind-plugins/tailwind-plugin-auto-grid.cjs'),
+    require('./src/tailwind-plugins/tailwind-plugin-dynamic-viewport.cjs'),
+    require('./src/tailwind-plugins/tailwind-plugin-scrollbar.cjs'),
+  ],
   future: {
     hoverOnlyWhenSupported: true,
   },

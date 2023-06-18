@@ -1,3 +1,4 @@
+import { cn } from '@/utils/cn'
 import './globals.css'
 
 type Props = {
@@ -16,7 +17,18 @@ export default function RootLayout({
 Props) {
   return (
     <html lang="en">
-      <body className="bg-white text-neutral-600 dark:bg-black dark:text-neutral-400">
+      <body
+        className={cn(
+          'bg-white text-neutral-600 dark:bg-black dark:text-neutral-400',
+          'scrollbar:w-3.5',
+          'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
+          'scrollbar-thumb:rounded-full scrollbar-thumb:border-2 scrollbar-thumb:border-solid scrollbar-thumb:bg-clip-content',
+          'scrollbar-track:border-neutral-300 scrollbar-track:bg-neutral-100',
+          'dark:scrollbar-track:border-neutral-700 dark:scrollbar-track:bg-neutral-900',
+          'scrollbar-thumb:bg-neutral-500 hover:scrollbar-thumb:bg-neutral-600',
+          'dark:scrollbar-thumb:bg-neutral-500 dark:hover:scrollbar-thumb:bg-neutral-400',
+          'scrollbar-thumb:border-[transparent]',
+        )}>
         {children}
         {/* {details} */}
       </body>

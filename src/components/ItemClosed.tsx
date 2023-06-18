@@ -6,6 +6,7 @@ import { rememberScrollPosition } from '@/utils/scrollMemory'
 import { LayoutGroup, MotionConfig, motion } from 'framer-motion'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
+import * as Dialog from '@radix-ui/react-dialog'
 
 type ItemProps = {
   client: Client
@@ -24,13 +25,15 @@ export function ItemClosed({ client }: ItemProps) {
           damping: 12,
           stiffness: 100,
         }}>
-        <button
-          onClick={() => {
-            rememberScrollPosition()
-            router.push(`/works/${client.slug}`)
-          }}
-          className="absolute inset-0 z-20"
-        />
+        <Dialog.Trigger asChild>
+          <button
+            onClick={() => {
+              rememberScrollPosition()
+              router.push(`/works/${client.slug}`)
+            }}
+            className="absolute inset-0 z-20"
+          />
+        </Dialog.Trigger>
         <div className={cn('relative h-full', isClosing && 'z-[11]')}>
           <LayoutGroup id={client.slug}>
             <motion.div

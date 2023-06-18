@@ -1,9 +1,9 @@
 'use client'
 
-import { AnimatePresence, motion } from 'framer-motion'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { ReactNode, Suspense } from 'react'
 import { NavigationEvents } from './NavigationEvents'
+import * as Dialog from '@radix-ui/react-dialog'
 
 type Props = {
   children: ReactNode
@@ -12,31 +12,25 @@ type Props = {
 
 export default function Layout({ children, details }: Props) {
   const pathname = usePathname()
+  const router = useRouter()
+
+  function handleOpenChange() {
+    if (pathname !== '/test') {
+      router.push('/test', {
+        forceOptimisticNavigation: true,
+      })
+    }
+  }
 
   return (
     <>
-      <Suspense fallback={null}>
-        <NavigationEvents />
-      </Suspense>
-      {children}
-      <AnimatePresence>
-        {pathname !== '/test' && (
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            className="fixed inset-0 z-10 bg-neutral-500/80 dark:bg-black/80 "
-          />
-        )}
-      </AnimatePresence>
-
-      {details}
+      <Dialog.Root onOpenChange={handleOpenChange}>
+        <Suspense fallback={null}>
+          <NavigationEvents />
+        </Suspense>
+        {children}
+        {details}
+      </Dialog.Root>
     </>
   )
 }
