@@ -38,6 +38,7 @@ export function Showcase({ client, isOpen }: Props) {
             onLayoutAnimationStart={() => setIsAnimating(true)}
             onLayoutAnimationComplete={() => setIsAnimating(false)}
             className={cn(
+              'absolute inset-0',
               !isAnimating && 'overflow-y-auto overflow-x-hidden',
               isOpen ? 'h-full' : 'h-[240px]',
               'rounded-[80px]',
