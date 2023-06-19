@@ -4,8 +4,10 @@ import { XCircle } from '@/components/Icon'
 import { Showcase } from '@/components/Showcase'
 import { clientSchema, clients } from '@/data/clients'
 import * as Dialog from '@radix-ui/react-dialog'
+import * as VisuallyHidden from '@radix-ui/react-visually-hidden'
 import { MotionConfig, motion } from 'framer-motion'
 import { usePathname } from 'next/navigation'
+import { Suspense } from 'react'
 
 type Props = {
   params: { slug: string }
@@ -48,6 +50,7 @@ export default function Page({ params }: Props) {
               />
             </Dialog.DialogOverlay>
             <Dialog.Content
+              aria-describedby={undefined}
               style={{ pointerEvents: 'none' }}
               className="fixed inset-0 z-30 flex">
               <div
@@ -56,7 +59,13 @@ export default function Page({ params }: Props) {
                 <Dialog.Close className="absolute right-5 top-5 z-[9999] rounded-full p-1">
                   <XCircle weight="fill" className="text-[2rem]" />
                 </Dialog.Close>
-                <Showcase isOpen client={client} />
+
+                <VisuallyHidden.Root asChild>
+                  <Dialog.Title>{client.name}</Dialog.Title>
+                </VisuallyHidden.Root>
+                <Suspense fallback={null}>
+                  <Showcase isOpen client={client} />
+                </Suspense>
               </div>
             </Dialog.Content>
           </Dialog.Portal>

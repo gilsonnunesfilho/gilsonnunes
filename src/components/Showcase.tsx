@@ -87,11 +87,15 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                     </motion.h2>
                   </motion.div>
 
-                  <motion.div layoutId="paragraph" className="overflow-hidden">
-                    <motion.p layout="position" className="truncate">
-                      Lorem, ipsum dolor sit
-                    </motion.p>
-                  </motion.div>
+                  {isOpen && (
+                    <motion.div
+                      layoutId="paragraph"
+                      className="overflow-hidden">
+                      <motion.p layout="position" className="truncate">
+                        Lorem, ipsum dolor sit
+                      </motion.p>
+                    </motion.div>
+                  )}
                 </motion.div>
               </motion.div>
               {isOpen && (
