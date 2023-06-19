@@ -84,8 +84,30 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                     client.themes?.dark &&
                       'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
                     'absolute inset-0',
+                  )}>
+                  {client.imgSrcBg && (
+                    <motion.div
+                      layoutId="bgImg"
+                      style={{
+                        backgroundImage: `url(${client.imgSrcBg})`,
+                        backgroundRepeat: 'repeat',
+                        backgroundSize: '320px',
+                      }}
+                      className="absolute inset-0"
+                    />
                   )}
-                />
+                  {client.imgSrcFg && (
+                    <motion.div
+                      layoutId="fgImg"
+                      layout="preserve-aspect"
+                      className={cn(
+                        'relative max-w-fit p-5',
+                        isOpen && 'mx-auto',
+                      )}>
+                      <img src={client.imgSrcFg} alt="" />
+                    </motion.div>
+                  )}
+                </motion.div>
                 <motion.div
                   layoutId="labels"
                   className="relative mx-auto mt-auto grid w-full max-w-3xl">
@@ -98,9 +120,9 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                   </motion.div>
 
                   <motion.div layoutId="paragraph" className="overflow-hidden">
-                    {isOpen && (
+                    {isOpen && client.description && (
                       <motion.p layout="position" className="truncate">
-                        Lorem, ipsum dolor sit
+                        {client.description}
                       </motion.p>
                     )}
                   </motion.div>

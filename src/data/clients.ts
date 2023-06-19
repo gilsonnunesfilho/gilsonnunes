@@ -13,6 +13,9 @@ export const themeSchema = z.record(themeNamesSchema, themePropertiesSchema)
 export const clientSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string(),
+  description: z.string().optional(),
+  imgSrcFg: z.string().optional(),
+  imgSrcBg: z.string().optional(),
   themes: themeSchema.optional(),
 })
 
@@ -57,6 +60,9 @@ export const clients = [
   {
     slug: 'beerdock',
     name: 'BeerDock',
+    description: 'Design, Website, Webflow',
+    imgSrcFg: '/images/beerdock-fg.svg',
+    imgSrcBg: '/images/beerdock-bg.png',
     themes: {
       light: {
         accent: '#30211B',
@@ -65,7 +71,7 @@ export const clients = [
       },
       dark: {
         accent: '#F4E8CE',
-        background: '#30211B',
+        background: '#44322C',
         foreground: '#E1A03A',
       },
     },
@@ -326,22 +332,6 @@ export const clients = [
     slug: 'nusa-deli',
     name: 'Nusa Deli',
   },
-  // {
-  //   slug: 'paper-lab',
-  //   name: 'Paper Lab',
-  //   themes: {
-  //     light: {
-  //       accent: '#007879',
-  //       background: '#FFF7E3',
-  //       foreground: '#97301E',
-  //     },
-  //     dark: {
-  //       accent: '#A0E9EE',
-  //       background: '#211D1D',
-  //       foreground: '#FF83C4',
-  //     },
-  //   },
-  // },
 ] as const satisfies Readonly<Clients>
 
 export type ClientSlug = (typeof clients)[number]['slug']
