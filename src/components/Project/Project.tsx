@@ -2,11 +2,14 @@
 
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
-import { usePathname, useRouter } from 'next/navigation'
-import { Tiles22 } from '../TilesGrid/Tiles'
-import { Showcase } from '../Showcase'
 import * as Dialog from '@radix-ui/react-dialog'
-import { rememberScrollPosition } from '@/utils/scrollMemory'
+import { motion } from 'framer-motion'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { Showcase } from '../Showcase'
+import { Tiles22 } from '../TilesGrid/Tiles'
+
+const MotionLink = motion(Link)
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -32,44 +35,8 @@ const cards = items.map((level, i) => {
 export function Project() {
   return (
     <Tiles22 className="relative mx-auto max-w-screen-2xl">
-      {/* <div
-        className={cn(
-          '[--line-color:rgb(0_0_0_/_.15)]',
-          'dark:[--line-color:rgb(255_255_255_/_.15)]',
-          '[background:linear-gradient(to_right,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
-          '[background-size:5px_1px]',
-          'absolute -left-40 -right-40 top-0 h-px bg-white',
-        )}
-      />
-      <div
-        className={cn(
-          '[--line-color:rgb(0_0_0_/_.15)]',
-          'dark:[--line-color:rgb(255_255_255_/_.15)]',
-          '[background:linear-gradient(to_right,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
-          '[background-size:5px_1px]',
-          'absolute -left-40 -right-40 bottom-0 h-px bg-white',
-        )}
-      />
-      <div
-        className={cn(
-          '[--line-color:rgb(0_0_0_/_.15)]',
-          'dark:[--line-color:rgb(255_255_255_/_.15)]',
-          '[background:linear-gradient(to_bottom,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
-          '[background-size:1px_5px]',
-          'absolute -bottom-40 -top-40 left-0 w-px bg-white',
-        )}
-      />
-      <div
-        className={cn(
-          '[--line-color:rgb(0_0_0_/_.15)]',
-          'dark:[--line-color:rgb(255_255_255_/_.15)]',
-          '[background:linear-gradient(to_bottom,var(--line-color),var(--line-color)_50%,transparent_0,transparent)]',
-          '[background-size:1px_5px]',
-          'absolute -bottom-40 -top-40 right-0 w-px bg-white',
-        )}
-      /> */}
-      {cards.map(({ client, level }, index) => (
-        <Item key={client.slug} level={level} index={index} client={client} />
+      {cards.map(({ client, level }) => (
+        <Item key={client.slug} level={level} client={client} />
       ))}
     </Tiles22>
   )
@@ -78,31 +45,35 @@ export function Project() {
 type ItemProps = {
   client: Client
   level: number
-  index: number
 }
 
-function Item({ client, level, index }: ItemProps) {
+function Item({ client, level }: ItemProps) {
   const pathname = usePathname()
-  const router = useRouter()
+
   return (
-    <>
-      <Dialog.Trigger
-        onClick={() => {
-          rememberScrollPosition()
-          router.push('/works/' + client.slug)
-        }}
-        className={cn(
-          getLevelBase(level),
-          getLevelMd(level),
-          getLevelLg(level),
-          'relative min-w-0 text-start',
-        )}>
-        {pathname !== `/works/${client.slug}` ? (
-          <Showcase client={client} />
-        ) : // <ItemClosed client={client} />
-        null}
-      </Dialog.Trigger>
-    </>
+    <div
+      className={cn(
+        getLevelBase(level),
+        getLevelMd(level),
+        getLevelLg(level),
+        'grid min-w-0',
+      )}>
+      {pathname !== '/works/' + client.slug ? (
+        <Dialog.Trigger asChild>
+          <MotionLink
+            href={`/works/${client.slug}`}
+            className="relative select-none"
+            whileTap={{
+              scale: 0.9,
+            }}
+            whileHover={{
+              scale: 1.05,
+            }}>
+            <Showcase client={client} />
+          </MotionLink>
+        </Dialog.Trigger>
+      ) : null}
+    </div>
   )
 }
 

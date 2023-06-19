@@ -4,7 +4,6 @@ import { usePathname, useRouter } from 'next/navigation'
 import { ReactNode, Suspense } from 'react'
 import { NavigationEvents } from './NavigationEvents'
 import * as Dialog from '@radix-ui/react-dialog'
-import { restoreScrollPosition } from '@/utils/scrollMemory'
 
 type Props = {
   children: ReactNode
@@ -21,6 +20,7 @@ export default function Layout({ children, details }: Props) {
       router.push('/test', {
         forceOptimisticNavigation: true,
       })
+    } else {
     }
   }
 
