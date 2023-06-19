@@ -1,9 +1,11 @@
 import { cn } from '@/utils/cn'
+import { ReactNode } from 'react'
+import { DialogWrapper } from './DialogWrapper'
 import './globals.css'
 
 type Props = {
-  children: React.ReactNode
-  // details: React.ReactNode
+  children: ReactNode
+  details: ReactNode
 }
 
 export const metadata = {
@@ -11,17 +13,14 @@ export const metadata = {
   description: 'Lead designer and developer at Fluido',
 }
 
-export default function RootLayout({
-  children,
-}: // details,
-Props) {
+export default function RootLayout({ children, details }: Props) {
   return (
     <html lang="en">
       <body
         className={cn(
           'antialiased',
           '[scrollbar-gutter:stable]',
-          'bg-white text-neutral-600 dark:bg-black dark:text-neutral-400',
+          'bg-white text-black dark:bg-black dark:text-white',
           'scrollbar:w-3.5',
           'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
           'scrollbar-thumb:rounded-full scrollbar-thumb:border-2 scrollbar-thumb:border-solid scrollbar-thumb:bg-clip-content',
@@ -31,8 +30,10 @@ Props) {
           'dark:scrollbar-thumb:bg-neutral-500 dark:hover:scrollbar-thumb:bg-neutral-400',
           'scrollbar-thumb:border-[transparent]',
         )}>
-        {children}
-        {/* {details} */}
+        <DialogWrapper>
+          {children}
+          {details}
+        </DialogWrapper>
       </body>
     </html>
   )

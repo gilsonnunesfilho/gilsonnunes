@@ -3,9 +3,9 @@
 import { Client } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { LayoutGroup, motion } from 'framer-motion'
+import Link from 'next/link'
 import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
 import { sortedClients } from './TilesGrid'
-import Link from 'next/link'
 
 type Props = ComponentPropsWithoutRef<typeof motion.div> & {
   client: Client

@@ -26,7 +26,7 @@ export default function Page({ params }: Props) {
 
   return (
     <>
-      {pathname !== '/test' ? (
+      {pathname !== '/' ? (
         <MotionConfig
           transition={{
             type: 'spring',

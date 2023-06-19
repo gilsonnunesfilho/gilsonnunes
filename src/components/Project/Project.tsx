@@ -34,7 +34,7 @@ const cards = items.map((level, i) => {
 
 export function Project() {
   return (
-    <Tiles22 className="relative mx-auto max-w-screen-2xl">
+    <Tiles22 className="container relative mx-auto">
       {cards.map(({ client, level }) => (
         <Item key={client.slug} level={level} client={client} />
       ))}

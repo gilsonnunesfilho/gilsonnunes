@@ -38,7 +38,7 @@ export function ItemOpen({ client }: ItemProps) {
             <LayoutGroup id={client.slug}>
               {/* <button
                     onClick={() =>
-                      router.push('/test', {
+                      router.push('/', {
                         forceOptimisticNavigation: true,
                       })
                     }>

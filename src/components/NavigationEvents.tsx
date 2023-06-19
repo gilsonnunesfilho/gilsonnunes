@@ -1,10 +1,8 @@
 'use client'
 
 import {
-  restoreScrollPosition,
-  getScrollPosition,
   rememberScrollPosition,
-  clearScrollPosition,
+  restoreScrollPosition,
 } from '@/utils/scrollMemory'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useEffect } from 'react'
@@ -14,7 +12,7 @@ export function NavigationEvents() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    if (pathname === '/test') {
+    if (pathname === '/') {
       restoreScrollPosition()
     } else {
       rememberScrollPosition()
