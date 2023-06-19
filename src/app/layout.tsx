@@ -19,6 +19,7 @@ Props) {
     <html lang="en">
       <body
         className={cn(
+          '[scrollbar-gutter:stable]',
           'bg-white text-neutral-600 dark:bg-black dark:text-neutral-400',
           'scrollbar:w-3.5',
           'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',

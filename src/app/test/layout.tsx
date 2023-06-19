@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation'
 import { ReactNode, Suspense } from 'react'
 import { NavigationEvents } from './NavigationEvents'
 import * as Dialog from '@radix-ui/react-dialog'
+import { restoreScrollPosition } from '@/utils/scrollMemory'
 
 type Props = {
   children: ReactNode
@@ -13,6 +14,7 @@ type Props = {
 export default function Layout({ children, details }: Props) {
   const pathname = usePathname()
   const router = useRouter()
+  const client = pathname.replace('/works/', '')
 
   function handleOpenChange() {
     if (pathname !== '/test') {
@@ -24,7 +26,7 @@ export default function Layout({ children, details }: Props) {
 
   return (
     <>
-      <Dialog.Root onOpenChange={handleOpenChange}>
+      <Dialog.Root key={client} onOpenChange={handleOpenChange}>
         <Suspense fallback={null}>
           <NavigationEvents />
         </Suspense>

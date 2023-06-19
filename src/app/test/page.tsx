@@ -42,7 +42,7 @@ export default function Test({ params }: Props) {
             </p>
           </header>
         </div>
-        <div className="pointer-events-none inset-x-0 z-30 flex h-28 max-w-full justify-center max-md:fixed max-md:bottom-0 md:sticky md:top-0">
+        <div className="pointer-events-none inset-x-0 z-10 flex h-28 max-w-full justify-center max-md:fixed max-md:bottom-0 md:sticky md:top-0">
           <div className="absolute inset-x-0 flex justify-center max-md:bottom-6 md:top-6">
             <QuickAccess />
           </div>

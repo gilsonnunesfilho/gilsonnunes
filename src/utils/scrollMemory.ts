@@ -11,6 +11,17 @@ export const restoreScrollPosition = (): void => {
   }
 }
 
+export const getScrollPosition = (): void => {
+  const scrollPosition = sessionStorage.getItem('scrollPosition')
+  if (scrollPosition) {
+    return JSON.parse(scrollPosition)
+  }
+}
+
+export const clearScrollPosition = (): void => {
+  sessionStorage.removeItem('scrollPosition')
+}
+
 export const hasSameScrollPosition = (): boolean => {
   const scrollPosition = sessionStorage.getItem('scrollPosition')
   if (!scrollPosition) return false

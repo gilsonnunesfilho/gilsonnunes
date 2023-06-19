@@ -1,10 +1,12 @@
 'use client'
 
-import { ItemClosed } from '@/components/ItemClosed'
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Tiles22 } from '../TilesGrid/Tiles'
+import { Showcase } from '../Showcase'
+import * as Dialog from '@radix-ui/react-dialog'
+import { rememberScrollPosition } from '@/utils/scrollMemory'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -81,19 +83,25 @@ type ItemProps = {
 
 function Item({ client, level, index }: ItemProps) {
   const pathname = usePathname()
+  const router = useRouter()
   return (
     <>
-      <div
+      <Dialog.Trigger
+        onClick={() => {
+          rememberScrollPosition()
+          router.push('/works/' + client.slug)
+        }}
         className={cn(
           getLevelBase(level),
           getLevelMd(level),
           getLevelLg(level),
-          'relative min-w-0',
+          'relative min-w-0 text-start',
         )}>
         {pathname !== `/works/${client.slug}` ? (
-          <ItemClosed client={client} />
-        ) : null}
-      </div>
+          <Showcase client={client} />
+        ) : // <ItemClosed client={client} />
+        null}
+      </Dialog.Trigger>
     </>
   )
 }
