@@ -54,7 +54,7 @@ export default function Page({ params }: Props) {
                 style={{ pointerEvents: 'auto' }}
                 className="absolute inset-0 mx-auto h-full max-w-3xl">
                 <Dialog.Close className="absolute right-5 top-5 z-[9999] rounded-full p-1">
-                  <XCircle weight="fill" size="2rem" />
+                  <XCircle weight="fill" className="text-[2rem]" />
                 </Dialog.Close>
                 <Showcase isOpen client={client} />
               </div>

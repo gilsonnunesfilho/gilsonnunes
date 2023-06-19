@@ -61,13 +61,14 @@ function Item({ client, level }: ItemProps) {
       {pathname !== '/works/' + client.slug ? (
         <Dialog.Trigger asChild>
           <MotionLink
+            scroll={false}
             href={`/works/${client.slug}`}
             className="relative select-none"
             whileTap={{
-              scale: 0.9,
+              scale: 0.95,
             }}
             whileHover={{
-              scale: 1.05,
+              scale: 1.02,
             }}>
             <Showcase client={client} />
           </MotionLink>

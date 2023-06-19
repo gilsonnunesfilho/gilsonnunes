@@ -42,6 +42,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             'h-full',
             'overflow-hidden',
             'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
+            !isOpen && 'rounded-xl',
           )}>
           <motion.div
             layoutId="scroll"
@@ -100,10 +101,10 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                   layout="position"
                   className="mx-auto w-full max-w-3xl pb-32">
                   <div className="flex justify-between gap-5 p-5">
-                    <Link href={`/works/${prevClient.slug}`}>
+                    <Link scroll={false} href={`/works/${prevClient.slug}`}>
                       Prev: {prevClient.name}
                     </Link>
-                    <Link href={`/works/${nextClient.slug}`}>
+                    <Link scroll={false} href={`/works/${nextClient.slug}`}>
                       Next: {nextClient.name}
                     </Link>
                   </div>

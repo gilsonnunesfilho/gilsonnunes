@@ -33,7 +33,7 @@ export function ItemOpen({ client }: ItemProps) {
         <Dialog.DialogContent asChild forceMount aria-describedby={undefined}>
           <div className="fixed inset-0 z-50">
             <Dialog.Close className="absolute right-4 top-4">
-              <XCircle size="2rem" weight="fill" />
+              <XCircle weight="fill" className="text-[2rem]" />
             </Dialog.Close>
             <LayoutGroup id={client.slug}>
               {/* <button

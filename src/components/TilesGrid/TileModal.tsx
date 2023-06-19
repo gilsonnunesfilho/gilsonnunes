@@ -96,8 +96,7 @@ export function TileModal({ client, similars }: TileModalProps) {
                         className="group absolute right-5 top-5 rounded-full bg-black/50 p-2 text-white backdrop-blur-xl">
                         <XCircle
                           weight="fill"
-                          size="2rem"
-                          className="relative"
+                          className="relative text-[2rem]"
                         />
                       </Dialog.Close>
                     </motion.div>

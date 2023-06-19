@@ -86,8 +86,7 @@ export function QuickAccess() {
                 className="p-2">
                 <CaretCircleDown
                   weight="fill"
-                  size="1.5rem"
-                  className="max-md:rotate-180"
+                  className="text-2xl leading-none max-md:rotate-180"
                 />
               </motion.div>
             </NavigationMenuTrigger>
@@ -133,7 +132,7 @@ export function QuickAccess() {
                               <Link
                                 href={href}
                                 className="grid justify-items-center gap-1 whitespace-nowrap rounded-lg px-3 py-2 hover:bg-white/10 dark:hover:bg-black/10">
-                                <Icon size="2rem" />
+                                <Icon className="text-[2rem]" />
                                 <div className="lg:hidden">{label}</div>
                                 <div
                                   className="max-lg:hidden"
