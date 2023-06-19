@@ -42,8 +42,8 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             <motion.div
               style={
                 {
-                  '--rounded-t': isOpen ? 40 : 12,
-                  '--rounnded-b': isOpen ? 0 : 12,
+                  '--rounded-t': isOpen ? '40px' : '12px',
+                  '--rounded-b': isOpen ? '0px' : '12px',
                   '--bg-light': client.themes?.light?.background,
                   '--fg-light': client.themes?.light?.foreground,
                   '--accent-light': client.themes?.light?.accent,
@@ -52,17 +52,13 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                   '--accent-dark': client.themes?.dark?.accent,
                 } as CSSWithVars
               }
-              animate={{
-                '--rounded-t': isOpen ? 40 : 12,
-                '--rounnded-b': isOpen ? 0 : 12,
-              }}
               layoutId="showcase"
               className={cn(
                 'absolute inset-0',
                 'h-full',
                 // isOpen ? 'h-full' : 'h-[240px]',
                 'overflow-hidden',
-                'bg-white dark:bg-neutral-900 md:rounded-t-[--rounded-t] md:rounded-b-[--rounded-b]',
+                'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
               )}>
               <motion.div
                 layoutId="scroll"
@@ -101,7 +97,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                     />
                     <motion.div
                       layoutId="labels"
-                      className="relative mt-auto grid">
+                      className="relative mx-auto mt-auto grid w-full max-w-3xl">
                       <motion.div layoutId="header" className="overflow-hidden">
                         <motion.h2
                           layout="position"
@@ -124,7 +120,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       layout="position"
-                      className="pb-32">
+                      className="mx-auto w-full max-w-3xl pb-32">
                       <div className="-z-10 flex justify-between gap-5 p-5">
                         <button
                           onClick={() =>
