@@ -18,11 +18,11 @@ export function generateMetadata({ params }: Props): Metadata {
     themeColor: [
       {
         media: '(prefers-color-scheme: light)',
-        color: client.themes?.light?.accent || 'white',
+        color: client.themes?.light?.background || 'white',
       },
       {
         media: '(prefers-color-scheme: dark)',
-        color: client.themes?.dark?.accent || 'black',
+        color: client.themes?.dark?.background || 'black',
       },
     ],
   }

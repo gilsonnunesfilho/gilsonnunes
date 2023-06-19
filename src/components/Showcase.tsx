@@ -42,7 +42,8 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             <motion.div
               style={
                 {
-                  borderRadius: isOpen ? 40 : 12,
+                  '--rounded-t': isOpen ? 40 : 12,
+                  '--rounnded-b': isOpen ? 0 : 12,
                   '--bg-light': client.themes?.light?.background,
                   '--fg-light': client.themes?.light?.foreground,
                   '--accent-light': client.themes?.light?.accent,
@@ -52,7 +53,8 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                 } as CSSWithVars
               }
               animate={{
-                borderRadius: isOpen ? 40 : 12,
+                '--rounded-t': isOpen ? 40 : 12,
+                '--rounnded-b': isOpen ? 0 : 12,
               }}
               layoutId="showcase"
               className={cn(
@@ -60,7 +62,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                 'h-full',
                 // isOpen ? 'h-full' : 'h-[240px]',
                 'overflow-hidden',
-                'bg-white dark:bg-neutral-900',
+                'bg-white dark:bg-neutral-900 md:rounded-t-[--rounded-t] md:rounded-b-[--rounded-b]',
               )}>
               <motion.div
                 layoutId="scroll"
