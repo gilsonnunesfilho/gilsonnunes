@@ -2,7 +2,6 @@
 
 import {
   clearScrollPosition,
-  getScrollPosition,
   rememberScrollPosition,
   restoreScrollPosition,
 } from '@/utils/scrollMemory'

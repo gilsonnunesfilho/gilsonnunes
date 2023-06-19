@@ -29,10 +29,12 @@ export default function Page({ params }: Props) {
       {pathname !== '/' ? (
         <MotionConfig
           transition={{
-            type: 'spring',
-            mass: 1.75,
-            damping: 30,
-            stiffness: 250,
+            // type: 'spring',
+            // mass: 1.75,
+            // damping: 30,
+            // stiffness: 250,
+            type: 'tween',
+            ease: 'easeInOut',
           }}>
           <Dialog.Portal forceMount>
             <Dialog.DialogOverlay asChild forceMount>

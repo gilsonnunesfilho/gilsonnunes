@@ -73,7 +73,8 @@ function Item({ client, level }: ItemProps) {
             }}>
             <MotionConfig
               transition={{
-                type: 'just',
+                type: 'tween',
+                ease: 'easeInOut',
               }}>
               <Showcase aria-hidden client={client} className="select-none" />
             </MotionConfig>
