@@ -1,6 +1,8 @@
 'use client'
 
 import {
+  clearScrollPosition,
+  getScrollPosition,
   rememberScrollPosition,
   restoreScrollPosition,
 } from '@/utils/scrollMemory'
@@ -12,11 +14,13 @@ export function NavigationEvents() {
   const searchParams = useSearchParams()
 
   useEffect(() => {
+    restoreScrollPosition()
     if (pathname === '/') {
-      restoreScrollPosition()
+      clearScrollPosition()
     } else {
       rememberScrollPosition()
     }
+
     return () => {}
   }, [pathname, searchParams])
 
