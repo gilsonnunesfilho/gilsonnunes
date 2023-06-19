@@ -64,13 +64,14 @@ function Item({ client, level }: ItemProps) {
             scroll={false}
             href={`/works/${client.slug}`}
             className="relative select-none"
+            aria-label={client.name}
             whileTap={{
               scale: 0.95,
             }}
             whileHover={{
               scale: 1.02,
             }}>
-            <Showcase client={client} />
+            <Showcase aria-hidden client={client} className="select-none" />
           </MotionLink>
         </Dialog.Trigger>
       ) : null}

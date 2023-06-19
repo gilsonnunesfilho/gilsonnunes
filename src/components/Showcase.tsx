@@ -13,7 +13,7 @@ type Props = ComponentPropsWithoutRef<typeof motion.div> & {
 }
 
 export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
-  function ({ client, isOpen, ...props }: Props, forwardedRef) {
+  function ({ client, isOpen, className, ...props }: Props, forwardedRef) {
     const clientIndex = sortedClients.findIndex((c) => c.slug === client.slug)
     const prevClient =
       sortedClients[
@@ -43,6 +43,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             'overflow-hidden',
             'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
             !isOpen && 'rounded-xl',
+            className,
           )}>
           <motion.div
             layoutId="scroll"
