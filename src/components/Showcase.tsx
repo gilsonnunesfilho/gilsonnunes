@@ -4,7 +4,12 @@ import { Client } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { LayoutGroup, motion } from 'framer-motion'
 import Link from 'next/link'
-import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
+import {
+  ComponentPropsWithoutRef,
+  ElementRef,
+  forwardRef,
+  useState,
+} from 'react'
 import { sortedClients } from './TilesGrid'
 
 type Props = ComponentPropsWithoutRef<typeof motion.div> & {
@@ -14,6 +19,7 @@ type Props = ComponentPropsWithoutRef<typeof motion.div> & {
 
 export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
   function ({ client, isOpen, className, ...props }: Props, forwardedRef) {
+    const [isAnimating, setIsAnimating] = useState(false)
     const clientIndex = sortedClients.findIndex((c) => c.slug === client.slug)
     const prevClient =
       sortedClients[
@@ -37,12 +43,15 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             } as CSSWithVars
           }
           layoutId="showcase"
+          onLayoutAnimationStart={() => setIsAnimating(true)}
+          onLayoutAnimationComplete={() => setIsAnimating(false)}
           className={cn(
             'absolute inset-0',
             'h-full',
             'overflow-hidden',
             'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
             !isOpen && 'rounded-xl',
+            isAnimating && 'z-20',
             className,
           )}>
           <motion.div
@@ -88,15 +97,13 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                     </motion.h2>
                   </motion.div>
 
-                  {isOpen && (
-                    <motion.div
-                      layoutId="paragraph"
-                      className="overflow-hidden">
+                  <motion.div layoutId="paragraph" className="overflow-hidden">
+                    {isOpen && (
                       <motion.p layout="position" className="truncate">
                         Lorem, ipsum dolor sit
                       </motion.p>
-                    </motion.div>
-                  )}
+                    )}
+                  </motion.div>
                 </motion.div>
               </motion.div>
               {isOpen && (

@@ -3,7 +3,7 @@
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import * as Dialog from '@radix-ui/react-dialog'
-import { motion } from 'framer-motion'
+import { MotionConfig, motion } from 'framer-motion'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { Showcase } from '../Showcase'
@@ -56,7 +56,7 @@ function Item({ client, level }: ItemProps) {
         getLevelBase(level),
         getLevelMd(level),
         getLevelLg(level),
-        'grid min-w-0',
+        'relative grid min-w-0',
       )}>
       {pathname !== '/works/' + client.slug ? (
         <Dialog.Trigger asChild>
@@ -71,7 +71,12 @@ function Item({ client, level }: ItemProps) {
             whileHover={{
               scale: 1.02,
             }}>
-            <Showcase aria-hidden client={client} className="select-none" />
+            <MotionConfig
+              transition={{
+                type: 'just',
+              }}>
+              <Showcase aria-hidden client={client} className="select-none" />
+            </MotionConfig>
           </MotionLink>
         </Dialog.Trigger>
       ) : null}
