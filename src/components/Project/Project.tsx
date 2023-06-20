@@ -65,6 +65,9 @@ function Item({ client, level }: ItemProps) {
             href={`/works/${client.slug}`}
             className="relative select-none"
             aria-label={client.name}
+            initial={{
+              scale: 1,
+            }}
             whileTap={{
               scale: 0.95,
             }}

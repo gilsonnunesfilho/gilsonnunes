@@ -21,6 +21,7 @@ export const clientSchema = z.object({
     .object({
       light: z.string().optional(),
       dark: z.string().optional(),
+      size: z.string().optional(),
     })
     .optional(),
   themes: themeSchema.optional(),
@@ -289,10 +290,11 @@ export const clients = [
   {
     slug: 'papa-capim',
     name: 'Papa Capim',
+    componentName: 'PapaCapim',
     themes: {
       light: {
         accent: '#FDD26E',
-        background: '#64A70B',
+        background: 'white',
         foreground: '#000',
       },
       dark: {
@@ -305,9 +307,10 @@ export const clients = [
   {
     slug: 'parraxaxa',
     name: 'Parraxaxá',
-    imgSrcFg: '/images/parraxaxa-fg.png',
+    // imgSrcFg: '/images/parraxaxa-fg.png',
     imgSrcBg: {
       light: '/images/parraxaxa-bg.jpg',
+      size: 'cover',
     },
     themes: {
       light: {
@@ -341,6 +344,10 @@ export const clients = [
   {
     slug: 'suprema-papeis',
     name: 'Suprema Papeis',
+    imgSrcBg: {
+      light: '/images/suprema-papeis-bg-light.jpg',
+      size: 'cover',
+    },
   },
   {
     slug: 'kit-festas-48',

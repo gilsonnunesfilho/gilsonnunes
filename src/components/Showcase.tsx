@@ -54,6 +54,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
             'h-full',
             'overflow-hidden',
             'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
+            'border border-black/10 dark:border-white/10',
             !isOpen && 'rounded-xl',
             isAnimating && 'z-20',
             className,
@@ -80,15 +81,16 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
               className={cn('h-full', 'relative isolate')}>
               <motion.div
                 layoutId="intro"
-                className={cn('relative flex p-5', 'h-full max-h-80')}>
+                className={cn(
+                  'relative flex p-5',
+                  'h-full max-h-80',
+                  client.themes?.light && 'bg-[--bg-light] text-[--fg-light]',
+                  client.themes?.dark &&
+                    'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
+                )}>
                 <motion.div
-                  layoutId="bgColor"
-                  className={cn(
-                    client.themes?.light && 'bg-[--bg-light] text-[--fg-light]',
-                    client.themes?.dark &&
-                      'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
-                    'absolute inset-0',
-                  )}>
+                  layoutId="imagesContainer"
+                  className={cn('absolute inset-0')}>
                   {client.imgSrcBg && (
                     <motion.div
                       layoutId="bgImg"
@@ -101,7 +103,8 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                             ? `url(${client.imgSrcBg.dark})`
                             : undefined,
                           backgroundRepeat: 'repeat',
-                          backgroundSize: '320px',
+                          backgroundSize: client.imgSrcBg.size ?? '320px',
+                          backgroundPosition: 'center',
                         } as CSSWithVars
                       }
                       className={cn(
