@@ -1,3 +1,11 @@
+import {
+  MultiplosInvestimentos,
+  Beerdock,
+  TheTritones,
+  PortlandConstrucoes,
+  MercadoDaTorre,
+} from '@/components/Illustrations'
+import { FC } from 'react'
 import { z } from 'zod'
 
 export const themeNamesSchema = z.enum(['light', 'dark'])
@@ -13,6 +21,7 @@ export const themeSchema = z.record(themeNamesSchema, themePropertiesSchema)
 export const clientSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string(),
+  component: z.custom<FC<IllustrationProps>>().optional(),
   description: z.string().optional(),
   imgSrcFg: z.string().optional(),
   imgSrcBg: z.string().optional(),
@@ -28,6 +37,7 @@ export const clients = [
   {
     slug: 'multiplos-investimentos',
     name: 'Múltiplos Investimentos',
+    component: MultiplosInvestimentos,
     themes: {
       light: {
         accent: '#0B81C7',
@@ -44,6 +54,7 @@ export const clients = [
   {
     slug: 'mercado-da-torre',
     name: 'Mercado da Torre',
+    component: MercadoDaTorre,
     themes: {
       light: {
         accent: '#F1E9DB',
@@ -61,7 +72,8 @@ export const clients = [
     slug: 'beerdock',
     name: 'BeerDock',
     description: 'Design, Website, Webflow',
-    imgSrcFg: '/images/beerdock-fg.svg',
+    component: Beerdock,
+    // imgSrcFg: '/images/beerdock-fg.svg',
     imgSrcBg: '/images/beerdock-bg.png',
     themes: {
       light: {
@@ -111,6 +123,7 @@ export const clients = [
   {
     slug: 'the-tritones',
     name: 'The Tritones',
+    component: TheTritones,
     themes: {
       light: {
         accent: '#877550',
@@ -175,6 +188,7 @@ export const clients = [
   {
     slug: 'portland-construcoes',
     name: 'Portland Construções',
+    component: PortlandConstrucoes,
     themes: {
       light: {
         accent: '#D7552A',

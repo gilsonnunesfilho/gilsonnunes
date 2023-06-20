@@ -107,16 +107,29 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                       <img src={client.imgSrcFg} alt="" />
                     </motion.div>
                   )}
+                  {client.component && (
+                    <motion.div
+                      layoutId="component"
+                      layout="preserve-aspect"
+                      className="h-full p-5">
+                      <client.component
+                        isOpen={isOpen}
+                        className="relative h-full w-full"
+                      />
+                    </motion.div>
+                  )}
                 </motion.div>
                 <motion.div
                   layoutId="labels"
                   className="relative mx-auto mt-auto grid w-full max-w-3xl">
                   <motion.div layoutId="header" className="overflow-hidden">
-                    <motion.h2
-                      layout="position"
-                      className="truncate text-xl font-bold leading-normal">
-                      {client.name}
-                    </motion.h2>
+                    {isOpen || !client.component ? (
+                      <motion.h2
+                        layout="position"
+                        className="truncate text-xl font-bold leading-normal">
+                        {client.name}
+                      </motion.h2>
+                    ) : null}
                   </motion.div>
 
                   <motion.div layoutId="paragraph" className="overflow-hidden">
