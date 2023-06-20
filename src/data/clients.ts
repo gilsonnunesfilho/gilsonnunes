@@ -4,6 +4,8 @@ import {
   TheTritones,
   PortlandConstrucoes,
   MercadoDaTorre,
+  FluidoCms,
+  KitFestas48,
 } from '@/components/Illustrations'
 import { FC } from 'react'
 import { z } from 'zod'
@@ -73,7 +75,6 @@ export const clients = [
     name: 'BeerDock',
     description: 'Design, Website, Webflow',
     component: Beerdock,
-    // imgSrcFg: '/images/beerdock-fg.svg',
     imgSrcBg: '/images/beerdock-bg.png',
     themes: {
       light: {
@@ -91,6 +92,7 @@ export const clients = [
   {
     slug: 'forneiro-pizza-bar',
     name: 'Forneiro Pizza Bar',
+    imgSrcBg: '/images/forneiro-pizza-bar-bg.jpg',
     themes: {
       light: {
         accent: '#000000',
@@ -237,6 +239,7 @@ export const clients = [
   {
     slug: 'fluido-cms',
     name: 'Fluido CMS',
+    component: FluidoCms,
     themes: {
       light: {
         accent: '#007AFF',
@@ -301,6 +304,8 @@ export const clients = [
   {
     slug: 'parraxaxa',
     name: 'Parraxaxá',
+    imgSrcBg: '/images/parraxaxa-bg.jpg',
+    imgSrcFg: '/images/parraxaxa-fg.png',
     themes: {
       light: {
         accent: '#33AACC',
@@ -337,6 +342,19 @@ export const clients = [
   {
     slug: 'kit-festas-48',
     name: 'Kit Festas 48',
+    component: KitFestas48,
+    themes: {
+      light: {
+        background: '#FFB8BB',
+        foreground: '#69331F',
+        accent: '#8DB3E0',
+      },
+      dark: {
+        background: '#3D75BA',
+        foreground: '#F2D896',
+        accent: '#F2666D',
+      },
+    },
   },
   {
     slug: 'surfix',
