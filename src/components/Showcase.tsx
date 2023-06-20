@@ -92,12 +92,24 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                   {client.imgSrcBg && (
                     <motion.div
                       layoutId="bgImg"
-                      style={{
-                        backgroundImage: `url(${client.imgSrcBg})`,
-                        backgroundRepeat: 'repeat',
-                        backgroundSize: '320px',
-                      }}
-                      className="absolute inset-0"
+                      style={
+                        {
+                          '--bg-img-light': client.imgSrcBg.light
+                            ? `url(${client.imgSrcBg.light})`
+                            : undefined,
+                          '--bg-img-dark': client.imgSrcBg.dark
+                            ? `url(${client.imgSrcBg.dark})`
+                            : undefined,
+                          backgroundRepeat: 'repeat',
+                          backgroundSize: '320px',
+                        } as CSSWithVars
+                      }
+                      className={cn(
+                        'absolute inset-0',
+                        client.imgSrcBg?.light && 'bg-[image:--bg-img-light]',
+                        client.imgSrcBg?.dark &&
+                          'dark:bg-[image:--bg-img-dark]',
+                      )}
                     />
                   )}
                   {client.imgSrcFg && (

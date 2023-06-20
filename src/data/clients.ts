@@ -17,7 +17,12 @@ export const clientSchema = z.object({
   componentName: z.custom<keyof typeof Illustrations>().optional(),
   description: z.string().optional(),
   imgSrcFg: z.string().optional(),
-  imgSrcBg: z.string().optional(),
+  imgSrcBg: z
+    .object({
+      light: z.string().optional(),
+      dark: z.string().optional(),
+    })
+    .optional(),
   themes: themeSchema.optional(),
 })
 
@@ -66,7 +71,9 @@ export const clients = [
     name: 'BeerDock',
     description: 'Design, Website, Webflow',
     componentName: 'Beerdock',
-    imgSrcBg: '/images/beerdock-bg.png',
+    imgSrcBg: {
+      light: '/images/beerdock-bg.png',
+    },
     themes: {
       light: {
         accent: '#30211B',
@@ -83,7 +90,10 @@ export const clients = [
   {
     slug: 'forneiro-pizza-bar',
     name: 'Forneiro Pizza Bar',
-    imgSrcBg: '/images/forneiro-pizza-bar-bg.jpg',
+    imgSrcBg: {
+      light: '/images/forneiro-pizza-bar-bg-light.jpg',
+      dark: '/images/forneiro-pizza-bar-bg-dark.jpg',
+    },
     themes: {
       light: {
         accent: '#000000',
@@ -295,8 +305,10 @@ export const clients = [
   {
     slug: 'parraxaxa',
     name: 'Parraxaxá',
-    imgSrcBg: '/images/parraxaxa-bg.jpg',
     imgSrcFg: '/images/parraxaxa-fg.png',
+    imgSrcBg: {
+      light: '/images/parraxaxa-bg.jpg',
+    },
     themes: {
       light: {
         accent: '#33AACC',
