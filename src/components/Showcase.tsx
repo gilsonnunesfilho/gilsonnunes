@@ -1,5 +1,6 @@
 'use client'
 
+import * as Illustrations from '@/components/Illustrations'
 import { Client } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { LayoutGroup, motion } from 'framer-motion'
@@ -26,6 +27,9 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
         clientIndex === 0 ? sortedClients.length - 1 : clientIndex - 1
       ]
     const nextClient = sortedClients[(clientIndex + 1) % sortedClients.length]
+    const Illustration = client.componentName
+      ? Illustrations[client.componentName]
+      : null
 
     return (
       <LayoutGroup id={client.slug}>
@@ -107,12 +111,12 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                       <img src={client.imgSrcFg} alt="" />
                     </motion.div>
                   )}
-                  {client.component && (
+                  {client.componentName && Illustration && (
                     <motion.div
                       layoutId="component"
                       layout="preserve-aspect"
                       className="h-full p-5">
-                      <client.component
+                      <Illustration
                         isOpen={isOpen}
                         className="relative h-full w-full"
                       />
@@ -123,7 +127,7 @@ export const Showcase = forwardRef<ElementRef<typeof motion.div>, Props>(
                   layoutId="labels"
                   className="relative mx-auto mt-auto grid w-full max-w-3xl">
                   <motion.div layoutId="header" className="overflow-hidden">
-                    {isOpen || !client.component ? (
+                    {isOpen || !client.componentName ? (
                       <motion.h2
                         layout="position"
                         className="truncate text-xl font-bold leading-normal">

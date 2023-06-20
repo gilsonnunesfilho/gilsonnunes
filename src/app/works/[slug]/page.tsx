@@ -1,7 +1,6 @@
 import { Showcase } from '@/components/Showcase'
 import { clients, clientSchema } from '@/data/clients'
 import { Metadata } from 'next'
-import Link from 'next/link'
 
 type Props = {
   params: { slug: string }

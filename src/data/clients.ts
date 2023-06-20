@@ -1,14 +1,5 @@
-import {
-  MultiplosInvestimentos,
-  Beerdock,
-  TheTritones,
-  PortlandConstrucoes,
-  MercadoDaTorre,
-  FluidoCms,
-  KitFestas48,
-} from '@/components/Illustrations'
-import { FC } from 'react'
 import { z } from 'zod'
+import * as Illustrations from '@/components/Illustrations'
 
 export const themeNamesSchema = z.enum(['light', 'dark'])
 
@@ -23,7 +14,7 @@ export const themeSchema = z.record(themeNamesSchema, themePropertiesSchema)
 export const clientSchema = z.object({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   name: z.string(),
-  component: z.custom<FC<IllustrationProps>>().optional(),
+  componentName: z.custom<keyof typeof Illustrations>().optional(),
   description: z.string().optional(),
   imgSrcFg: z.string().optional(),
   imgSrcBg: z.string().optional(),
@@ -39,7 +30,7 @@ export const clients = [
   {
     slug: 'multiplos-investimentos',
     name: 'Múltiplos Investimentos',
-    component: MultiplosInvestimentos,
+    componentName: 'MultiplosInvestimentos',
     themes: {
       light: {
         accent: '#0B81C7',
@@ -56,7 +47,7 @@ export const clients = [
   {
     slug: 'mercado-da-torre',
     name: 'Mercado da Torre',
-    component: MercadoDaTorre,
+    componentName: 'MercadoDaTorre',
     themes: {
       light: {
         accent: '#F1E9DB',
@@ -74,7 +65,7 @@ export const clients = [
     slug: 'beerdock',
     name: 'BeerDock',
     description: 'Design, Website, Webflow',
-    component: Beerdock,
+    componentName: 'Beerdock',
     imgSrcBg: '/images/beerdock-bg.png',
     themes: {
       light: {
@@ -125,7 +116,7 @@ export const clients = [
   {
     slug: 'the-tritones',
     name: 'The Tritones',
-    component: TheTritones,
+    componentName: 'TheTritones',
     themes: {
       light: {
         accent: '#877550',
@@ -190,7 +181,7 @@ export const clients = [
   {
     slug: 'portland-construcoes',
     name: 'Portland Construções',
-    component: PortlandConstrucoes,
+    componentName: 'PortlandConstrucoes',
     themes: {
       light: {
         accent: '#D7552A',
@@ -239,7 +230,7 @@ export const clients = [
   {
     slug: 'fluido-cms',
     name: 'Fluido CMS',
-    component: FluidoCms,
+    componentName: 'FluidoCms',
     themes: {
       light: {
         accent: '#007AFF',
@@ -342,7 +333,7 @@ export const clients = [
   {
     slug: 'kit-festas-48',
     name: 'Kit Festas 48',
-    component: KitFestas48,
+    componentName: 'KitFestas48',
     themes: {
       light: {
         background: '#FFB8BB',
