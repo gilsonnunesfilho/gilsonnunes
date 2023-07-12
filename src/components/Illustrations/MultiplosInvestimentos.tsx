@@ -12,7 +12,7 @@ export const MultiplosInvestimentos = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 192 178"
-    className={cn('', className)}
+    className={cn('h-full w-full', className)}
     {...props}>
     <motion.g
       initial={{ y: 0 }}

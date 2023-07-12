@@ -9,7 +9,7 @@ export const KitFestas48 = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 768 641"
-    className={cn('', className)}
+    className={cn('h-full w-full p-5', className)}
     {...props}>
     <g filter="url(#a)">
       <path

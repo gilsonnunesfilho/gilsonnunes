@@ -1,7 +1,7 @@
 'use client'
 
 import { XCircle } from '@/components/Icon'
-import { Showcase } from '@/components/Showcase'
+import { Showcase } from '@/components/Showcase/Showcase'
 import { clientSchema, clients } from '@/data/clients'
 import * as Dialog from '@radix-ui/react-dialog'
 import * as VisuallyHidden from '@radix-ui/react-visually-hidden'
@@ -54,7 +54,7 @@ export default function Page({ params }: Props) {
             <Dialog.Content
               aria-describedby={undefined}
               style={{ pointerEvents: 'none' }}
-              className="fixed inset-0 z-30 flex">
+              className="fixed inset-x-0 bottom-0 top-0 z-30 flex md:top-10">
               <div
                 style={{ pointerEvents: 'auto' }}
                 className="absolute inset-0 mx-auto h-full max-w-3xl">

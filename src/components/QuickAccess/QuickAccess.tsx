@@ -22,7 +22,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
-import AVATAR from './avatar.webp'
+import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
   { href: '/works', label: 'Works', icon: CursorClick, shortcut: 'W' },

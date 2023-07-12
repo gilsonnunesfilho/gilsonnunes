@@ -9,7 +9,7 @@ export const PortlandConstrucoes = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 228 179"
-    className={cn('', className)}
+    className={cn('h-full w-full', className)}
     {...props}>
     <path
       fill="#D7552A"

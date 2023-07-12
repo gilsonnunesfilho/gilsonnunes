@@ -9,7 +9,7 @@ export const PapaCapim = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 533 462"
-    className={cn('', className)}
+    className={cn('h-full w-full', className)}
     {...props}>
     <path
       fill="#64A70B"

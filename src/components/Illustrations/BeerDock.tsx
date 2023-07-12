@@ -9,7 +9,7 @@ export const Beerdock = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 238 181"
-    className={cn('', className)}
+    className={cn('h-full w-full p-5', className)}
     {...props}>
     <path
       fill="#F4E8CE"

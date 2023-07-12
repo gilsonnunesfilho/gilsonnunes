@@ -9,7 +9,7 @@ export const FluidoCms = ({
     xmlns="http://www.w3.org/2000/svg"
     fill="none"
     viewBox="0 0 378 287"
-    className={cn('', className)}
+    className={cn('h-full w-full', className)}
     {...props}>
     <path
       fill="url(#a)"

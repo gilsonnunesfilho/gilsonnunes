@@ -1,4 +1,4 @@
-import { Showcase } from '@/components/Showcase'
+import { Showcase } from '@/components/Showcase/Showcase'
 import { clients, clientSchema } from '@/data/clients'
 import { Metadata } from 'next'
 
@@ -21,11 +21,11 @@ export function generateMetadata({ params }: Props): Metadata {
     themeColor: [
       {
         media: '(prefers-color-scheme: light)',
-        color: client.themes?.light?.accent || 'white',
+        color: client.themes?.light?.background || 'white',
       },
       {
         media: '(prefers-color-scheme: dark)',
-        color: client.themes?.dark?.accent || 'black',
+        color: client.themes?.dark?.background || 'black',
       },
     ],
   }
@@ -35,5 +35,5 @@ export default function Page({ params }: { params: { slug: string } }) {
   const client = clients.find((client) => client.slug === params.slug)
   const currentClient = clientSchema.parse(client)
 
-  return <Showcase client={currentClient} isOpen />
+  return <Showcase client={currentClient} isOpen isStandalone />
 }

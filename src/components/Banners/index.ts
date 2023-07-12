@@ -1,0 +1,8 @@
+export { BannerBeerdock } from './BannerBeerdock'
+export { BannerFluidoCms } from './BannerFluidoCms'
+export { BannerKitFestas48 } from './BannerKitFestas48'
+export { BannerMercadoDaTorre } from './BannerMercadoDaTorre'
+export { BannerMultiplosInvestimentos } from './BannerMultiplosInvestimentos'
+export { BannerPapaCapim } from './BannerPapaCapim'
+export { BannerPortlandConstrucoes } from './BannerPortlandConstrucoes'
+export { BannerTheTritones } from './BannerTheTritones'

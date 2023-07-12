@@ -3,13 +3,11 @@
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import * as Dialog from '@radix-ui/react-dialog'
-import { MotionConfig, motion } from 'framer-motion'
+import { MotionConfig } from 'framer-motion'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
-import { Showcase } from '../Showcase'
+import { usePathname } from 'next/navigation'
+import { Showcase } from '../Showcase/Showcase'
 import { Tiles22 } from '../TilesGrid/Tiles'
-
-const MotionLink = motion(Link)
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -60,28 +58,19 @@ function Item({ client, level }: ItemProps) {
       )}>
       {pathname !== '/works/' + client.slug ? (
         <Dialog.Trigger asChild>
-          <MotionLink
-            scroll={false}
+          <Link
+            // scroll={false}
             href={`/works/${client.slug}`}
-            className="relative select-none"
-            aria-label={client.name}
-            initial={{
-              scale: 1,
-            }}
-            whileTap={{
-              scale: 0.95,
-            }}
-            whileHover={{
-              scale: 1.02,
-            }}>
+            className="relative select-none transition-transform duration-200 ease-in-out hover:scale-110 active:scale-95"
+            aria-label={client.name}>
             <MotionConfig
               transition={{
                 type: 'tween',
                 ease: 'easeInOut',
               }}>
-              <Showcase aria-hidden client={client} className="select-none" />
+              <Showcase aria-hidden client={client} />
             </MotionConfig>
-          </MotionLink>
+          </Link>
         </Dialog.Trigger>
       ) : null}
     </div>

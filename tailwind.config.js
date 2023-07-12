@@ -29,6 +29,7 @@ module.exports = {
     },
   },
   plugins: [
+    require('@tailwindcss/typography'),
     require('./src/tailwind-plugins/tailwind-plugin-auto-grid.cjs'),
     require('./src/tailwind-plugins/tailwind-plugin-dynamic-viewport.cjs'),
     require('./src/tailwind-plugins/tailwind-plugin-scrollbar.cjs'),
