@@ -38,9 +38,7 @@ export function ItemOpen({ client }: ItemProps) {
             <LayoutGroup id={client.slug}>
               {/* <button
                     onClick={() =>
-                      router.push('/', {
-                        forceOptimisticNavigation: true,
-                      })
+                      router.push('/')
                     }>
                     <motion.div
                       initial={{

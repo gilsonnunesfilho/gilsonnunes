@@ -16,9 +16,7 @@ export function DialogWrapper({ children }: Props) {
 
   function handleOpenChange() {
     if (pathname !== '/') {
-      router.push('/', {
-        forceOptimisticNavigation: true,
-      })
+      router.push('/')
     }
   }
   return (
