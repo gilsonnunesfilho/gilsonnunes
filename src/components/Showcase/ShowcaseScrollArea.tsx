@@ -37,3 +37,5 @@ export const ScrollArea = forwardRef<
     </RScrollArea.Root>
   )
 })
+
+ScrollArea.displayName = 'ShowcaseScrollArea'

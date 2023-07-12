@@ -35,3 +35,5 @@ export const Intro = forwardRef<ElementRef<typeof motion.div>, Props>(
     )
   },
 )
+
+Intro.displayName = 'ShowcaseIntro'

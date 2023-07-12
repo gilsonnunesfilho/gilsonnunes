@@ -16,3 +16,5 @@ export const Viewport = forwardRef<ElementRef<typeof motion.div>, Props>(
     )
   },
 )
+
+Viewport.displayName = 'ShowcaseViewport'
