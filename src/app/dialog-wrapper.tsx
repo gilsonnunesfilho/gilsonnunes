@@ -16,11 +16,14 @@ export function DialogWrapper({ children }: Props) {
 
   function handleOpenChange() {
     if (pathname !== '/') {
-      router.push('/')
+      router.back()
     }
   }
   return (
-    <Dialog.Root key={client} onOpenChange={handleOpenChange}>
+    <Dialog.Root
+      key={client}
+      open={pathname !== '/'}
+      onOpenChange={handleOpenChange}>
       <Suspense fallback={null}>
         <NavigationEvents />
       </Suspense>

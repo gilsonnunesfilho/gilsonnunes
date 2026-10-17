@@ -23,21 +23,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: client.name }
 }
 
-export async function generateViewport({ params }: Props): Promise<Viewport> {
-  const client = await getClient(params)
-
-  return {
-    themeColor: [
-      {
-        media: '(prefers-color-scheme: light)',
-        color: client.themes?.light?.background || 'white',
-      },
-      {
-        media: '(prefers-color-scheme: dark)',
-        color: client.themes?.dark?.background || 'black',
-      },
-    ],
-  }
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: 'white' },
+    { media: '(prefers-color-scheme: dark)', color: 'black' },
+  ],
 }
 
 export default async function Page({ params }: Props) {
