@@ -8,7 +8,7 @@ type Props = {
 
 export const metadata = {
   title: 'Gilson Nunes',
-  description: 'Lead designer and developer at Fluido',
+  description: 'Design Engineer and Interaction Designer.',
 }
 
 export default function RootLayout({ children }: Props) {
