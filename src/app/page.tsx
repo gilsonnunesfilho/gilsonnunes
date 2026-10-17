@@ -1,14 +1,14 @@
-import { Project } from '@/components/Project'
-import { QuickAccess } from '@/components/QuickAccess'
+import { Project } from '@/components/project'
+import { QuickAccess } from '@/components/quick-access'
 import Link from 'next/link'
 
 export default function Page() {
   return (
     <>
       <div className="">
-        <div className="mx-auto max-w-screen-2xl">
+        <div className="mx-auto max-w-[theme(screens.2xl)]">
           <header className="mx-auto max-w-[40ch] px-5 py-20 text-center text-2xl font-bold md:text-3xl lg:text-4xl">
-            <h1 className="[text-wrap:balance]">
+            <h1 className="text-balance">
               Hey there! I&apos;m Gilson, a lead designer, developer, and the
               proud founder of{' '}
               <Link
@@ -19,7 +19,7 @@ export default function Page() {
               . Welcome to my little corner of the web, where I showcase my work
               and you can learn a bit about&nbsp;me.
             </h1>
-            <p className="mt-10 [text-wrap:balance]">
+            <p className="mt-10 text-balance">
               Got an exciting project in mind?{' '}
               <Link
                 className="text-black hover:text-cyan-600 dark:text-white"

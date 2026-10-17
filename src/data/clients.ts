@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import * as Banners from '@/components/Banners'
+import * as Banners from '@/components/banners'
 
 export const themeNamesSchema = z.enum(['light', 'dark'])
 

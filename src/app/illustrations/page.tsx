@@ -1,4 +1,4 @@
-import { MultiplosInvestimentos } from '@/components/Illustrations/MultiplosInvestimentos'
+import { MultiplosInvestimentos } from '@/components/illustrations/multiplos-investimentos'
 
 export default function Page() {
   return (

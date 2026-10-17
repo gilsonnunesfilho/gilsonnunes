@@ -1,9 +1,9 @@
-import { Showcase } from '@/components/Showcase/Showcase'
+import { Showcase } from '@/components/showcase/showcase'
 import { clients, clientSchema } from '@/data/clients'
-import { Metadata } from 'next'
+import { Metadata, Viewport } from 'next'
 
 type Props = {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export function generateStaticParams() {
@@ -12,12 +12,21 @@ export function generateStaticParams() {
   }))
 }
 
-export function generateMetadata({ params }: Props): Metadata {
-  const currentClient = clients.find((client) => client.slug === params.slug)
-  const client = clientSchema.parse(currentClient)
+async function getClient(params: Props['params']) {
+  const { slug } = await params
+  return clientSchema.parse(clients.find((client) => client.slug === slug))
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const client = await getClient(params)
+
+  return { title: client.name }
+}
+
+export async function generateViewport({ params }: Props): Promise<Viewport> {
+  const client = await getClient(params)
 
   return {
-    title: client.name,
     themeColor: [
       {
         media: '(prefers-color-scheme: light)',
@@ -31,9 +40,8 @@ export function generateMetadata({ params }: Props): Metadata {
   }
 }
 
-export default function Page({ params }: { params: { slug: string } }) {
-  const client = clients.find((client) => client.slug === params.slug)
-  const currentClient = clientSchema.parse(client)
+export default async function Page({ params }: Props) {
+  const client = await getClient(params)
 
-  return <Showcase client={currentClient} isOpen isStandalone />
+  return <Showcase client={client} isOpen isStandalone />
 }

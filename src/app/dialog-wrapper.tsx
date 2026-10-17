@@ -1,7 +1,7 @@
 'use client'
 
 import * as Dialog from '@radix-ui/react-dialog'
-import { NavigationEvents } from '@/components/NavigationEvents'
+import { NavigationEvents } from '@/components/navigation-events'
 import { ReactNode, Suspense } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 

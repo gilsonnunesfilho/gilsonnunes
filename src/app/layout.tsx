@@ -1,6 +1,6 @@
 import { cn } from '@/utils/cn'
 import { ReactNode } from 'react'
-import { DialogWrapper } from './DialogWrapper'
+import { DialogWrapper } from './dialog-wrapper'
 import './globals.css'
 
 type Props = {
@@ -19,7 +19,7 @@ export default function RootLayout({ children, details }: Props) {
       <body
         className={cn(
           'antialiased',
-          '[scrollbar-gutter:stable]',
+          'scrollbar-gutter-stable',
           'bg-white text-black dark:bg-black dark:text-white',
           'scrollbar:w-3.5',
           'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
