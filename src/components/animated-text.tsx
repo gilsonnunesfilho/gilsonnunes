@@ -10,31 +10,20 @@ type Props = ComponentProps<typeof motion.h1> & {
   tag?: Tag
 }
 
-function getTag(tag: Tag) {
-  switch (tag) {
-    case 'h6':
-      return motion.h6
-    case 'h5':
-      return motion.h5
-    case 'h4':
-      return motion.h4
-    case 'h3':
-      return motion.h3
-    case 'h2':
-      return motion.h2
-    case 'h1':
-      return motion.h1
-    case 'p':
-      return motion.p
-    case 'span':
-      return motion.span
-    case 'div':
-      return motion.div
-  }
+const tags = {
+  h1: motion.h1,
+  h2: motion.h2,
+  h3: motion.h3,
+  h4: motion.h4,
+  h5: motion.h5,
+  h6: motion.h6,
+  p: motion.p,
+  span: motion.span,
+  div: motion.div,
 }
 
 export function AnimatedText({ className, tag = 'h2', ...props }: Props) {
-  const Tag = getTag(tag)
+  const Tag = tags[tag]
 
   return (
     <Tag

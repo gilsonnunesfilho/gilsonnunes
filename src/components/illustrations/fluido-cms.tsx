@@ -1,7 +1,7 @@
 import { cn } from '@/utils/cn'
 
 export const FluidoCms = ({
-  isOpen,
+  isOpen: _isOpen,
   className,
   ...props
 }: IllustrationProps) => (

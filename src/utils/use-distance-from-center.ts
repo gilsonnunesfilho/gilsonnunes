@@ -8,7 +8,7 @@ type MotionValueCoordinates = {
 
 export function useDistanceFromCenter({ x, y }: MotionValueCoordinates) {
   const ref = useRef<HTMLButtonElement>(null)
-  const [bounds, setBounds] = useState(() => getBoundingRect(ref.current))
+  const [bounds, setBounds] = useState(() => getBoundingRect(null))
   const mouseX = useMotionValue(Infinity)
   const mouseY = useMotionValue(Infinity)
   const safeX = x ?? mouseX ?? 0

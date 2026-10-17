@@ -17,50 +17,47 @@ type TileProps = React.ComponentProps<typeof motion.button> & {
 }
 
 function getLevelBase(level: number) {
-  let className: string
   switch (level) {
     case 1:
-      return (className = 'col-[span_1] row-[span_1]')
+      return 'col-[span_1] row-[span_1]'
     case 2:
-      return (className = 'col-[span_2] row-[span_1]')
+      return 'col-[span_2] row-[span_1]'
     case 3:
-      return (className = 'col-[span_2] row-[span_2]')
+      return 'col-[span_2] row-[span_2]'
     case 4:
-      return (className = 'col-[span_3] row-[span_2]')
+      return 'col-[span_3] row-[span_2]'
     case 5:
-      return (className = 'col-[span_3] row-[span_3]')
+      return 'col-[span_3] row-[span_3]'
   }
 }
 
 function getLevelMd(level: number) {
-  let className: string
   switch (level) {
     case 1:
-      return (className = 'md:col-[span_2] md:row-[span_1]')
+      return 'md:col-[span_2] md:row-[span_1]'
     case 2:
-      return (className = 'md:col-[span_4] md:row-[span_1]')
+      return 'md:col-[span_4] md:row-[span_1]'
     case 3:
-      return (className = 'md:col-[span_4] md:row-[span_2]')
+      return 'md:col-[span_4] md:row-[span_2]'
     case 4:
-      return (className = 'md:col-[span_4] md:row-[span_3]')
+      return 'md:col-[span_4] md:row-[span_3]'
     case 5:
-      return (className = 'md:col-[span_6] md:row-[span_3]')
+      return 'md:col-[span_6] md:row-[span_3]'
   }
 }
 
 function getLevelLg(level: number) {
-  let className: string
   switch (level) {
     case 1:
-      return (className = 'lg:col-span-1 lg:row-[span_2]')
+      return 'lg:col-span-1 lg:row-[span_2]'
     case 2:
-      return (className = 'lg:col-span-2 lg:row-[span_2]')
+      return 'lg:col-span-2 lg:row-[span_2]'
     case 3:
-      return (className = 'lg:col-span-2 lg:row-[span_3]')
+      return 'lg:col-span-2 lg:row-[span_3]'
     case 4:
-      return (className = 'lg:col-span-2 lg:row-[span_4]')
+      return 'lg:col-span-2 lg:row-[span_4]'
     case 5:
-      return (className = 'lg:col-span-2 lg:row-[span_5]')
+      return 'lg:col-span-2 lg:row-[span_5]'
   }
 }
 
@@ -68,8 +65,8 @@ export function Tile({
   className,
   client,
 
-  href,
-  index,
+  href: _href,
+  index: _index,
   level,
   ...props
 }: TileProps) {
