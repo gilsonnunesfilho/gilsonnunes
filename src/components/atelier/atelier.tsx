@@ -17,6 +17,9 @@ import {
 } from '@/data/experiments'
 import { cn } from '@/utils/cn'
 import { CSSProperties } from 'react'
+import { AutoFix } from './demos/auto-fix'
+import { FlutedGlassDemo } from './demos/fluted-glass'
+import { ElasticSlider } from './demos/elastic-slider'
 import { MacosDock } from './demos/macos-dock'
 import { QuickAccess } from '@/components/quick-access'
 import { ExperimentCover } from './experiment-cover'
@@ -119,9 +122,24 @@ function ExperimentSheet({
 }) {
   return (
     <div className="mx-auto max-w-4xl px-6 pt-10 pb-32 md:px-12">
+      {experiment.slug === 'auto-fix' && (
+        <div className="mb-10 overflow-hidden rounded-2xl bg-neutral-100 dark:bg-neutral-900">
+          <AutoFix />
+        </div>
+      )}
       {experiment.slug === 'macos-dock' && (
         <div className="mb-10 grid min-h-64 place-items-center overflow-hidden rounded-2xl bg-neutral-100 px-4 pt-24 pb-8 dark:bg-neutral-900">
           <MacosDock />
+        </div>
+      )}
+      {experiment.slug === 'elastic-slider' && (
+        <div className="mb-10 grid min-h-64 place-items-center rounded-2xl bg-neutral-100 px-4 py-8 dark:bg-neutral-900">
+          <ElasticSlider />
+        </div>
+      )}
+      {experiment.slug === 'fluted-glass' && (
+        <div className="mb-10 overflow-hidden rounded-2xl bg-neutral-100 py-8 dark:bg-neutral-900">
+          <FlutedGlassDemo />
         </div>
       )}
       {experiment.slug === 'quick-access' && (

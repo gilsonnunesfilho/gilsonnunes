@@ -1,6 +1,7 @@
 import { Experiment } from '@/data/experiments'
 import { cn } from '@/utils/cn'
 import { EscLogo } from './demos/esc-logo'
+import { FlutedGlass } from './demos/fluted-glass'
 import { ComponentProps, CSSProperties } from 'react'
 
 type Props = ComponentProps<'div'> & {
@@ -71,6 +72,24 @@ function CoverArt({ slug }: { slug: string }) {
         </div>
       )
     }
+    case 'elastic-slider':
+      return (
+        <div className="flex w-[72%] items-center gap-[6%]">
+          <div className="aspect-square w-[10%] rounded-full bg-white/80" />
+          <div
+            className={cn(
+              'h-[0.7em] flex-1 overflow-hidden rounded-full',
+              glass,
+            )}
+            style={{
+              transform: 'scaleX(1.12) scaleY(0.85)',
+              transformOrigin: 'left',
+            }}>
+            <div className="h-full w-[85%] rounded-full bg-white/85" />
+          </div>
+          <div className="aspect-square w-[10%] translate-x-[40%] scale-125 rounded-full bg-white/80" />
+        </div>
+      )
     case 'ios-menu':
       return (
         <div
@@ -85,6 +104,50 @@ function CoverArt({ slug }: { slug: string }) {
               style={{ width: `${w * 100}%` } as CSSProperties}
             />
           ))}
+        </div>
+      )
+    case 'fluted-glass':
+      return (
+        <div className="relative aspect-square w-[64%]">
+          <div className="absolute top-[8%] left-[6%] size-[46%] rounded-full bg-[#ffe600]" />
+          <div className="absolute right-[4%] bottom-[10%] size-[40%] rounded-full bg-[#ff0080]" />
+          <FlutedGlass className="absolute inset-[12%] rounded-[12%] [&>div:first-child]:bg-[repeating-linear-gradient(to_right,rgb(255_255_255/0.25)_0.0625rem,transparent_0.6rem)]" />
+        </div>
+      )
+    case 'auto-fix':
+      return (
+        <div className="relative aspect-[3/2] w-[64%]">
+          <div className="absolute inset-0 rounded-[6%] border border-dashed border-white/70" />
+          <div
+            className="absolute inset-0 border border-white bg-white/30"
+            style={{ transform: 'translate(-8%, 22%) rotate(8deg)' }}>
+            {[
+              '-top-[3%] -left-[2%]',
+              '-top-[3%] -right-[2%]',
+              '-bottom-[3%] -right-[2%]',
+              '-bottom-[3%] -left-[2%]',
+            ].map((position) => (
+              <div
+                key={position}
+                className={cn(
+                  'absolute aspect-square w-[6%] bg-white',
+                  position,
+                )}
+              />
+            ))}
+          </div>
+          <svg
+            viewBox="0 0 24 24"
+            className="absolute top-[78%] left-[72%] w-[22%] drop-shadow-sm"
+            aria-hidden>
+            <path
+              d="M2.5 2.5 19.6 9.2c.9.35.86 1.64-.06 1.93l-6.7 2.07-2.1 6.68c-.29.92-1.58.96-1.93.06Z"
+              fill="#0b2a4a"
+              stroke="white"
+              strokeWidth={1.5}
+              strokeLinejoin="round"
+            />
+          </svg>
         </div>
       )
     case 'esc-25-years':

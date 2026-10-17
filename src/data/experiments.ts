@@ -18,6 +18,51 @@ export type Experiment = {
 /** Newest first. Placeholders stay `in-progress` until their demo ships */
 export const experiments: Experiment[] = [
   {
+    slug: 'auto-fix',
+    title: 'Auto Fix',
+    kind: 'Interaction · Motion',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Motion', 'Drag', 'Springs', 'Sequencing'],
+    colors: { from: '#00c6ff', to: '#0072ff', panel: '#0b2a4a' },
+    summary:
+      'Drag the heading anywhere. A designer’s cursor flies in, grabs it and puts it right back.',
+    body: [
+      'Originally the hero of fluido.design. The heading sits in a Figma-style selection with corner handles, a size label and a dashed outline where it belongs. Move it out of place, and after a moment a cursor labelled Designer comes in to fix it.',
+      'The designer checks what is actually wrong. If the heading is tilted, it grabs the corner handle and turns it straight, staying on the corner as it rotates. If it has moved, it grabs the middle and springs it home. Grab the heading while it is being fixed and the designer backs off until you let go.',
+    ],
+  },
+  {
+    slug: 'elastic-slider',
+    title: 'Elastic Slider',
+    kind: 'Interaction · Physics',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Radix', 'Motion', 'Springs', 'Rubber-banding'],
+    colors: { from: '#f7971e', to: '#ffd200', panel: '#5a3a10' },
+    summary:
+      'A volume slider that stretches like rubber when you drag past its ends, then springs back.',
+    body: [
+      'Hover and the slider grows to invite a grab. Drag past either end and the track stretches toward your pointer, thinning as it goes, while the speaker icon on that side is pushed along and gives a little pop.',
+      'The stretch follows a sigmoid falloff, so it resists more the further you pull, and a bouncy spring snaps it back on release. Radix Slider handles the keyboard and screen-reader side.',
+    ],
+  },
+  {
+    slug: 'fluted-glass',
+    title: 'Fluted Glass',
+    kind: 'Material · CSS',
+    status: 'live',
+    date: '2026-10',
+    tags: ['backdrop-filter', 'Gradients', 'CSS'],
+    colors: { from: '#7f00ff', to: '#00f5a0', panel: '#2a1450' },
+    summary:
+      'Reeded glass in pure CSS: blur, saturation and repeating highlights that bend whatever sits behind them.',
+    body: [
+      'A pane of fluted glass held still while different backgrounds slide behind it: soft gradients, hard stripes, dots and blobs. Each one shows a different side of how the glass picks up and spreads color.',
+      'It is only a few layers: a backdrop blur with boosted saturation, a repeating linear gradient for the reeds, and a light wash on top. No images, no canvas.',
+    ],
+  },
+  {
     slug: 'expandable-list',
     title: 'Expandable List',
     kind: 'Component · Motion',

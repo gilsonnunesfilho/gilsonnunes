@@ -26,17 +26,17 @@ import { Suspense, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
-  { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 't' },
+  { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 'A' },
   { href: '/works', label: 'Works', icon: CursorClickIcon, shortcut: 'W' },
   { href: '/writting', label: 'Writting', icon: FileTextIcon, shortcut: 'r' },
   { href: '/consulting', label: 'Consulting', icon: UsersIcon, shortcut: 'o' },
   { href: '/goodies', label: 'Goodies', icon: ShapesIcon, shortcut: 'G' },
-  {
-    href: '/about',
-    label: 'About',
-    icon: IdentificationCardIcon,
-    shortcut: 'A',
-  },
+  // {
+  //   href: '/about',
+  //   label: 'About',
+  //   icon: IdentificationCardIcon,
+  //   shortcut: 'A',
+  // },
   { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
 ]
 
