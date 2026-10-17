@@ -1,17 +1,14 @@
 import { Client, clientSchema } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { Slot } from '@radix-ui/react-slot'
-import { ComponentPropsWithoutRef, ElementRef, forwardRef } from 'react'
+import { ComponentProps } from 'react'
 
-type HeaderProps = ComponentPropsWithoutRef<'header'> & {
+type Props = ComponentProps<'header'> & {
   asChild?: boolean
   client: Client
 }
 
-export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
-  { asChild, className, client, ...props },
-  forwardedRef,
-) {
+export function Header({ asChild, className, client, ...props }: Props) {
   const Tag = asChild ? Slot : 'header'
 
   const { themes } = clientSchema.parse(client)
@@ -59,15 +56,12 @@ export const Header = forwardRef<ElementRef<'header'>, HeaderProps>(function (
         } as CSSWithVars
       }
       className={cn(
-        themes?.light && 'bg-[--bg-light] text-[--fg-light]',
-        themes?.dark && 'dark:bg-[--bg-dark] dark:text-[--fg-dark]',
+        themes?.light && 'bg-(--bg-light) text-(--fg-light)',
+        themes?.dark && 'dark:bg-(--bg-dark) dark:text-(--fg-dark)',
         'h-full w-full px-3 py-2',
         className,
       )}
-      ref={forwardedRef}
       {...props}
     />
   )
-})
-
-Header.displayName = 'Header'
+}

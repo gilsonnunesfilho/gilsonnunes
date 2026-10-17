@@ -1,15 +1,15 @@
 'use client'
 
-import { Content } from './ShowcaseContent'
-import { Intro } from './ShowcaseIntro'
-import { Nav } from './ShowcaseNav'
-import { Root } from './ShowcaseRoot'
-import { ScrollArea } from './ShowcaseScrollArea'
-import { Viewport } from './ShowcaseViewport'
+import { Content } from './showcase-content'
+import { Intro } from './showcase-intro'
+import { Nav } from './showcase-nav'
+import { Root } from './showcase-root'
+import { ScrollArea } from './showcase-scroll-area'
+import { Viewport } from './showcase-viewport'
 
 import { Client, clientSchema } from '@/data/clients'
 import Link from 'next/link'
-import { sortedClients } from '../TilesGrid'
+import { sortedClients } from '../tiles-grid'
 
 type Props = {
   client: Client
@@ -82,7 +82,7 @@ export function Showcase({ client, isOpen, isStandalone }: Props) {
                       '--fg-dark': prevClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-[--bg-light] hover:text-[--fg-light] dark:bg-neutral-800 dark:hover:bg-[--bg-dark] dark:hover:text-[--fg-dark]"
+                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${prevClient.slug}`}>
                   {prevClient.name}
@@ -96,7 +96,7 @@ export function Showcase({ client, isOpen, isStandalone }: Props) {
                       '--fg-dark': nextClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-[--bg-light] hover:text-[--fg-light] dark:bg-neutral-800 dark:hover:bg-[--bg-dark] dark:hover:text-[--fg-dark]"
+                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${nextClient.slug}`}>
                   {nextClient.name}

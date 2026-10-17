@@ -3,11 +3,11 @@
 import { Client, clients } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import * as Dialog from '@radix-ui/react-dialog'
-import { MotionConfig } from 'framer-motion'
+import { MotionConfig } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Showcase } from '../Showcase/Showcase'
-import { Tiles22 } from '../TilesGrid/Tiles'
+import { Showcase } from '../showcase/showcase'
+import { Tiles22 } from '../tiles-grid/tiles'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -32,7 +32,7 @@ const cards = items.map((level, i) => {
 
 export function Project() {
   return (
-    <Tiles22 className="container relative mx-auto">
+    <Tiles22 className="relative container mx-auto">
       {cards.map(({ client, level }) => (
         <Item key={client.slug} level={level} client={client} />
       ))}
@@ -61,7 +61,7 @@ function Item({ client, level }: ItemProps) {
           <Link
             // scroll={false}
             href={`/works/${client.slug}`}
-            className="relative select-none transition-transform duration-200 ease-in-out hover:scale-110 active:scale-95"
+            className="relative transition-transform duration-200 ease-in-out select-none hover:scale-110 active:scale-95"
             aria-label={client.name}>
             <MotionConfig
               transition={{
