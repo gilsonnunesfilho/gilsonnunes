@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "skills": {
+    "react-compiler": {
+      "source": "saschb2b/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/react-compiler/SKILL.md",
+      "computedHash": "ac3bc029a0fe6eda35e0c9ec2064517ad335f1b402eb1a85801a9f7dae039dfd"
+    },
+    "react-stinky": {
+      "source": "saschb2b/skills",
+      "sourceType": "github",
+      "skillPath": "skills/engineering/react-stinky/SKILL.md",
+      "computedHash": "3b61ed38ffc4406fe163802b057b32892bd4472605495ca44bd30856d595e625"
+    }
+  }
+}
