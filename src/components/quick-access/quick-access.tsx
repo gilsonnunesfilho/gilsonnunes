@@ -7,6 +7,7 @@ import {
   CursorClickIcon,
   ShapesIcon,
   FileTextIcon,
+  FlaskIcon,
   UsersIcon,
   StarFourIcon,
 } from '@/components/icon'
@@ -25,6 +26,7 @@ import { Suspense, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
+  { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 't' },
   { href: '/works', label: 'Works', icon: CursorClickIcon, shortcut: 'W' },
   { href: '/writting', label: 'Writting', icon: FileTextIcon, shortcut: 'r' },
   { href: '/consulting', label: 'Consulting', icon: UsersIcon, shortcut: 'o' },
