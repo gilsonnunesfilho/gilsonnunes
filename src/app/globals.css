@@ -1,6 +1,112 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --grid-auto-fit-default: 16rem;
+  --grid-auto-fill-default: 16rem;
+
+  --animate-scaleIn: scaleIn 200ms ease;
+  --animate-scaleOut: scaleOut 200ms ease;
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: rotateX(-10deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: rotateX(0deg) scale(1);
+    }
+  }
+
+  @keyframes scaleOut {
+    from {
+      opacity: 1;
+      transform: rotateX(0deg) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: rotateX(-10deg) scale(0.95);
+    }
+  }
+}
+
+/* Scrollbar pseudo-element variants */
+@custom-variant scrollbar (&::-webkit-scrollbar);
+@custom-variant scrollbar-track (&::-webkit-scrollbar-track);
+@custom-variant scrollbar-thumb (&::-webkit-scrollbar-thumb);
+
+/* Auto-fit / auto-fill grids: grid-auto-fit, grid-auto-fit-64, grid-auto-fit-[20rem] */
+@utility grid-auto-fit {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(var(--grid-auto-fit-default), 100%), 1fr)
+  );
+}
+@utility grid-auto-fit-* {
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(--value([length], --spacing-*, --container-*), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(calc(var(--spacing) * --value(integer)), 100%), 1fr)
+  );
+}
+@utility grid-auto-fill {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(var(--grid-auto-fill-default), 100%), 1fr)
+  );
+}
+@utility grid-auto-fill-* {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(--value([length], --spacing-*, --container-*), 100%), 1fr)
+  );
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(calc(var(--spacing) * --value(integer)), 100%), 1fr)
+  );
+}
+
+/* Small / large / dynamic viewport height utilities */
+@utility min-h-screen-s {
+  min-height: 100vh;
+  min-height: 100svh;
+}
+@utility min-h-screen-l {
+  min-height: 100vh;
+  min-height: 100lvh;
+}
+@utility min-h-screen-d {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@utility h-screen-s {
+  height: 100vh;
+  height: 100svh;
+}
+@utility h-screen-l {
+  height: 100vh;
+  height: 100lvh;
+}
+@utility h-screen-d {
+  height: 100vh;
+  height: 100dvh;
+}
+@utility max-h-screen-s {
+  max-height: 100vh;
+  max-height: 100svh;
+}
+@utility max-h-screen-l {
+  max-height: 100vh;
+  max-height: 100lvh;
+}
+@utility max-h-screen-d {
+  max-height: 100vh;
+  max-height: 100dvh;
+}
 
 a,
 button,
