@@ -1,14 +1,14 @@
 'use client'
 
 import {
-  CaretCircleDown,
-  Envelope,
-  IdentificationCard,
-  CursorClick,
-  Shapes,
-  FileText,
-  Users,
-  StarFour,
+  CaretCircleDownIcon,
+  EnvelopeIcon,
+  IdentificationCardIcon,
+  CursorClickIcon,
+  ShapesIcon,
+  FileTextIcon,
+  UsersIcon,
+  StarFourIcon,
 } from '@/components/icon'
 import {
   NavigationMenuContent,
@@ -25,12 +25,17 @@ import { Suspense, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
-  { href: '/works', label: 'Works', icon: CursorClick, shortcut: 'W' },
-  { href: '/writting', label: 'Writting', icon: FileText, shortcut: 'r' },
-  { href: '/consulting', label: 'Consulting', icon: Users, shortcut: 'o' },
-  { href: '/goodies', label: 'Goodies', icon: Shapes, shortcut: 'G' },
-  { href: '/about', label: 'About', icon: IdentificationCard, shortcut: 'A' },
-  { href: '/contact', label: 'Contact', icon: Envelope, shortcut: 'C' },
+  { href: '/works', label: 'Works', icon: CursorClickIcon, shortcut: 'W' },
+  { href: '/writting', label: 'Writting', icon: FileTextIcon, shortcut: 'r' },
+  { href: '/consulting', label: 'Consulting', icon: UsersIcon, shortcut: 'o' },
+  { href: '/goodies', label: 'Goodies', icon: ShapesIcon, shortcut: 'G' },
+  {
+    href: '/about',
+    label: 'About',
+    icon: IdentificationCardIcon,
+    shortcut: 'A',
+  },
+  { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
 ]
 
 function CurrentMonthYear() {
@@ -38,7 +43,7 @@ function CurrentMonthYear() {
 
   return (
     <span suppressHydrationWarning>
-      {today.getMonth()} / {today.getFullYear()}
+      {today.getMonth() + 1} / {today.getFullYear()}
     </span>
   )
 }
@@ -92,7 +97,7 @@ export function QuickAccess() {
                   rotate: currentOpen === 'quickAccess' ? -180 : 0,
                 }}
                 className="p-2">
-                <CaretCircleDown
+                <CaretCircleDownIcon
                   weight="fill"
                   className="text-2xl leading-none max-md:rotate-180"
                 />
@@ -154,10 +159,10 @@ export function QuickAccess() {
                       )}
                     </ul>
                     <div className="flex items-center justify-center gap-2 pb-3">
-                      <StarFour weight="bold" />
+                      <StarFourIcon weight="bold" />
                       <span>Available to work</span>
                       <span>•</span>
-                      <Suspense fallback={<span>– / ––––</span>}>
+                      <Suspense fallback={<span>- / ----</span>}>
                         <CurrentMonthYear />
                       </Suspense>
                     </div>

@@ -1,15 +1,18 @@
 'use client'
 
-import { Client, clients } from '@/data/clients'
-import { isCardSwapping } from '@/utils/card-swap'
+import { clients } from '@/data/clients'
+import {
+  ExpandableList,
+  ExpandableListBody,
+  ExpandableListClose,
+  ExpandableListContent,
+  ExpandableListPanel,
+  ExpandableListTrigger,
+} from '@/components/ui/expandable-list'
 import { cn } from '@/utils/cn'
-import * as Dialog from '@radix-ui/react-dialog'
-import { MotionConfig } from 'motion/react'
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import { Showcase } from '../showcase/showcase'
 import { Tiles22 } from '../tiles-grid/tiles'
+import { ProjectArticle } from './project-article'
+import { ProjectCover } from './project-cover'
 
 let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
@@ -34,81 +37,53 @@ const cards = items.map((level, i) => {
 
 export function Project() {
   return (
-    <Tiles22 className="relative container mx-auto">
-      {cards.map(({ client, level }) => (
-        <Item key={client.slug} level={level} client={client} />
-      ))}
-    </Tiles22>
-  )
-}
-
-type ItemProps = {
-  client: Client
-  level: number
-}
-
-// Keeps the card on top of its siblings until its shrink animation ends
-let lastOpenedSlug: string | null = null
-
-function Item({ client, level }: ItemProps) {
-  const pathname = usePathname()
-  const isOpen = pathname === '/works/' + client.slug
-  // The whole tree remounts on route change (see DialogWrapper), so the
-  // last opened card is tracked outside of component state.
-  // A carousel swap is not a close: the card takes its grid spot instantly.
-  const [isSwappedIn] = useState(isCardSwapping)
-  const [isClosing, setIsClosing] = useState(
-    !isOpen && !isSwappedIn && lastOpenedSlug === client.slug,
-  )
-
-  useEffect(() => {
-    if (isOpen) {
-      lastOpenedSlug = client.slug
-    } else if (lastOpenedSlug === client.slug) {
-      lastOpenedSlug = null
-    }
-  }, [isOpen, client.slug])
-
-  // Lets the quick access bar sit below the closing card (see page.tsx)
-  useEffect(() => {
-    if (!isClosing) return
-    const root = document.documentElement
-    root.setAttribute('data-card-closing', '')
-    return () => root.removeAttribute('data-card-closing')
-  }, [isClosing])
-
-  return (
-    <div
-      className={cn(
-        isClosing && 'z-[15]',
-        getLevelBase(level),
-        getLevelMd(level),
-        getLevelLg(level),
-        'relative grid min-w-0',
-      )}>
-      {pathname !== '/works/' + client.slug ? (
-        <Dialog.Trigger asChild>
-          <Link
-            // scroll={false}
-            href={`/works/${client.slug}`}
-            className="relative select-none"
+    <ExpandableList count={cards.length}>
+      <Tiles22 className="relative container mx-auto">
+        {cards.map(({ client, level }, i) => (
+          <div
+            key={client.slug}
+            className={cn(
+              getLevelBase(level),
+              getLevelMd(level),
+              getLevelLg(level),
+              'relative grid min-w-0',
+            )}>
+            {/* A real link: modified clicks open the standalone page */}
+            <ExpandableListTrigger index={i} asChild>
+              <a
+                href={`/works/${client.slug}`}
+                aria-label={client.name}
+                className="relative rounded-xl select-none">
+                <ProjectCover
+                  client={client}
+                  className="absolute inset-0 rounded-xl border border-black/10 dark:border-white/10"
+                />
+              </a>
+            </ExpandableListTrigger>
+          </div>
+        ))}
+      </Tiles22>
+      <ExpandableListContent label="Project details">
+        {cards.map(({ client }, i) => (
+          <ExpandableListPanel
+            key={client.slug}
+            index={i}
             aria-label={client.name}>
-            <MotionConfig
-              transition={
-                isSwappedIn
-                  ? { duration: 0 }
-                  : { type: 'tween', ease: 'easeInOut' }
-              }>
-              <Showcase
-                aria-hidden
-                client={client}
-                onSettled={() => setIsClosing(false)}
-              />
-            </MotionConfig>
-          </Link>
-        </Dialog.Trigger>
-      ) : null}
-    </div>
+            <ExpandableListClose />
+            <ProjectCover
+              client={client}
+              isOpen
+              className="h-80 xl:h-[30rem]"
+            />
+            <ExpandableListBody className="px-5 pt-8 pb-32 md:px-10 md:pt-12">
+              <article className="prose dark:prose-invert mx-auto">
+                <ProjectArticle client={client} />
+              </article>
+            </ExpandableListBody>
+          </ExpandableListPanel>
+        ))}
+      </ExpandableListContent>
+    </ExpandableList>
   )
 }
 

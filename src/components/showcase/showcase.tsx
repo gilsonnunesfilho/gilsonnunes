@@ -8,6 +8,7 @@ import { ScrollArea } from './showcase-scroll-area'
 import { Viewport } from './showcase-viewport'
 
 import { Client, clientSchema } from '@/data/clients'
+import { ProjectArticle } from '@/components/project/project-article'
 import Link from 'next/link'
 import { sortedClients } from '../tiles-grid'
 
@@ -48,43 +49,7 @@ export function Showcase({
           <Intro client={client} isOpen={isOpen} />
           {isOpen && (
             <Content>
-              <h1 className="text-4xl font-bold">{client.name}</h1>
-              <div>
-                {Array(3)
-                  .fill(null)
-                  .map((_, i) => (
-                    <section key={i}>
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Rerum officia repellat harum, necessitatibus
-                        deserunt perspiciatis est magni veniam! Blanditiis
-                        recusandae ut error iure neque dolore exercitationem
-                        magnam optio non accusantium.
-                      </p>
-                      <p>
-                        Lorem ipsum, dolor sit amet consectetur adipisicing
-                        elit. Modi illo expedita perferendis maxime provident.
-                        Alias, illo at, ab consectetur deserunt dolor culpa
-                        cumque repellat odio harum commodi pariatur inventore
-                        corrupti.
-                      </p>
-                      <p>
-                        Lorem ipsum dolor, sit amet consectetur adipisicing
-                        elit. Eius laudantium, deleniti enim necessitatibus rem
-                        vel aut nobis delectus officia molestias distinctio
-                        maiores corrupti accusantium atque fugiat nam? Tenetur,
-                        earum inventore!
-                      </p>
-                      <p>
-                        Lorem ipsum dolor sit amet consectetur, adipisicing
-                        elit. Odio minima autem facilis quos est voluptatum
-                        animi recusandae inventore earum unde, ad dolorem
-                        tempora reprehenderit. Tempore veniam temporibus
-                        doloribus commodi eaque.
-                      </p>
-                    </section>
-                  ))}
-              </div>
+              <ProjectArticle client={client} />
               <Nav>
                 <Link
                   style={
