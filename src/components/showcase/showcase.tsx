@@ -16,9 +16,17 @@ type Props = {
   isOpen?: boolean
   isStandalone?: boolean
   onSettled?: () => void
+  /** Takes over the prev/next links, e.g. to slide the dialog carousel */
+  onNavigate?: (direction: -1 | 1) => void
 }
 
-export function Showcase({ client, isOpen, isStandalone, onSettled }: Props) {
+export function Showcase({
+  client,
+  isOpen,
+  isStandalone,
+  onSettled,
+  onNavigate,
+}: Props) {
   const clientIndex = sortedClients.findIndex((c) => c.slug === client.slug)
   const prevClient = clientSchema.parse(
     sortedClients[
@@ -89,7 +97,12 @@ export function Showcase({ client, isOpen, isStandalone, onSettled }: Props) {
                   }
                   className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
-                  href={`/works/${prevClient.slug}`}>
+                  href={`/works/${prevClient.slug}`}
+                  onClick={(event) => {
+                    if (!onNavigate) return
+                    event.preventDefault()
+                    onNavigate(-1)
+                  }}>
                   {prevClient.name}
                 </Link>
                 <Link
@@ -103,7 +116,12 @@ export function Showcase({ client, isOpen, isStandalone, onSettled }: Props) {
                   }
                   className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
-                  href={`/works/${nextClient.slug}`}>
+                  href={`/works/${nextClient.slug}`}
+                  onClick={(event) => {
+                    if (!onNavigate) return
+                    event.preventDefault()
+                    onNavigate(1)
+                  }}>
                   {nextClient.name}
                 </Link>
               </Nav>

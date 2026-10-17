@@ -1,6 +1,7 @@
 'use client'
 
 import { Client, clients } from '@/data/clients'
+import { isCardSwapping } from '@/utils/card-swap'
 import { cn } from '@/utils/cn'
 import * as Dialog from '@radix-ui/react-dialog'
 import { MotionConfig } from 'motion/react'
@@ -54,8 +55,10 @@ function Item({ client, level }: ItemProps) {
   const isOpen = pathname === '/works/' + client.slug
   // The whole tree remounts on route change (see DialogWrapper), so the
   // last opened card is tracked outside of component state.
+  // A carousel swap is not a close: the card takes its grid spot instantly.
+  const [isSwappedIn] = useState(isCardSwapping)
   const [isClosing, setIsClosing] = useState(
-    !isOpen && lastOpenedSlug === client.slug,
+    !isOpen && !isSwappedIn && lastOpenedSlug === client.slug,
   )
 
   useEffect(() => {
@@ -65,6 +68,14 @@ function Item({ client, level }: ItemProps) {
       lastOpenedSlug = null
     }
   }, [isOpen, client.slug])
+
+  // Lets the quick access bar sit below the closing card (see page.tsx)
+  useEffect(() => {
+    if (!isClosing) return
+    const root = document.documentElement
+    root.setAttribute('data-card-closing', '')
+    return () => root.removeAttribute('data-card-closing')
+  }, [isClosing])
 
   return (
     <div
@@ -83,10 +94,11 @@ function Item({ client, level }: ItemProps) {
             className="relative select-none"
             aria-label={client.name}>
             <MotionConfig
-              transition={{
-                type: 'tween',
-                ease: 'easeInOut',
-              }}>
+              transition={
+                isSwappedIn
+                  ? { duration: 0 }
+                  : { type: 'tween', ease: 'easeInOut' }
+              }>
               <Showcase
                 aria-hidden
                 client={client}
