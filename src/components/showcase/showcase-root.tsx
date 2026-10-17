@@ -1,23 +1,23 @@
 import { Client } from '@/data/clients'
 import { cn } from '@/utils/cn'
 import { LayoutGroup, motion } from 'motion/react'
-import { ComponentProps, useState } from 'react'
+import { ComponentProps } from 'react'
 
 type Props = ComponentProps<typeof motion.div> & {
   client: Client
   isOpen?: boolean
   isStandalone?: boolean
+  onSettled?: () => void
 }
 
 export function Root({
   client,
   isOpen,
   isStandalone,
+  onSettled,
   className,
   ...props
 }: Props) {
-  const [isAnimating, setIsAnimating] = useState(false)
-
   return (
     <LayoutGroup id={client.slug}>
       <motion.div
@@ -34,8 +34,7 @@ export function Root({
           } as CSSWithVars
         }
         layoutId="showcase"
-        onLayoutAnimationStart={() => setIsAnimating(true)}
-        onLayoutAnimationComplete={() => setIsAnimating(false)}
+        onLayoutAnimationComplete={onSettled}
         className={cn(
           'absolute inset-0',
           'h-full',
@@ -43,7 +42,6 @@ export function Root({
           'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
           isStandalone ? '' : 'border border-black/10 dark:border-white/10',
           !isOpen && 'rounded-xl',
-          isAnimating && 'z-20',
           className,
         )}
         {...props}

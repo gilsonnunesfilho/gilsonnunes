@@ -6,6 +6,7 @@ import * as Dialog from '@radix-ui/react-dialog'
 import { MotionConfig } from 'motion/react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { Showcase } from '../showcase/showcase'
 import { Tiles22 } from '../tiles-grid/tiles'
 
@@ -45,12 +46,30 @@ type ItemProps = {
   level: number
 }
 
+// Keeps the card on top of its siblings until its shrink animation ends
+let lastOpenedSlug: string | null = null
+
 function Item({ client, level }: ItemProps) {
   const pathname = usePathname()
+  const isOpen = pathname === '/works/' + client.slug
+  // The whole tree remounts on route change (see DialogWrapper), so the
+  // last opened card is tracked outside of component state.
+  const [isClosing, setIsClosing] = useState(
+    !isOpen && lastOpenedSlug === client.slug,
+  )
+
+  useEffect(() => {
+    if (isOpen) {
+      lastOpenedSlug = client.slug
+    } else if (lastOpenedSlug === client.slug) {
+      lastOpenedSlug = null
+    }
+  }, [isOpen, client.slug])
 
   return (
     <div
       className={cn(
+        isClosing && 'z-[15]',
         getLevelBase(level),
         getLevelMd(level),
         getLevelLg(level),
@@ -61,14 +80,18 @@ function Item({ client, level }: ItemProps) {
           <Link
             // scroll={false}
             href={`/works/${client.slug}`}
-            className="relative transition-transform duration-200 ease-in-out select-none hover:scale-110 active:scale-95"
+            className="relative select-none"
             aria-label={client.name}>
             <MotionConfig
               transition={{
                 type: 'tween',
                 ease: 'easeInOut',
               }}>
-              <Showcase aria-hidden client={client} />
+              <Showcase
+                aria-hidden
+                client={client}
+                onSettled={() => setIsClosing(false)}
+              />
             </MotionConfig>
           </Link>
         </Dialog.Trigger>

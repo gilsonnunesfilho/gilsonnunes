@@ -15,9 +15,10 @@ type Props = {
   client: Client
   isOpen?: boolean
   isStandalone?: boolean
+  onSettled?: () => void
 }
 
-export function Showcase({ client, isOpen, isStandalone }: Props) {
+export function Showcase({ client, isOpen, isStandalone, onSettled }: Props) {
   const clientIndex = sortedClients.findIndex((c) => c.slug === client.slug)
   const prevClient = clientSchema.parse(
     sortedClients[
@@ -29,7 +30,11 @@ export function Showcase({ client, isOpen, isStandalone }: Props) {
   )
 
   return (
-    <Root client={client} isOpen={isOpen} isStandalone={isStandalone}>
+    <Root
+      client={client}
+      isOpen={isOpen}
+      isStandalone={isStandalone}
+      onSettled={onSettled}>
       <ScrollArea>
         <Viewport>
           <Intro client={client} isOpen={isOpen} />
