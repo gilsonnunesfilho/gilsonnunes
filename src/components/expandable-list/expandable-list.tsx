@@ -938,6 +938,8 @@ type Settle = {
   raf: number
 }
 type Drag = {
+  /** The finger that owns this drag (Touch.identifier); -1 for wheel. */
+  id: number
   card: HTMLElement
   index: number
   gesture: Gesture | null
@@ -1530,12 +1532,14 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
       }
 
       const pending = (
+        id: number,
         index: number,
         x: number,
         y: number,
         t: number,
         caughtSettle: boolean,
       ): Drag => ({
+        id,
         card: panels.get(index)!,
         index,
         gesture: null,
@@ -1576,6 +1580,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         } else if (d.gesture === 'resize') {
           let p = d.live0.p - dy / G
           if (p > 1) p = 1 + rubber(p - 1, 0.04)
+          else if (p < 0) p = -rubber(-p, 0.08) // a full panel can't be dismissed: resist past card size
           live.current = { p, y: 0 }
         } else {
           const off = d.live0.y + dy
@@ -1623,21 +1628,40 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         }
       }
 
-      // Touch
+      // Touch. A drag follows the one finger that started it, so adding, swapping or
+      // lifting other fingers never makes the panel jump or let go.
+      const ownTouch = (list: TouchList, id: number) => {
+        for (let i = 0; i < list.length; i++)
+          if (list[i].identifier === id) return list[i]
+        return undefined
+      }
       const onTouchStart = (e: TouchEvent) => {
         if (drag?.gesture) return // ignore extra fingers once dragging
+        if (drag) {
+          // A second finger before the gesture was decided: a pinch, not a drag.
+          if (drag.caughtSettle) settleRef.current()
+          drag = null
+          return
+        }
         const index = activeIndex()
         const card = panels.get(index)
         if (!card || e.touches.length > 1 || !card.contains(e.target as Node))
           return
         stopMomentum()
         const caught = stopSettle() // a finger on a moving card catches it
-        const t = e.touches[0]
-        drag = pending(index, t.clientX, t.clientY, e.timeStamp, caught)
+        const t = e.changedTouches[0]
+        drag = pending(
+          t.identifier,
+          index,
+          t.clientX,
+          t.clientY,
+          e.timeStamp,
+          caught,
+        )
       }
       const onTouchMove = (e: TouchEvent) => {
         if (!drag) return
-        const t = e.touches[0]
+        const t = ownTouch(e.touches, drag.id)
         if (!t) return
         if (!drag.gesture) {
           const dx = t.clientX - drag.x0
@@ -1655,7 +1679,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         move(drag, t.clientY, e.timeStamp)
       }
       const onTouchEnd = (e: TouchEvent) => {
-        if (!drag) return
+        if (!drag || !ownTouch(e.changedTouches, drag.id)) return
         if (drag.gesture) end(drag, e.timeStamp, false)
         else if (drag.caughtSettle) settleRef.current()
         drag = null
@@ -1694,7 +1718,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
           stopMomentum()
           stopSettle()
           wheelPos = 0
-          drag = pending(index, 0, 0, now, false)
+          drag = pending(-1, index, 0, 0, now, false)
           begin(drag, gesture, 0, now)
         }
         if (e.cancelable) e.preventDefault()
