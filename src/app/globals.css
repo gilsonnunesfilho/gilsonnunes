@@ -227,6 +227,31 @@
   );
 }
 
+/*
+ * Squircle corners: squircle-2xl, squircle-(--any-radius), squircle-[24px], squircle-[14%]
+ * The value is the round-corner radius, so squircle-3xl looks as rounded as rounded-3xl.
+ * A squircle needs a much larger radius to look that rounded, so with corner-shape the
+ * radius is scaled up. 1.84 matches the corner's depth at 45deg:
+ * (1 - 1/sqrt(2)) / (1 - 2^(-1/4)) ≈ 1.84.
+ */
+@utility squircle-* {
+  --squircle-radius: --value(--radius-*, [*]);
+  border-radius: var(--squircle-radius);
+
+  @supports (corner-shape: squircle) {
+    border-radius: calc(var(--squircle-radius) * 1.84);
+    corner-shape: squircle;
+  }
+}
+/* Pill: the radius is clamped to the box either way, so nothing to scale */
+@utility squircle-full {
+  border-radius: calc(infinity * 1px);
+
+  @supports (corner-shape: squircle) {
+    corner-shape: squircle;
+  }
+}
+
 /* Scrollbar pseudo-element variants */
 @custom-variant scrollbar (&::-webkit-scrollbar);
 @custom-variant scrollbar-track (&::-webkit-scrollbar-track);
