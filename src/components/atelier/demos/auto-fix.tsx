@@ -276,7 +276,7 @@ export function AutoFix() {
           <motion.div
             style={{ rotate, opacity }}
             className="group relative cursor-move px-3 py-2">
-            <h2 className="max-w-[14ch] text-center text-[clamp(1.75rem,7cqw,3.25rem)] font-semibold tracking-tight text-balance select-none">
+            <h2 className="max-w-[14ch] text-center text-[clamp(1.75rem,7cqw,3.25rem)] leading-none font-semibold tracking-tight text-balance select-none">
               Your layout will <span className="text-cyan">never</span> be the
               same again
             </h2>
