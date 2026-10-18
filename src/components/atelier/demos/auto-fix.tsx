@@ -276,7 +276,7 @@ export function AutoFix() {
           <motion.div
             style={{ rotate, opacity }}
             className="group relative cursor-move px-3 py-2">
-            <h2 className="max-w-[14ch] text-center text-[clamp(1.75rem,7cqw,3.25rem)] leading-none font-semibold tracking-tight text-balance select-none">
+            <h2 className="max-w-[14ch] text-center text-[clamp(1.75rem,7cqw,3.25rem)] font-semibold tracking-tight text-balance select-none">
               Your layout will <span className="text-cyan">never</span> be the
               same again
             </h2>
@@ -323,8 +323,7 @@ function corner(width: number, height: number, deg: number) {
   }
 }
 
-const handle =
-  'absolute size-2 border border-blue bg-background pointer-events-auto'
+const handle = 'absolute size-2 border border-blue bg-white pointer-events-auto'
 
 /** Figma-style selection: hover outline, corner handles and a size label */
 function BoundingBox({ selected }: { selected: boolean }) {
@@ -360,7 +359,7 @@ function BoundingBox({ selected }: { selected: boolean }) {
             className={cn(handle, '-right-1 -bottom-1 cursor-nwse-resize')}
           />
           <div className={cn(handle, '-bottom-1 -left-1 cursor-nesw-resize')} />
-          <div className="bg-blue absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-sm px-1 py-px text-[0.625rem] leading-tight font-medium whitespace-nowrap text-white tabular-nums">
+          <div className="bg-blue absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-sm px-1 py-px text-[0.625rem] font-medium whitespace-nowrap text-white tabular-nums">
             {size.width} × {size.height}
           </div>
         </>

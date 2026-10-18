@@ -2,10 +2,10 @@ import Link from 'next/link'
 
 export default function Page() {
   return (
-    <div className="mx-auto max-w-[36rem] px-4 pt-24 md:pt-40">
+    <div className="mx-auto max-w-xl px-4 pt-24 md:pt-40">
       <h1 className="font-medium">Gilson Nunes</h1>
       <p className="text-label-secondary">Design Engineer</p>
-      <div className="text-label-secondary mt-10 space-y-5 leading-relaxed text-pretty">
+      <div className="text-label-secondary mt-10 space-y-5 text-pretty">
         <p>Hi, I&rsquo;m Gilson Nunes.</p>
         <p>
           A Design Engineer and Interaction Designer with over a decade of

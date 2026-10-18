@@ -98,7 +98,7 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
         <h2 className="text-title-1 md:text-large-title mt-2 font-semibold tracking-tight text-balance">
           {experiment.title}
         </h2>
-        <p className="text-body mt-4 leading-snug text-pretty text-white/80">
+        <p className="text-body mt-4 text-pretty text-white/80">
           {experiment.summary}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-auto md:justify-start md:pt-8">
@@ -155,7 +155,7 @@ function ExperimentSheet({
         </div>
       )}
       <h3 className="text-title-3 font-semibold">About this experiment</h3>
-      <div className="text-body text-label-secondary mt-3 max-w-[65ch] space-y-4 leading-relaxed text-pretty">
+      <div className="text-body text-label-secondary mt-3 max-w-[65ch] space-y-4 text-pretty">
         {experiment.body.map((paragraph) => (
           <p key={paragraph}>{paragraph}</p>
         ))}
@@ -192,7 +192,7 @@ function MoreFromAtelier({ currentIndex }: { currentIndex: number }) {
   return (
     <section className="mt-12">
       <h3 className="text-title-3 font-semibold">More from the Atelier</h3>
-      <ul className="-mx-6 mt-4 grid [scrollbar-width:none] auto-cols-[8.5rem] grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
+      <ul className="-mx-6 mt-4 grid scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
         {experiments.map((experiment, i) =>
           i === currentIndex ? null : (
             <li key={experiment.slug} className="@container">
@@ -201,7 +201,7 @@ function MoreFromAtelier({ currentIndex }: { currentIndex: number }) {
                 onClick={() => send({ type: 'SELECT', index: i })}
                 className="focus-visible:ring-cyan grid w-full cursor-pointer gap-2 rounded-xl text-start outline-none focus-visible:ring-2">
                 <ExperimentCover experiment={experiment} />
-                <span className="text-subhead leading-tight font-medium">
+                <span className="text-subhead font-medium">
                   {experiment.title}
                 </span>
               </button>

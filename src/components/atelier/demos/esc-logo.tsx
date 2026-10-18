@@ -86,7 +86,7 @@ export function EscLogo() {
       <motion.p
         variants={variants.tagline}
         aria-hidden
-        className="col-[3/4] row-[3/3] mt-auto w-max text-[0.625em] leading-tight antialiased">
+        className="col-[3/4] row-[3/3] mt-auto w-max text-[0.625em] antialiased">
         <motion.span variants={variants.line} className="block">
           <span className="uppercase">soluções</span>
         </motion.span>
