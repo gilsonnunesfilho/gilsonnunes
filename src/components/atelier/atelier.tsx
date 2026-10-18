@@ -134,7 +134,7 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
 
 function ExperimentSheet({ experiment }: { experiment: Experiment }) {
   return (
-    <div className="mx-auto max-w-4xl px-6 pt-10 pb-32 md:px-12">
+    <div className="gutter-6 gutter-max-4xl md:gutter-12 pt-10 pb-32">
       {experiment.slug === 'auto-fix' && (
         <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl">
           <AutoFix />
@@ -232,9 +232,9 @@ function MoreFromAtelier({ current }: { current: Experiment }) {
     <section className="mt-12">
       <h3 className="text-title-3 font-semibold">More from the Atelier</h3>
       <ExpandableList count={others.length}>
-        <ul className="-mx-6 mt-4 grid scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
+        <ul className="bleed mt-4 grid snap-x snap-mandatory scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto overscroll-x-contain pb-2">
           {others.map((experiment, i) => (
-            <li key={experiment.slug} className="@container">
+            <li key={experiment.slug} className="@container snap-start">
               <ExpandableListTrigger index={i} asChild>
                 <button
                   type="button"

@@ -510,6 +510,56 @@
   );
 }
 
+/*
+ * Gutters and bleed: a column pads itself with `gutter-*` and publishes that inset as
+ * --gutter; any descendant can `bleed` back out to the edge, so scrollers run edge to
+ * edge while their first and last items still line up with the text.
+ *
+ *   <div class="gutter-6 md:gutter-12 gutter-max-4xl">
+ *     <ul class="bleed flex overflow-x-auto">…</ul>
+ *   </div>
+ *
+ * `gutter-max-*` centers the column like `mx-auto max-w-*`, but stays full width so the
+ * bleed reaches the container edge. It measures `100cqi`, so the column should span its
+ * size container (or the viewport when there is none).
+ */
+
+/* Typed so it computes to a length where it is declared, not re-resolved in descendants */
+@property --gutter {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@utility gutter-* {
+  --gutter-base: calc(var(--spacing) * --value(integer));
+  --gutter-base: --value([length]);
+  --gutter: max(
+    var(--gutter-base),
+    (100cqi - var(--gutter-max, 100cqi)) / 2 + var(--gutter-base)
+  );
+  padding-inline: var(--gutter);
+}
+@utility gutter-max-* {
+  --gutter-max: --value(--container-*, [length]);
+}
+
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+@utility bleed-s {
+  margin-inline-start: calc(var(--gutter) * -1);
+  padding-inline-start: var(--gutter);
+  scroll-padding-inline-start: var(--gutter);
+}
+@utility bleed-e {
+  margin-inline-end: calc(var(--gutter) * -1);
+  padding-inline-end: var(--gutter);
+  scroll-padding-inline-end: var(--gutter);
+}
+
 /* Small / large / dynamic viewport height utilities */
 @utility min-h-screen-s {
   min-height: 100vh;
