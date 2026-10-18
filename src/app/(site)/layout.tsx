@@ -10,6 +10,7 @@ export default function SiteLayout({ children }: Props) {
   return (
     <>
       <main className="pb-48">{children}</main>
+
       <FloatingQuickAccess />
     </>
   )

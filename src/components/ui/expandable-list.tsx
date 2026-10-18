@@ -34,12 +34,7 @@ function ExpandableListTrigger({
   return (
     <ExpandableListPrimitive.Trigger
       data-slot="expandable-list-trigger"
-      className={cn(
-        'cursor-pointer outline-none',
-        'focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2',
-        'ring-offset-background',
-        className,
-      )}
+      className={cn('cursor-pointer', className)}
       {...props}
     />
   )
@@ -130,7 +125,10 @@ function ExpandableListPanel({
       {...props}>
       {/* The card is as wide as the window and clipped down; this keeps content inside the visible part */}
       {/* Also the size container: fluid type (`cqi`) scales to the visible card, not the window */}
-      <div className="@container px-(--expandable-inset)">{children}</div>
+      <div className="@container px-(--expandable-inset)">
+        {/* Inherited font-size arrives already sized to the window, so re-declare it inside the container */}
+        <div className="text-body">{children}</div>
+      </div>
     </ExpandableListPrimitive.Panel>
   )
 }
@@ -171,9 +169,8 @@ function ExpandableListClose({
         <ExpandableListPrimitive.Close
           data-slot="expandable-list-close"
           className={cn(
-            'pointer-events-auto m-4 h-fit cursor-pointer rounded-full',
+            'pointer-events-auto m-4 h-fit cursor-pointer squircle-full',
             'text-label-secondary transition-colors hover:text-label',
-            'outline-none focus-visible:ring-2 focus-visible:ring-cyan',
             className,
           )}
           {...props}>
@@ -206,7 +203,7 @@ function ExpandableListNav({
     <Nav
       data-slot="expandable-list-nav"
       className={cn(
-        'group fixed inset-y-0 z-[51] hidden w-[calc((100vw_-_var(--expandable-panel-width))/2)] cursor-pointer items-center outline-none lg:flex',
+        'group fixed inset-y-0 z-[51] hidden w-[calc((100vw_-_var(--expandable-panel-width))/2)] cursor-pointer items-center lg:flex',
         side === 'prev'
           ? 'left-0 justify-end pr-6'
           : 'right-0 justify-start pl-6',

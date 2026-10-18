@@ -23,7 +23,7 @@ function ExternalLink({
       <ArrowUpRightIcon
         aria-hidden
         weight="bold"
-        className="ml-0.5 inline size-3 align-baseline"
+        className="ml-0.5 inline align-baseline text-[length:1cap]"
       />
       {!isMail && <span className="sr-only"> (opens in a new tab)</span>}
     </a>

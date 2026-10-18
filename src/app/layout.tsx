@@ -17,15 +17,15 @@ export default function RootLayout({ children }: Props) {
     <html lang="en">
       <body
         className={cn(
-          'text-body antialiased',
           'scrollbar-gutter-stable',
           'bg-background text-label',
-          'scrollbar:w-3.5',
-          'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
-          'scrollbar-thumb:rounded-full scrollbar-thumb:border-2 scrollbar-thumb:border-solid scrollbar-thumb:bg-clip-content',
-          'scrollbar-track:border-separator-opaque scrollbar-track:bg-gray-6',
-          'scrollbar-thumb:bg-gray-2 hover:scrollbar-thumb:bg-gray',
-          'scrollbar-thumb:border-transparent',
+          // 'scrollbar:w-3.5',
+          // 'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
+          // 'scrollbar-thumb:squircle-full scrollbar-thumb:border-2 scrollbar-thumb:border-solid scrollbar-thumb:bg-clip-content',
+          // 'scrollbar-track:border-separator-opaque scrollbar-track:bg-gray-6',
+          // 'scrollbar-thumb:bg-gray-2 hover:scrollbar-thumb:bg-gray',
+          // 'scrollbar-thumb:border-transparent',
+          'text-body antialiased',
         )}>
         {children}
       </body>
