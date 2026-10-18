@@ -34,6 +34,81 @@ export type Experiment = {
 /** Newest first. Placeholders stay `in-progress` until their demo ships */
 export const experiments: Experiment[] = [
   {
+    slug: 'momentum-panel',
+    title: 'Momentum Panel',
+    kind: 'Interaction · Physics',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Springs', 'Momentum', 'Drag', 'Rubber-banding'],
+    color: 'mint',
+    summary:
+      'A floating panel over a building scan that you throw into a corner. It keeps your speed and never ends up covering the model.',
+    body: [
+      'Panels that float over a 3D or point-cloud viewer usually stop dead wherever you let go, often right on top of the part you wanted to see. This one behaves like picture-in-picture on a phone. Throw it and it carries your speed, then settles into the nearest corner. Drag it past an edge and it resists instead of hitting a wall; pull it down far enough and it tucks away into a small pill you tap to bring back. With the header focused, the arrow keys move it one corner over.',
+      'When you let go, it works out where the throw would coast to with the same slowdown iOS uses for scrolling, and picks the corner nearest that point, so even a short flick reaches the corner it points at. A spring takes over at the speed your finger left it, and grabbing the panel mid-flight catches it where it is. Only the panel moves: its position lives outside React and changes by transform alone, and the list inside never animates. The scan underneath is drawn in the discipline colours a BIM viewer uses, and every landing gives a haptic tick on phones.',
+    ],
+  },
+  {
+    slug: 'area-dial',
+    title: 'Area Dial',
+    kind: 'Interaction · Physics',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Logarithmic', 'Detents', 'Momentum', 'Haptics'],
+    color: 'brown',
+    summary:
+      'A sideways picker for floor area, on a log scale from 100 to 10 million sq ft, with detents where the size bands meet.',
+    body: [
+      'Choosing the size of a building means covering five orders of magnitude, from a 100 sq ft room to a 10 million sq ft campus. Here the slider becomes a ruler you drag like an iOS picker turned on its side. Every power of ten gets the same width, so 6,000 sq ft is as easy to land on as 600,000. Flick it and it coasts, then comes to rest on a round number for that size: tens under 1,000, hundreds under 10,000, and so on. Where Small meets Medium, and Medium meets Large, it sticks for a moment and ticks under your thumb.',
+      'Pick BIMIT100 or BIMIT200 and a wall appears at 100,000 sq ft. The dial stretches against it and springs back, and the bands past it dim and shake off a tap. The measured chip jumps the dial to the area read from the point cloud. The ruler is one SVG moved by a motion value, so dragging, momentum and the bounce never wait on React, while the figure and the band switch instantly. It is a real slider for keyboards and screen readers: the arrow keys step one round unit, and Page Up and Page Down jump a band.',
+    ],
+  },
+  {
+    slug: 'tour-spotlight',
+    title: 'Tour Spotlight',
+    kind: 'Component · Motion',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Spotlight', 'Springs', 'Masks', 'Onboarding'],
+    color: 'blue',
+    summary:
+      'A guided tour where one spotlight travels from step to step, so your eye goes with it instead of finding it again.',
+    body: [
+      'A small Members app with a tour over it. Press Start tour and the dim closes in around the first row, then moves to a role chip, into a member drawer that slides open on the way, and up to the Invite button. The hole changes position, size and corner roundness as it goes, and the step card follows a beat behind, landing on whichever side has room. Hammer Next and it bends toward the new target instead of starting over.',
+      'The cutout is a rect in an SVG mask, driven by springs that keep their speed when you retarget them. Each target is measured live, relative to the app, and again whenever something resizes or scrolls. The radius comes from the target’s own corners plus the padding, so a pill stays a pill. The arrow keys, Enter and Escape act straight away, focus moves to the step card, and screen readers hear “Step 2 of 4”. With reduced motion on, the hole crossfades between steps instead of sliding.',
+    ],
+  },
+  {
+    slug: 'scan-to-plan',
+    title: 'Scan to Plan',
+    kind: 'Motion · Data',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Canvas', 'Point cloud', 'SVG', 'Scrubbing'],
+    color: 'yellow',
+    summary:
+      'A noisy building scan settling into a clean floor plan, one pipeline stage at a time.',
+    body: [
+      'While a floor plan is being drawn you usually wait behind a loader and a percentage. This shows the part worth watching instead. A few thousand scan points start as one noisy cloud, split into two levels, settle onto the walls, ducts and pipes, and take their model colors before the plan draws in over them. Press Run to watch it through, or drag the scrubber, hover the stages, or slide a finger across them to stop at any moment.',
+      'The stages follow a real delivery timeline, from Scan checked to Floor plan drawn, and only the stage that is working shows a braille loader. The points are drawn on a canvas. Each one has its start, its level and its spot on a wall worked out ahead from a seeded random sequence, so every visit scatters the same scan, and each waits a moment before it moves, so the walls fill in rather than land all at once. The plan lines are SVG on top. Labels and figures change instantly; only the scan moves, and with reduced motion it crossfades between stages instead.',
+    ],
+  },
+  {
+    slug: 'braille-meter',
+    title: 'Braille Meter',
+    kind: 'Component · Type',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Unicode', 'Braille', 'Progress', 'Accessibility'],
+    color: 'green',
+    summary:
+      'Progress drawn in braille cells. Eight dots a cell, so ten cells give 80 steps, and it copies into a terminal as plain text.',
+    body: [
+      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. The same cells sit in a table of locations: a plain share of area stays in the primary colour, while a verification rate turns amber under 75% and red under 50%. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
+      'Each cell is a single Unicode character. Its dots fill down the left column, then the right, so a value is just a string, crisp at any size. The dots step on the same frame the value changes, with no tween. Only the spinner moves, and it stays on its first frame if you prefer reduced motion. Screen readers get a real progress bar or meter with its value in words, and the glyphs themselves are hidden from them.',
+    ],
+  },
+  {
     slug: 'level-stack',
     title: 'Level Stack',
     kind: 'Component · 3D',

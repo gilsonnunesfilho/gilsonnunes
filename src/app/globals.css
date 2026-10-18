@@ -104,6 +104,9 @@
     1.375rem
   ); /* 13px - 22px */
 
+  /* squircle-full, squircle-t-full, ... (rounded-full is static, not a --radius-* token) */
+  --squircle-radius-full: calc(infinity * 1px);
+
   --grid-auto-fit-default: 16rem;
   --grid-auto-fill-default: 16rem;
 }
@@ -225,6 +228,199 @@
     color-mix(in srgb, var(--gradient-base), var(--gradient-top-mix)),
     color-mix(in srgb, var(--gradient-base), var(--gradient-bottom-mix))
   );
+}
+
+/*
+ * Squircle corners, with the same sides and corners as rounded-*:
+ * squircle-2xl, squircle-t-xl, squircle-br-(--any-radius), squircle-s-[24px], squircle-full
+ * The value is the round-corner radius, so squircle-3xl looks as rounded as rounded-3xl.
+ * A squircle needs a much larger radius to look that rounded, so with corner-shape the
+ * radius is scaled up. 1.84 matches the corner's depth at 45deg:
+ * (1 - 1/sqrt(2)) / (1 - 2^(-1/4)).
+ * Each utility only reshapes the corners it sets, so rounded-xl squircle-t-2xl keeps
+ * round bottom corners.
+ */
+@utility squircle-* {
+  border-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-radius: calc(--value(--radius-*, --squircle-radius-*, [*]) * 1.84);
+    corner-shape: squircle;
+  }
+}
+
+/* Sides */
+@utility squircle-s-* {
+  border-start-start-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-end-start-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-start-start-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-end-start-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-start-start-shape: squircle;
+    corner-end-start-shape: squircle;
+  }
+}
+@utility squircle-e-* {
+  border-start-end-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-end-end-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-start-end-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-end-end-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-start-end-shape: squircle;
+    corner-end-end-shape: squircle;
+  }
+}
+@utility squircle-t-* {
+  border-top-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-top-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-top-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-top-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-top-left-shape: squircle;
+    corner-top-right-shape: squircle;
+  }
+}
+@utility squircle-r-* {
+  border-top-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-bottom-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-top-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-bottom-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-top-right-shape: squircle;
+    corner-bottom-right-shape: squircle;
+  }
+}
+@utility squircle-b-* {
+  border-bottom-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-bottom-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-bottom-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-bottom-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-bottom-right-shape: squircle;
+    corner-bottom-left-shape: squircle;
+  }
+}
+@utility squircle-l-* {
+  border-top-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-bottom-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-top-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    border-bottom-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-top-left-shape: squircle;
+    corner-bottom-left-shape: squircle;
+  }
+}
+
+/* Single corners */
+@utility squircle-ss-* {
+  border-start-start-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-start-start-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-start-start-shape: squircle;
+  }
+}
+@utility squircle-se-* {
+  border-start-end-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-start-end-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-start-end-shape: squircle;
+  }
+}
+@utility squircle-ee-* {
+  border-end-end-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-end-end-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-end-end-shape: squircle;
+  }
+}
+@utility squircle-es-* {
+  border-end-start-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-end-start-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-end-start-shape: squircle;
+  }
+}
+@utility squircle-tl-* {
+  border-top-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-top-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-top-left-shape: squircle;
+  }
+}
+@utility squircle-tr-* {
+  border-top-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-top-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-top-right-shape: squircle;
+  }
+}
+@utility squircle-br-* {
+  border-bottom-right-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-bottom-right-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-bottom-right-shape: squircle;
+  }
+}
+@utility squircle-bl-* {
+  border-bottom-left-radius: --value(--radius-*, --squircle-radius-*, [*]);
+
+  @supports (corner-shape: squircle) {
+    border-bottom-left-radius: calc(
+      --value(--radius-*, --squircle-radius-*, [*]) * 1.84
+    );
+    corner-bottom-left-shape: squircle;
+  }
 }
 
 /* Scrollbar pseudo-element variants */
