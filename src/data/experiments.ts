@@ -1,3 +1,19 @@
+/** iOS system accents from globals.css (`--color-<name>`) */
+export type ExperimentColor =
+  | 'red'
+  | 'orange'
+  | 'yellow'
+  | 'green'
+  | 'mint'
+  | 'teal'
+  | 'cyan'
+  | 'blue'
+  | 'indigo'
+  | 'purple'
+  | 'pink'
+  | 'brown'
+  | 'gray'
+
 export type ExperimentStatus = 'live' | 'in-progress'
 
 export type Experiment = {
@@ -9,8 +25,8 @@ export type Experiment = {
   /** `YYYY-MM` */
   date: string
   tags: string[]
-  /** Cover gradient and the open panel's background */
-  colors: { from: string; to: string; panel: string }
+  /** Cover gradient; the open panel is a darker shade of it */
+  color: ExperimentColor
   summary: string
   body: string[]
 }
@@ -24,7 +40,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Motion', 'Drag', 'Springs', 'Sequencing'],
-    colors: { from: '#00c6ff', to: '#0072ff', panel: '#0b2a4a' },
+    color: 'blue',
     summary:
       'Drag the heading anywhere. A designer’s cursor flies in, grabs it and puts it right back.',
     body: [
@@ -39,7 +55,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Radix', 'Motion', 'Springs', 'Rubber-banding'],
-    colors: { from: '#f7971e', to: '#ffd200', panel: '#5a3a10' },
+    color: 'orange',
     summary:
       'A volume slider that stretches like rubber when you drag past its ends, then springs back.',
     body: [
@@ -54,7 +70,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['backdrop-filter', 'Gradients', 'CSS'],
-    colors: { from: '#7f00ff', to: '#00f5a0', panel: '#2a1450' },
+    color: 'purple',
     summary:
       'Reeded glass in pure CSS: blur, saturation and repeating highlights that bend whatever sits behind them.',
     body: [
@@ -69,7 +85,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['React', 'WAAPI', 'Gestures', 'State machine'],
-    colors: { from: '#ff5f6d', to: '#ffc371', panel: '#6b1d1b' },
+    color: 'red',
     summary:
       'A headless "tap to expand into a pager" primitive inspired by the Apple Books store sheet.',
     body: [
@@ -85,7 +101,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Radix', 'Motion', 'Keyboard shortcuts'],
-    colors: { from: '#232526', to: '#414345', panel: '#1c1c1e' },
+    color: 'gray',
     summary:
       'A pill that unfolds into the site’s navigation, with staggered links and keyboard shortcuts.',
     body: [
@@ -100,7 +116,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['SVG', 'Motion', 'Path drawing', 'Masks'],
-    colors: { from: '#003d77', to: '#003d77', panel: '#003d77' },
+    color: 'indigo',
     summary:
       'An animated reveal for ESC’s 25th anniversary mark, drawn stroke by stroke in SVG.',
     body: [
@@ -115,7 +131,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Springs', 'Pointer', 'Magnification'],
-    colors: { from: '#3a7bd5', to: '#00d2ff', panel: '#22385a' },
+    color: 'cyan',
     summary:
       'The Dock’s magnification, rebuilt for the web with springs and pointer tracking.',
     body: [
@@ -130,7 +146,7 @@ export const experiments: Experiment[] = [
     status: 'in-progress',
     date: '2026-11',
     tags: ['Context menu', 'Long press', 'Blur'],
-    colors: { from: '#7f00ff', to: '#e100ff', panel: '#4c1858' },
+    color: 'pink',
     summary:
       'The iOS context menu: long press, lift, and a menu that grows out of your finger.',
     body: [
@@ -145,7 +161,7 @@ export const experiments: Experiment[] = [
     status: 'in-progress',
     date: '2027-01',
     tags: ['CSS Grid', 'Container queries', 'Tokens'],
-    colors: { from: '#11998e', to: '#38ef7d', panel: '#1b4334' },
+    color: 'green',
     summary:
       'Stack, Cluster, Grid and friends: the layout primitives a design system is built on.',
     body: [
@@ -154,6 +170,11 @@ export const experiments: Experiment[] = [
     ],
   },
 ]
+
+/** The open panel's background: the accent pulled toward black */
+export function experimentPanelColor(color: ExperimentColor) {
+  return `color-mix(in srgb, var(--color-${color}), black 65%)`
+}
 
 export function formatExperimentDate(date: string) {
   const [year, month] = date.split('-').map(Number)

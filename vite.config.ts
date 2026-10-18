@@ -41,7 +41,7 @@ export default defineConfig({
     trailingComma: 'all',
     bracketSameLine: true,
     sortPackageJson: false,
-    sortTailwindcss: {},
+    sortTailwindcss: true,
     ignorePatterns: [],
   },
 })

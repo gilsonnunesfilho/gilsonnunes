@@ -39,8 +39,8 @@ export function Root({
           'absolute inset-0',
           'h-full',
           isStandalone ? '' : 'overflow-hidden',
-          'bg-white dark:bg-neutral-900 md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
-          isStandalone ? '' : 'border border-black/10 dark:border-white/10',
+          'bg-background-secondary md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
+          isStandalone ? '' : 'border border-separator',
           !isOpen && 'rounded-xl',
           className,
         )}

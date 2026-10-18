@@ -30,7 +30,7 @@ export function ProjectCover({
         } as CSSWithVars
       }
       className={cn(
-        'relative overflow-hidden bg-neutral-100 dark:bg-neutral-800',
+        'relative overflow-hidden bg-background-secondary',
         client.themes?.light && 'bg-(--bg-light) text-(--fg-light)',
         client.themes?.dark && 'dark:bg-(--bg-dark) dark:text-(--fg-dark)',
         className,

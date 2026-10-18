@@ -102,8 +102,8 @@ export function ElasticSlider() {
             marginBottom: margin,
           }}
           className="flex grow">
-          <RadixSlider.Track className="relative isolate h-full grow overflow-hidden rounded-full bg-neutral-300 dark:bg-neutral-600">
-            <RadixSlider.Range className="absolute h-full bg-neutral-900 dark:bg-white" />
+          <RadixSlider.Track className="bg-fill relative isolate h-full grow overflow-hidden rounded-full">
+            <RadixSlider.Range className="bg-label absolute h-full" />
           </RadixSlider.Track>
         </motion.div>
         <RadixSlider.Thumb aria-label="Volume" className="outline-none" />
@@ -129,7 +129,7 @@ function decay(value: number, max: number) {
   return sigmoid * max
 }
 
-const iconClass = 'size-5 text-neutral-900 dark:text-white'
+const iconClass = 'size-5 text-label'
 
 function SpeakerMutedIcon() {
   return (

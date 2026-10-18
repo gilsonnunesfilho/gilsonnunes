@@ -13,7 +13,7 @@ export function Content({ children, ...props }: Props) {
       layout="position"
       className="px-5 pt-8 pb-32 md:px-10 md:pt-12"
       {...props}>
-      <div className="prose dark:prose-invert mx-auto">{children}</div>
+      <div className="prose mx-auto">{children}</div>
     </motion.article>
   )
 }

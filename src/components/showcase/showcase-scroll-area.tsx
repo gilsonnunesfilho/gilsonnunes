@@ -13,16 +13,16 @@ export function ScrollArea({ children, ...props }: Props) {
           className={cn(
             'flex touch-none select-none p-0.5 transition-colors duration-160 ease-out data-[orientation=horizontal]:h-2.5 data-[orientation=vertical]:w-4 data-[orientation=horizontal]:flex-col',
             'border-0 border-l border-solid',
-            'border-neutral-200 dark:border-neutral-700',
-            'bg-neutral-50 dark:bg-neutral-950',
-            'hover:bg-neutral-100 dark:hover:bg-neutral-900',
+            'border-separator-opaque',
+            'bg-gray-6',
+            'hover:bg-gray-5',
           )}
           orientation="vertical">
           <RScrollArea.Thumb
             className={cn(
               "relative flex-1 rounded-[10px] before:absolute before:left-1/2 before:top-1/2 before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
-              'bg-neutral-500 hover:bg-(--accent-light)',
-              'dark:bg-neutral-600 dark:hover:bg-(--accent-dark)',
+              'bg-gray-2 hover:bg-(--accent-light)',
+              'dark:hover:bg-(--accent-dark)',
               'border-transparent',
             )}
           />

@@ -1,4 +1,4 @@
-import { Experiment } from '@/data/experiments'
+import { Experiment, experimentPanelColor } from '@/data/experiments'
 import { cn } from '@/utils/cn'
 import { EscLogo } from './demos/esc-logo'
 import { FlutedGlass } from './demos/fluted-glass'
@@ -10,17 +10,21 @@ type Props = ComponentProps<'div'> & {
 
 /** Vibrant gradient art for an experiment; scales with its box */
 export function ExperimentCover({ experiment, className, ...props }: Props) {
-  const { from, to } = experiment.colors
-
   return (
     <div
       aria-hidden
       className={cn(
-        '@container relative aspect-[4/5] overflow-hidden rounded-[8%/6.4%] select-none',
+        // Pinned: the artwork is sized in `em`, so it must not follow the body's fluid size
+        'gradient-(color:--cover) @container relative aspect-[4/5] overflow-hidden rounded-[8%/6.4%] text-[1rem] select-none',
         'shadow-[0_1px_2px_rgb(0_0_0/0.18),0_12px_28px_-10px_rgb(0_0_0/0.35)]',
         className,
       )}
-      style={{ background: `linear-gradient(150deg, ${from}, ${to})` }}
+      style={
+        {
+          '--cover': `var(--color-${experiment.color})`,
+          '--panel': experimentPanelColor(experiment.color),
+        } as CSSProperties
+      }
       {...props}>
       <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,rgb(255_255_255/0.35),transparent_60%)]" />
       <div className="absolute inset-0 grid place-items-center">
@@ -109,8 +113,8 @@ function CoverArt({ slug }: { slug: string }) {
     case 'fluted-glass':
       return (
         <div className="relative aspect-square w-[64%]">
-          <div className="absolute top-[8%] left-[6%] size-[46%] rounded-full bg-[#ffe600]" />
-          <div className="absolute right-[4%] bottom-[10%] size-[40%] rounded-full bg-[#ff0080]" />
+          <div className="bg-yellow absolute top-[8%] left-[6%] size-[46%] rounded-full" />
+          <div className="bg-pink absolute right-[4%] bottom-[10%] size-[40%] rounded-full" />
           <FlutedGlass className="absolute inset-[12%] rounded-[12%] [&>div:first-child]:bg-[repeating-linear-gradient(to_right,rgb(255_255_255/0.25)_0.0625rem,transparent_0.6rem)]" />
         </div>
       )
@@ -142,7 +146,7 @@ function CoverArt({ slug }: { slug: string }) {
             aria-hidden>
             <path
               d="M2.5 2.5 19.6 9.2c.9.35.86 1.64-.06 1.93l-6.7 2.07-2.1 6.68c-.29.92-1.58.96-1.93.06Z"
-              fill="#0b2a4a"
+              className="fill-(--panel)"
               stroke="white"
               strokeWidth={1.5}
               strokeLinejoin="round"

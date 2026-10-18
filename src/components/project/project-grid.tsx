@@ -1,8 +1,8 @@
 import { cn } from '@/utils/cn'
+import { ComponentProps } from 'react'
 
-type TilesProps = React.ComponentProps<'div'> & {}
-
-export function Tiles({ className, ...props }: TilesProps) {
+/** Dense mosaic the project covers are laid out on */
+export function ProjectGrid({ className, ...props }: ComponentProps<'div'>) {
   return (
     <div
       className={cn(
@@ -16,10 +16,4 @@ export function Tiles({ className, ...props }: TilesProps) {
       {...props}
     />
   )
-}
-
-type Tiles22Props = TilesProps & {}
-
-export function Tiles22({ className, ...props }: Tiles22Props) {
-  return <Tiles className={cn('', className)} {...props} />
 }

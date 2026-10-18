@@ -54,7 +54,7 @@ export function MacosDock() {
           }}
           className="relative isolate mx-auto hidden h-16 w-fit items-end gap-3 px-2 pb-3 sm:flex">
           <motion.div
-            className="absolute inset-y-0 -z-10 rounded-2xl border border-neutral-600 bg-neutral-700"
+            className="border-separator-opaque bg-gray-5 absolute inset-y-0 -z-10 rounded-2xl border"
             style={{ left: leftSpring, right: rightSpring }}
           />
           {APPS.map((app) => (
@@ -64,15 +64,15 @@ export function MacosDock() {
       </Tooltip.Provider>
 
       <div className="sm:hidden">
-        <div className="mx-auto flex h-16 max-w-full items-end gap-4 overflow-x-auto rounded-2xl bg-neutral-700 px-4 pb-3">
+        <div className="bg-gray-5 mx-auto flex h-16 max-w-full items-end gap-4 overflow-x-auto rounded-2xl px-4 pb-3">
           {APPS.map((app) => (
             <div
               key={app}
-              className="aspect-square w-10 shrink-0 rounded-full bg-neutral-100"
+              className="bg-gray-6 aspect-square w-10 shrink-0 rounded-full"
             />
           ))}
         </div>
-        <p className="mt-4 text-center text-xs font-medium text-neutral-500">
+        <p className="text-caption-1 text-label-secondary mt-4 text-center font-medium">
           View at 640px with a mouse
           <br /> to see the interaction.
         </p>
@@ -132,9 +132,9 @@ function AppIcon({
       <Tooltip.Portal>
         <Tooltip.Content
           sideOffset={10}
-          className="z-50 rounded border border-neutral-600 bg-neutral-700 px-2 py-1.5 text-sm font-medium text-white shadow shadow-black">
+          className="text-subhead border-separator-opaque bg-gray-5 z-50 rounded border px-2 py-1.5 font-medium text-white shadow shadow-black">
           {label}
-          <Tooltip.Arrow className="fill-neutral-700" />
+          <Tooltip.Arrow className="fill-gray-5" />
         </Tooltip.Content>
       </Tooltip.Portal>
     </Tooltip.Root>

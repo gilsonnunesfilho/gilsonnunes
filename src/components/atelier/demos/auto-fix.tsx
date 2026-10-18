@@ -255,7 +255,7 @@ export function AutoFix() {
         <div
           aria-hidden
           className={cn(
-            'pointer-events-none absolute inset-0 border border-dashed border-black/25 dark:border-white/25',
+            'pointer-events-none absolute inset-0 border border-dashed border-separator',
             selected || fixing ? 'opacity-100' : 'opacity-0',
           )}
         />
@@ -277,9 +277,8 @@ export function AutoFix() {
             style={{ rotate, opacity }}
             className="group relative cursor-move px-3 py-2">
             <h2 className="max-w-[14ch] text-center text-[clamp(1.75rem,7cqw,3.25rem)] leading-none font-semibold tracking-tight text-balance select-none">
-              Your layout will{' '}
-              <span className="text-cyan-600 dark:text-cyan-400">never</span> be
-              the same again
+              Your layout will <span className="text-cyan">never</span> be the
+              same again
             </h2>
             <BoundingBox selected={selected || fixing} />
           </motion.div>
@@ -290,13 +289,13 @@ export function AutoFix() {
             className="pointer-events-none absolute top-1/2 left-1/2 z-10">
             <motion.div
               style={{ scale: ringScale, opacity: ringOpacity }}
-              className="absolute -top-4 -left-4 size-8 rounded-full border-2 border-cyan-500 bg-cyan-500/15"
+              className="border-cyan bg-cyan/15 absolute -top-4 -left-4 size-8 rounded-full border-2"
             />
             <motion.div
               style={{ scale: cursorScale }}
               className="origin-top-left">
               <CursorArrow />
-              <span className="absolute top-5 left-3.5 rounded-md bg-cyan-600 px-1.5 py-0.5 text-xs font-medium whitespace-nowrap text-white dark:bg-cyan-400 dark:text-black">
+              <span className="text-caption-1 bg-cyan absolute top-5 left-3.5 rounded-md px-1.5 py-0.5 font-medium whitespace-nowrap text-black">
                 Designer
               </span>
             </motion.div>
@@ -306,7 +305,7 @@ export function AutoFix() {
 
       <p
         className={cn(
-          'pointer-events-none absolute inset-x-0 bottom-4 text-center text-xs font-medium text-neutral-500 transition-opacity duration-150',
+          'pointer-events-none absolute inset-x-0 bottom-4 text-center text-caption-1 font-medium text-label-secondary transition-opacity duration-150',
           selected || fixing ? 'opacity-0' : 'opacity-100',
         )}>
         Drag the heading anywhere
@@ -325,7 +324,7 @@ function corner(width: number, height: number, deg: number) {
 }
 
 const handle =
-  'absolute size-2 border border-blue-500 bg-white pointer-events-auto'
+  'absolute size-2 border border-blue bg-background pointer-events-auto'
 
 /** Figma-style selection: hover outline, corner handles and a size label */
 function BoundingBox({ selected }: { selected: boolean }) {
@@ -351,9 +350,7 @@ function BoundingBox({ selected }: { selected: boolean }) {
       aria-hidden
       className={cn(
         'pointer-events-none absolute inset-0 border',
-        selected
-          ? 'border-blue-500'
-          : 'border-transparent group-hover:border-blue-500',
+        selected ? 'border-blue' : 'border-transparent group-hover:border-blue',
       )}>
       {selected && (
         <>
@@ -363,7 +360,7 @@ function BoundingBox({ selected }: { selected: boolean }) {
             className={cn(handle, '-right-1 -bottom-1 cursor-nwse-resize')}
           />
           <div className={cn(handle, '-bottom-1 -left-1 cursor-nesw-resize')} />
-          <div className="absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-sm bg-blue-500 px-1 py-px text-[0.625rem] leading-tight font-medium whitespace-nowrap text-white tabular-nums">
+          <div className="bg-blue absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-sm px-1 py-px text-[0.625rem] leading-tight font-medium whitespace-nowrap text-white tabular-nums">
             {size.width} × {size.height}
           </div>
         </>
@@ -381,7 +378,7 @@ function CursorArrow() {
       aria-hidden>
       <path
         d="M2.5 2.5 19.6 9.2c.9.35.86 1.64-.06 1.93l-6.7 2.07-2.1 6.68c-.29.92-1.58.96-1.93.06Z"
-        className="fill-cyan-600 stroke-white dark:fill-cyan-400"
+        className="fill-cyan stroke-background"
         strokeWidth={1.5}
         strokeLinejoin="round"
       />

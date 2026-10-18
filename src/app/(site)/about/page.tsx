@@ -1,7 +1,14 @@
+import { PageHeader } from '@/components/page-header'
+import { Metadata } from 'next'
+
+export const metadata: Metadata = {
+  title: 'About',
+}
+
 export default function Page() {
   return (
-    <div>
-      <h1>About</h1>
-    </div>
+    <PageHeader title="About">
+      <p>Coming soon.</p>
+    </PageHeader>
   )
 }

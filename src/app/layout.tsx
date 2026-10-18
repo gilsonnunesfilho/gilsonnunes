@@ -1,4 +1,5 @@
 import { cn } from '@/utils/cn'
+import { Metadata } from 'next'
 import { ReactNode } from 'react'
 import './globals.css'
 
@@ -6,8 +7,8 @@ type Props = {
   children: ReactNode
 }
 
-export const metadata = {
-  title: 'Gilson Nunes',
+export const metadata: Metadata = {
+  title: { default: 'Gilson Nunes', template: '%s — Gilson Nunes' },
   description: 'Design Engineer and Interaction Designer.',
 }
 
@@ -16,17 +17,15 @@ export default function RootLayout({ children }: Props) {
     <html lang="en">
       <body
         className={cn(
-          'antialiased',
+          'text-body antialiased',
           'scrollbar-gutter-stable',
-          'bg-white text-black dark:bg-black dark:text-white',
+          'bg-background text-label',
           'scrollbar:w-3.5',
           'scrollbar-track:border-0 scrollbar-track:border-l scrollbar-track:border-solid',
           'scrollbar-thumb:rounded-full scrollbar-thumb:border-2 scrollbar-thumb:border-solid scrollbar-thumb:bg-clip-content',
-          'scrollbar-track:border-neutral-300 scrollbar-track:bg-neutral-100',
-          'dark:scrollbar-track:border-neutral-700 dark:scrollbar-track:bg-neutral-900',
-          'scrollbar-thumb:bg-neutral-500 hover:scrollbar-thumb:bg-neutral-600',
-          'dark:scrollbar-thumb:bg-neutral-500 dark:hover:scrollbar-thumb:bg-neutral-400',
-          'scrollbar-thumb:border-[transparent]',
+          'scrollbar-track:border-separator-opaque scrollbar-track:bg-gray-6',
+          'scrollbar-thumb:bg-gray-2 hover:scrollbar-thumb:bg-gray',
+          'scrollbar-thumb:border-transparent',
         )}>
         {children}
       </body>

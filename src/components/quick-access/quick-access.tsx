@@ -3,7 +3,6 @@
 import {
   CaretCircleDownIcon,
   EnvelopeIcon,
-  IdentificationCardIcon,
   CursorClickIcon,
   ShapesIcon,
   FileTextIcon,
@@ -22,13 +21,14 @@ import {
 import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Suspense, useState } from 'react'
+import { useRouter } from 'next/navigation'
+import { Suspense, useEffect, useRef, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
   { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 'A' },
   { href: '/works', label: 'Works', icon: CursorClickIcon, shortcut: 'W' },
-  { href: '/writting', label: 'Writting', icon: FileTextIcon, shortcut: 'r' },
+  { href: '/writing', label: 'Writing', icon: FileTextIcon, shortcut: 'r' },
   { href: '/consulting', label: 'Consulting', icon: UsersIcon, shortcut: 'o' },
   { href: '/goodies', label: 'Goodies', icon: ShapesIcon, shortcut: 'G' },
   // {
@@ -39,6 +39,23 @@ const quickAccessLinks = [
   // },
   { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
 ]
+
+function isEditable(target: EventTarget | null) {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || target.matches('input, textarea, select'))
+  )
+}
+
+/**
+ * The menu also renders inside an Atelier sheet, so only the one on top
+ * answers: not inert, and inside the open modal when there is one.
+ */
+function ownsShortcuts(nav: HTMLElement) {
+  if (nav.closest('[inert]')) return false
+  const modal = document.querySelector('[aria-modal="true"]')
+  return !modal || modal.contains(nav)
+}
 
 function CurrentMonthYear() {
   const today = new Date()
@@ -51,7 +68,44 @@ function CurrentMonthYear() {
 }
 
 export function QuickAccess() {
-  const [currentOpen, setCurrentOpen] = useState<string | undefined>(undefined)
+  const [currentOpen, setCurrentOpen] = useState('')
+  const isOpen = currentOpen === 'quickAccess'
+  const navRef = useRef<HTMLElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
+  const router = useRouter()
+
+  // `/` toggles the menu; while it's open, the underlined letter follows a link
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.repeat) return
+      if (event.metaKey || event.ctrlKey || event.altKey) return
+      if (isEditable(event.target)) return
+      if (!navRef.current || !ownsShortcuts(navRef.current)) return
+
+      if (event.key === '/') {
+        event.preventDefault()
+        if (isOpen) {
+          setCurrentOpen('')
+        } else {
+          setCurrentOpen('quickAccess')
+          triggerRef.current?.focus()
+        }
+        return
+      }
+
+      if (!isOpen) return
+      const link = quickAccessLinks.find(
+        ({ shortcut }) => shortcut.toLowerCase() === event.key.toLowerCase(),
+      )
+      if (!link) return
+      event.preventDefault()
+      setCurrentOpen('')
+      router.push(link.href)
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isOpen, router])
 
   function renderLabelWithShortcut(label: string, shortcut: string) {
     const index = label.indexOf(shortcut)
@@ -73,14 +127,18 @@ export function QuickAccess() {
   return (
     <NavigationMenuRoot
       asChild
+      value={currentOpen}
       onValueChange={setCurrentOpen}
       delayDuration={0}>
-      <motion.nav className="grid w-full place-content-center">
-        <NavigationMenuList className="rounded-3xl bg-black text-white dark:bg-white dark:text-black">
+      <motion.nav ref={navRef} className="grid w-full place-content-center">
+        <NavigationMenuList className="bg-label text-background rounded-3xl">
           <NavigationMenuItem
             value="quickAccess"
             className="flex max-lg:flex-col-reverse lg:flex-col">
-            <NavigationMenuTrigger className="pointer-events-auto mx-auto flex p-2">
+            <NavigationMenuTrigger
+              ref={triggerRef}
+              aria-keyshortcuts="/"
+              className="pointer-events-auto mx-auto flex p-2">
               <Image
                 src={AVATAR}
                 width={160}
@@ -90,24 +148,22 @@ export function QuickAccess() {
               />
               <div className="px-2 text-start">
                 <div className="font-bold">Gilson</div>
-                <div className="text-xs">
-                  Quick access <kbd className="sr-only">/</kbd>
-                </div>
+                <div className="text-caption-1">Quick access</div>
               </div>
               <motion.div
                 animate={{
-                  rotate: currentOpen === 'quickAccess' ? -180 : 0,
+                  rotate: isOpen ? -180 : 0,
                 }}
                 className="p-2">
                 <CaretCircleDownIcon
                   weight="fill"
-                  className="text-2xl leading-none max-md:rotate-180"
+                  className="text-title-2 leading-none max-md:rotate-180"
                 />
               </motion.div>
             </NavigationMenuTrigger>
 
             <AnimatePresence>
-              {currentOpen === 'quickAccess' && (
+              {isOpen && (
                 <NavigationMenuContent forceMount>
                   <motion.div
                     className="pointer-events-auto relative grid overflow-hidden"
@@ -146,7 +202,8 @@ export function QuickAccess() {
                             <NavigationMenuLink asChild>
                               <Link
                                 href={href}
-                                className="grid justify-items-center gap-1 rounded-lg px-3 py-2 whitespace-nowrap hover:bg-white/10 dark:hover:bg-black/10">
+                                aria-keyshortcuts={shortcut.toUpperCase()}
+                                className="hover:bg-background/10 grid justify-items-center gap-1 rounded-lg px-3 py-2 whitespace-nowrap">
                                 <Icon className="text-[2rem]" />
                                 <div className="lg:hidden">{label}</div>
                                 <div

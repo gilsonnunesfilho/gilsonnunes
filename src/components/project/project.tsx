@@ -1,6 +1,6 @@
 'use client'
 
-import { clients } from '@/data/clients'
+import { sortedClients } from '@/data/clients'
 import {
   ExpandableList,
   ExpandableListBody,
@@ -10,23 +10,11 @@ import {
   ExpandableListTrigger,
 } from '@/components/ui/expandable-list'
 import { cn } from '@/utils/cn'
-import { Tiles22 } from '../tiles-grid/tiles'
 import { ProjectArticle } from './project-article'
 import { ProjectCover } from './project-cover'
+import { ProjectGrid } from './project-grid'
 
-let items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
-
-const sortedClients = clients
-  .map((client) => client)
-  .sort((a, b) => {
-    if (b.name.toLowerCase() > a.name.toLowerCase()) {
-      return -1
-    }
-    if (a.name.toLowerCase() > b.name.toLowerCase()) {
-      return 1
-    }
-    return 0
-  })
+const items = [4, 2, 2, 2, 4, 5, 2, 5, 2, 4, 2, 2, 2, 3, 3, 4, 1, 1, 4, 2, 2, 2]
 
 const cards = items.map((level, i) => {
   return {
@@ -38,7 +26,7 @@ const cards = items.map((level, i) => {
 export function Project() {
   return (
     <ExpandableList count={cards.length}>
-      <Tiles22 className="relative container mx-auto">
+      <ProjectGrid className="relative container mx-auto">
         {cards.map(({ client, level }, i) => (
           <div
             key={client.slug}
@@ -56,13 +44,13 @@ export function Project() {
                 className="relative rounded-xl select-none">
                 <ProjectCover
                   client={client}
-                  className="absolute inset-0 rounded-xl border border-black/10 dark:border-white/10"
+                  className="border-separator absolute inset-0 rounded-xl border"
                 />
               </a>
             </ExpandableListTrigger>
           </div>
         ))}
-      </Tiles22>
+      </ProjectGrid>
       <ExpandableListContent label="Project details">
         {cards.map(({ client }, i) => (
           <ExpandableListPanel
@@ -76,7 +64,7 @@ export function Project() {
               className="h-80 xl:h-[30rem]"
             />
             <ExpandableListBody className="px-5 pt-8 pb-32 md:px-10 md:pt-12">
-              <article className="prose dark:prose-invert mx-auto">
+              <article className="prose mx-auto">
                 <ProjectArticle client={client} />
               </article>
             </ExpandableListBody>

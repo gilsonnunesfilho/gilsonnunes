@@ -36,8 +36,8 @@ function ExpandableListTrigger({
       data-slot="expandable-list-trigger"
       className={cn(
         'cursor-pointer outline-none',
-        'focus-visible:ring-2 focus-visible:ring-cyan-600 focus-visible:ring-offset-2',
-        'ring-offset-white dark:ring-offset-black',
+        'focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2',
+        'ring-offset-background',
         className,
       )}
       {...props}
@@ -79,7 +79,7 @@ function ExpandableListContent({
         className="contents [--expandable-card-radius:2.5rem] [--expandable-card-top:2.5rem] [--expandable-panel-width:min(100vw_-_2rem,48rem)]">
         <ExpandableListPrimitive.Backdrop
           data-slot="expandable-list-backdrop"
-          className="bg-neutral-500/80 dark:bg-black/80"
+          className="bg-gray/80 dark:bg-black/80"
         />
         <ExpandableListPrimitive.Viewport
           data-slot="expandable-list-viewport"
@@ -107,7 +107,7 @@ function ExpandableListPanel({
     <ExpandableListPrimitive.Panel
       data-slot="expandable-list-panel"
       className={cn(
-        'bg-white dark:bg-neutral-900',
+        'bg-background-secondary',
         'transition-opacity duration-300 ease-out',
         'lg:data-[state=inactive]:opacity-0',
         'lg:group-data-scrolling/viewport:opacity-100',
@@ -117,7 +117,8 @@ function ExpandableListPanel({
       )}
       {...props}>
       {/* The card is as wide as the window and clipped down; this keeps content inside the visible part */}
-      <div className="px-(--expandable-inset)">{children}</div>
+      {/* Also the size container: fluid type (`cqi`) scales to the visible card, not the window */}
+      <div className="@container px-(--expandable-inset)">{children}</div>
     </ExpandableListPrimitive.Panel>
   )
 }
@@ -159,8 +160,8 @@ function ExpandableListClose({
           data-slot="expandable-list-close"
           className={cn(
             'pointer-events-auto m-4 h-fit cursor-pointer rounded-full',
-            'text-black/70 transition-colors hover:text-black dark:text-white/70 dark:hover:text-white',
-            'outline-none focus-visible:ring-2 focus-visible:ring-cyan-600',
+            'text-label-secondary transition-colors hover:text-label',
+            'outline-none focus-visible:ring-2 focus-visible:ring-cyan',
             className,
           )}
           {...props}>
@@ -205,7 +206,7 @@ function ExpandableListNav({
       {...props}>
       <Icon
         weight="bold"
-        className="text-3xl text-white/60 transition-colors duration-200 group-hover:text-white group-focus-visible:text-white"
+        className="text-title-1 text-white/60 transition-colors duration-200 group-hover:text-white group-focus-visible:text-white"
       />
     </Nav>
   )

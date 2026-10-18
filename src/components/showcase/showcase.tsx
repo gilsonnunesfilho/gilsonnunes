@@ -7,10 +7,9 @@ import { Root } from './showcase-root'
 import { ScrollArea } from './showcase-scroll-area'
 import { Viewport } from './showcase-viewport'
 
-import { Client, clientSchema } from '@/data/clients'
+import { Client, clientSchema, sortedClients } from '@/data/clients'
 import { ProjectArticle } from '@/components/project/project-article'
 import Link from 'next/link'
-import { sortedClients } from '../tiles-grid'
 
 type Props = {
   client: Client
@@ -60,7 +59,7 @@ export function Showcase({
                       '--fg-dark': prevClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
+                  className="bg-fill min-w-[10rem] rounded-xl px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${prevClient.slug}`}
                   onClick={(event) => {
@@ -79,7 +78,7 @@ export function Showcase({
                       '--fg-dark': nextClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="min-w-[10rem] rounded-xl bg-neutral-200 px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:bg-neutral-800 dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
+                  className="bg-fill min-w-[10rem] rounded-xl px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${nextClient.slug}`}
                   onClick={(event) => {

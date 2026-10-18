@@ -8,7 +8,7 @@ type Props = {
 export function ProjectArticle({ client }: Props) {
   return (
     <>
-      <h1 className="text-4xl font-bold">{client.name}</h1>
+      <h1 className="text-large-title font-bold">{client.name}</h1>
       <div>
         {Array(3)
           .fill(null)

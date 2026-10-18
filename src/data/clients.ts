@@ -377,3 +377,8 @@ export const clients = [
 ] as const satisfies Readonly<Clients>
 
 export type ClientSlug = (typeof clients)[number]['slug']
+
+/** Alphabetical, the order the grid and the prev/next links follow */
+export const sortedClients = [...clients].sort((a, b) =>
+  a.name.localeCompare(b.name),
+)
