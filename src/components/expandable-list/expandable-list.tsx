@@ -1188,8 +1188,8 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
     }, [isOpen, sheet, dragging, state.activeIndex, settleRef])
 
     /*
-     * Enter / exit choreography. Every card on screen (the active one and the neighbours
-     * peeking in) morphs to or from its own book in the list, on four tracks:
+     * Enter / exit choreography. The active card morphs to or from its book in the list
+     * (neighbours peeking in just fade and slide in from the side), on four tracks:
      *   1. card     – the card's own clip-path grows from the book's rect to its resting
      *                 shape, so its real backgrounds show; on exit the card also fades out
      *                 early, so only the covers are left landing
@@ -1224,18 +1224,14 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         stopMomentum()
       }
 
-      /** The full morph for one card. Returns false when it can't (nothing to morph from). */
-      const morph = (index: number) => {
-        const card = panels.get(index)
-        const trigger = triggers.get(index)
-        if (!card || reduced) return false
-        const isActive = index === active
-        const from = isActive ? state.rect : measureIfVisible(originOf(trigger))
-        if (!from) return false
-        if (!isActive && parseFloat(getComputedStyle(card).opacity) < 0.01)
-          return false // hidden neighbour (desktop)
+      /** The full morph for the active card. Returns false when it can't (nothing to morph from). */
+      const morph = () => {
+        const card = panels.get(active)
+        const trigger = triggers.get(active)
+        const from = state.rect
+        if (!card || reduced || !from) return false
         const box = card.getBoundingClientRect()
-        const g = cardGeometry(isActive ? live.current.p : 0, metricsOf(index))
+        const g = cardGeometry(live.current.p, metricsOf(active))
         if (box.left + g.inset >= vw || box.right - g.inset <= 0) return false // off screen
         const origin = originOf(trigger)
         const r0 = origin
@@ -1292,20 +1288,10 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
             )
           })
 
-        // 4. Chrome (active card only; neighbours' chrome rides along with their card)
+        // 4. Chrome
         card
           .querySelectorAll<HTMLElement>('[data-expandable-reveal]')
           .forEach((el) => {
-            if (!isActive) {
-              animations.push(
-                el.animate(flip({ opacity: 0 }, { opacity: 1 }), {
-                  duration: ms,
-                  easing: 'linear',
-                  fill: 'both',
-                }),
-              )
-              return
-            }
             animations.push(
               entering
                 ? el.animate(
@@ -1352,21 +1338,17 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
               ),
             )
             const hidden = [{ visibility: 'hidden' }, { visibility: 'hidden' }]
+            // The list copy is hidden by React while the item is lifted.
             animations.push(
               dest.animate(hidden, { duration: ms, fill: 'both' }),
             )
-            // The active item's list copy is hidden by React while lifted; neighbours' we hide here.
-            if (!isActive)
-              animations.push(
-                src.animate(hidden, { duration: ms, fill: 'both' }),
-              )
             cleanups.push(() => clone.remove())
           })
         return true
       }
 
       panels.forEach((card, i) => {
-        if (Math.abs(i - active) <= 1 && morph(i)) return
+        if (i === active && morph()) return
         if (i === active) {
           // Reduced motion, or nothing to grow from: a short cross-fade, plus a rise if motion is allowed.
           animations.push(
