@@ -59,7 +59,7 @@ export function Showcase({
                       '--fg-dark': prevClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="bg-fill min-w-[10rem] rounded-xl px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
+                  className="bg-fill squircle-xl min-w-[10rem] px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${prevClient.slug}`}
                   onClick={(event) => {
@@ -78,7 +78,7 @@ export function Showcase({
                       '--fg-dark': nextClient.themes?.dark?.foreground,
                     } as CSSWithVars
                   }
-                  className="bg-fill min-w-[10rem] rounded-xl px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
+                  className="bg-fill squircle-xl min-w-[10rem] px-5 py-4 text-center no-underline transition-colors hover:bg-(--bg-light) hover:text-(--fg-light) dark:hover:bg-(--bg-dark) dark:hover:text-(--fg-dark)"
                   scroll={false}
                   href={`/works/${nextClient.slug}`}
                   onClick={(event) => {

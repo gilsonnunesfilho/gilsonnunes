@@ -23,8 +23,8 @@ export function Root({
       <motion.div
         style={
           {
-            '--rounded-t': isStandalone ? 0 : isOpen ? '40px' : '12px',
-            '--rounded-b': isStandalone ? 0 : isOpen ? '0px' : '12px',
+            '--squircle-t': isStandalone ? 0 : isOpen ? '40px' : '12px',
+            '--squircle-b': isStandalone ? 0 : isOpen ? '0px' : '12px',
             '--bg-light': client.themes?.light?.background,
             '--fg-light': client.themes?.light?.foreground,
             '--accent-light': client.themes?.light?.accent,
@@ -39,9 +39,9 @@ export function Root({
           'absolute inset-0',
           'h-full',
           isStandalone ? '' : 'overflow-hidden',
-          'bg-background-secondary md:rounded-b-[--rounded-b] md:rounded-t-[--rounded-t]',
+          'bg-background-secondary md:squircle-b-[--squircle-b] md:squircle-t-[--squircle-t]',
           isStandalone ? '' : 'border border-separator',
-          !isOpen && 'rounded-xl',
+          !isOpen && 'squircle-xl',
           className,
         )}
         {...props}

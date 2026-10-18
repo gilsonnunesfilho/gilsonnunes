@@ -41,7 +41,7 @@ export function InlineTooltip({ children, content }: Props) {
             side="top"
             sideOffset={6}
             collisionPadding={16}
-            className="text-caption-2 border-separator-opaque bg-background-tertiary text-label z-50 max-w-64 rounded-lg border px-2.5 py-1.5 text-pretty shadow">
+            className="text-caption-2 border-separator-opaque bg-background-tertiary text-label squircle-lg z-50 max-w-64 border px-2.5 py-1.5 text-pretty shadow">
             {content}
           </Tooltip.Content>
         </Tooltip.Portal>

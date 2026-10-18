@@ -131,8 +131,10 @@ export function QuickAccess() {
       value={currentOpen}
       onValueChange={setCurrentOpen}
       delayDuration={0}>
-      <motion.nav ref={navRef} className="grid w-full place-content-center">
-        <NavigationMenuList className="bg-label text-background rounded-3xl">
+      <motion.nav
+        ref={navRef}
+        className="@container grid w-[min(100vw-2.5rem,25.5rem)] place-content-center">
+        <NavigationMenuList className="bg-label text-background squircle-4xl">
           <NavigationMenuItem
             value="quickAccess"
             className="flex max-lg:flex-col-reverse lg:flex-col">
@@ -145,17 +147,17 @@ export function QuickAccess() {
                 width={160}
                 height={160}
                 alt=""
-                className="h-10 w-10 rounded-xl"
+                className="squircle-2xl h-10 w-10"
               />
-              <div className="px-2 text-start">
-                <div className="font-bold">Gilson</div>
+              <div className="flex flex-col justify-center px-2 text-start">
+                <div className="text-callout font-bold">Gilson</div>
                 <div className="text-caption-1">Menu</div>
               </div>
               <motion.div
                 animate={{
                   rotate: isOpen ? -180 : 0,
                 }}
-                className="p-2">
+                className="grid size-10 place-content-center">
                 <CaretCircleDownIcon
                   weight="fill"
                   className="text-title-2 leading-none max-md:rotate-180"
@@ -204,8 +206,8 @@ export function QuickAccess() {
                               <Link
                                 href={href}
                                 aria-keyshortcuts={shortcut.toUpperCase()}
-                                className="hover:bg-background/10 grid justify-items-center gap-1 rounded-lg px-3 py-2 whitespace-nowrap">
-                                <Icon className="text-[2rem]" />
+                                className="text-caption-1 hover:bg-background/10 squircle-2xl grid justify-items-center gap-1 px-3 py-2 whitespace-nowrap">
+                                <Icon className="text-title-1" />
                                 <div className="lg:hidden">{label}</div>
                                 <div
                                   className="max-lg:hidden"
@@ -218,7 +220,7 @@ export function QuickAccess() {
                         ),
                       )}
                     </ul>
-                    <div className="flex items-center justify-center gap-2 pb-3">
+                    <div className="text-callout flex items-center justify-center gap-2 pb-3">
                       <StarFourIcon weight="bold" />
                       <span>Available for work</span>
                       <span>•</span>

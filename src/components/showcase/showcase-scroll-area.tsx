@@ -20,7 +20,7 @@ export function ScrollArea({ children, ...props }: Props) {
           orientation="vertical">
           <RScrollArea.Thumb
             className={cn(
-              "relative flex-1 rounded-[10px] before:absolute before:left-1/2 before:top-1/2 before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
+              "relative flex-1 squircle-[10px] before:absolute before:left-1/2 before:top-1/2 before:h-full before:min-h-[44px] before:w-full before:min-w-[44px] before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
               'bg-gray-2 hover:bg-(--accent-light)',
               'dark:hover:bg-(--accent-dark)',
               'border-transparent',
