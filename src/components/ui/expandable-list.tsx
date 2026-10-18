@@ -96,7 +96,8 @@ function ExpandableListContent({
 
 /**
  * One card. Desktop hides the neighbors until an arrow is hovered or the
- * pager is swiped; phones keep them peeking at the edges.
+ * pager is swiped, then slides them in from their own side as they fade;
+ * phones keep them peeking at the edges.
  */
 function ExpandableListPanel({
   className,
@@ -108,11 +109,18 @@ function ExpandableListPanel({
       data-slot="expandable-list-panel"
       className={cn(
         'bg-background-secondary',
-        'transition-opacity duration-300 ease-out',
+        'transition-[opacity,translate] duration-300 ease-out',
+        '[--peek-offset:38px] motion-reduce:[--peek-offset:0px]',
         'lg:data-[state=inactive]:opacity-0',
-        'lg:group-data-scrolling/viewport:opacity-100',
+        'lg:data-[position=prev]:-translate-x-(--peek-offset)',
+        'lg:data-[position=next]:translate-x-(--peek-offset)',
+        // `data-[state=inactive]` only adds specificity, so these beat the resting rules above
+        'lg:group-data-scrolling/viewport:data-[state=inactive]:opacity-100',
+        'lg:group-data-scrolling/viewport:data-[state=inactive]:translate-x-0',
         'lg:group-data-[peek=prev]/viewport:data-[position=prev]:opacity-100',
+        'lg:group-data-[peek=prev]/viewport:data-[position=prev]:translate-x-0',
         'lg:group-data-[peek=next]/viewport:data-[position=next]:opacity-100',
+        'lg:group-data-[peek=next]/viewport:data-[position=next]:translate-x-0',
         className,
       )}
       {...props}>
