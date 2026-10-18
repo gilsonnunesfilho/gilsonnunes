@@ -251,6 +251,9 @@ export const selectors = {
   isInteractive: (s: ExpandableState) => s.status === 'open',
   isLifted: (s: ExpandableState, index: number) =>
     s.status !== 'idle' && s.activeIndex === index,
+  /** Whether item `index`'s list copy leaves a gap for its twin. A close with no rect lands nothing there. */
+  leavesGap: (s: ExpandableState, index: number) =>
+    selectors.isLifted(s, index) && !(s.status === 'closing' && !s.rect),
   canGo: (s: ExpandableState, side: Side) =>
     s.status === 'open' &&
     !isLocked(s) &&
@@ -669,8 +672,14 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     // If the user paged to an item that is off-screen in the list, bring it into view
     // so the card can land on it. Instant: the overlay hides the jump.
     trigger?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    send({ type: 'CLOSE', rect: measureAtRest(originOf(trigger)) })
-  }, [send, stateRef, triggers])
+    // Content scrolled away from the top would send the covers flying from wherever the
+    // scroll left them. Close without a rect instead: the group slides down, nothing lands.
+    const scrolled = (panels.get(s.activeIndex)?.scrollTop ?? 0) > 0.5
+    send({
+      type: 'CLOSE',
+      rect: scrolled ? null : measureAtRest(originOf(trigger)),
+    })
+  }, [send, stateRef, triggers, panels])
 
   React.useEffect(() => {
     if (count !== state.count) send({ type: 'SET_COUNT', count })
@@ -844,7 +853,7 @@ const Shared = React.forwardRef<HTMLDivElement, SharedProps>(function Shared(
   const item = React.useContext(ItemContext)
   // While its twin is in flight or in the panel, the list copy leaves a gap.
   const hidden =
-    item?.kind === 'trigger' && selectors.isLifted(ctx.state, item.index)
+    item?.kind === 'trigger' && selectors.leavesGap(ctx.state, item.index)
   const Comp: any = asChild ? Slot : 'div'
   return (
     <Comp
@@ -1441,8 +1450,29 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         return true
       }
 
+      const morphed = morph()
+      // Leaving with nothing to land on: the group slides down off the screen, like a dismiss.
+      const drop = !entering && !morphed && !reduced
+      // A touch longer than the morph: it travels a whole screen.
+      const dropMs = ms * 1.25
+      if (drop) {
+        groupOf(active).forEach((slot) =>
+          animations.push(
+            slot.animate(
+              [
+                { translate: '0 0' },
+                { translate: `0 ${window.innerHeight}px` },
+              ],
+              { duration: dropMs, easing: EASE_CLOSE, fill: 'both' },
+            ),
+          ),
+        )
+      }
+
       panels.forEach((card, i) => {
-        if (i === active && morph()) return
+        if (i === active && morphed) return
+        if (drop) return // rides along with its slot; already off screen when it unmounts
+
         if (i === active) {
           // Reduced motion, or nothing to grow from: a short cross-fade, plus a rise if motion is allowed.
           animations.push(
@@ -1501,7 +1531,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
                 fill: 'both',
               })
             : bd.animate([{ opacity: current }, { opacity: 0 }], {
-                duration: reduced ? 200 : ms,
+                duration: reduced ? 200 : drop ? dropMs : ms,
                 easing: EASE_OUT,
                 fill: 'both',
               }),
