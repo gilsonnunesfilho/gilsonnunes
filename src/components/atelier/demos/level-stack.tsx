@@ -1,8 +1,8 @@
 'use client'
 
 import { cn } from '@/utils/cn'
-import { AnimatePresence, motion, MotionConfig } from 'motion/react'
-import { useId, useState } from 'react'
+import { motion, MotionConfig } from 'motion/react'
+import { type PointerEvent, useEffect, useId, useRef, useState } from 'react'
 
 /** Pixels between floor plates at rest */
 const GAP = 26
@@ -10,12 +10,9 @@ const GAP = 26
 const EXPLODED_GAP = 40
 /** Pixels the levels above the focused one rise to reveal it */
 const LIFT = 116
-const SPRING = {
-  type: 'spring',
-  stiffness: 260,
-  damping: 28,
-  mass: 0.9,
-} as const
+const SPRING = { type: 'spring', duration: 0.45, bounce: 0.15 } as const
+/** Ghosting and highlights: short, so a fast scrub never lags behind the finger */
+const FADE = 'duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]'
 
 type Level = {
   code: string
@@ -83,30 +80,78 @@ const TOTAL_AREA = LEVELS.reduce((sum, level) => sum + level.area, 0)
 /** An exploded view of a building: pick a floor and the ones above lift off */
 export function LevelStack() {
   const name = useId()
-  const [selected, setSelected] = useState(1)
-  const [preview, setPreview] = useState<number | null>(null)
+  // One state for hover, scrub, tap and keyboard: whatever you point at is the level
+  const [active, setActive] = useState(1)
   const [exploded, setExploded] = useState(false)
-  const focus = preview ?? selected
-  const level = LEVELS[focus]
+  const level = LEVELS[active]
+
+  const scrubbed = useRef<number | null>(null)
+  const stage = useRef<HTMLDivElement>(null)
+  const list = useRef<HTMLDivElement>(null)
+
+  // The sheet listens for touches to page and dismiss; a scrub must not reach it
+  useEffect(() => {
+    const stop = (e: TouchEvent) => e.stopPropagation()
+    const targets = [stage.current, list.current]
+    for (const el of targets)
+      el?.addEventListener('touchstart', stop, { passive: true })
+    return () => {
+      for (const el of targets) el?.removeEventListener('touchstart', stop)
+    }
+  }, [])
+
+  /** Touch and pen: press and slide across floors or rows, as if hovering */
+  const scrub = {
+    onPointerDown(e: PointerEvent<HTMLElement>) {
+      if (e.pointerType === 'mouse') return
+      e.currentTarget.setPointerCapture(e.pointerId)
+      scrubbed.current = null
+      setExploded(true)
+      track(e)
+    },
+    onPointerMove(e: PointerEvent<HTMLElement>) {
+      if (e.currentTarget.hasPointerCapture(e.pointerId)) track(e)
+    },
+    onPointerUp: () => endScrub(),
+    onPointerCancel: () => endScrub(),
+  }
+
+  function track(e: PointerEvent<HTMLElement>) {
+    const target = document
+      .elementFromPoint(e.clientX, e.clientY)
+      ?.closest<HTMLElement>('[data-level]')
+    // Between floors keeps the last one, so the gaps never flicker
+    if (!target) return
+    const i = Number(target.dataset.level)
+    if (i === scrubbed.current) return
+    // A light tick per floor, where the browser supports it
+    if (scrubbed.current !== null) navigator.vibrate?.(8)
+    scrubbed.current = i
+    setActive(i)
+  }
+
+  function endScrub() {
+    scrubbed.current = null
+    setExploded(false)
+  }
 
   const gap = exploded ? EXPLODED_GAP : GAP
   const height =
-    (LEVELS.length - 1) * gap + (focus < LEVELS.length - 1 ? LIFT : 0)
+    (LEVELS.length - 1) * gap + (active < LEVELS.length - 1 ? LIFT : 0)
 
   return (
     <MotionConfig reducedMotion="user" transition={SPRING}>
       <div className="grid w-full items-center gap-6 md:grid-cols-[1fr_15rem]">
         <div
+          ref={stage}
           aria-hidden
-          className="relative h-72 touch-manipulation overflow-hidden sm:h-88"
+          className="relative h-72 touch-none overflow-hidden select-none sm:h-88"
           style={{ perspective: 2400 }}
+          {...scrub}
           onPointerEnter={(e) => {
             if (e.pointerType === 'mouse') setExploded(true)
           }}
-          onPointerLeave={() => {
-            setExploded(false)
-            setPreview(null)
-          }}>
+          onPointerLeave={() => setExploded(false)}>
           <div
             className="absolute top-1/2 left-1/2 size-0 scale-75 sm:scale-100"
             style={{
@@ -115,18 +160,20 @@ export function LevelStack() {
             }}>
             <motion.div
               initial={false}
-              animate={{ z: -height / 2 - 28, opacity: exploded ? 0.6 : 1 }}
+              animate={{
+                transform: `translateZ(${-height / 2 - 28}px)`,
+                opacity: exploded ? 0.6 : 1,
+              }}
               className="absolute -top-28 -left-40 h-56 w-80 rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.22),transparent)]"
             />
             {LEVELS.map((plate, i) => (
               <Plate
                 key={plate.code}
+                index={i}
                 level={plate}
-                z={i * gap + (i > focus ? LIFT : 0) - height / 2}
-                state={i === focus ? 'focus' : i > focus ? 'ghost' : 'rest'}
-                selected={i === selected}
-                onPreview={() => setPreview(i)}
-                onSelect={() => setSelected(i)}
+                z={i * gap + (i > active ? LIFT : 0) - height / 2}
+                state={i === active ? 'focus' : i > active ? 'ghost' : 'rest'}
+                onHover={() => setActive(i)}
               />
             ))}
           </div>
@@ -136,33 +183,31 @@ export function LevelStack() {
           <legend className="text-subhead text-label-secondary mb-3 tabular-nums">
             {LEVELS.length} levels · {TOTAL_AREA.toLocaleString('en-US')} sq ft
           </legend>
-          <div className="grid" onPointerLeave={() => setPreview(null)}>
+          <div ref={list} className="grid touch-none select-none" {...scrub}>
             {LEVELS.map((row, i) => ({ row, i }))
               .toReversed()
               .map(({ row, i }) => (
                 <label
                   key={row.code}
+                  data-level={i}
                   onPointerEnter={(e) => {
-                    if (e.pointerType === 'mouse') setPreview(i)
+                    if (e.pointerType === 'mouse') setActive(i)
                   }}
                   className="has-focus-visible:ring-teal relative isolate flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 has-focus-visible:ring-2">
                   <input
                     type="radio"
                     name={name}
                     className="sr-only"
-                    checked={i === selected}
-                    onChange={() => setSelected(i)}
+                    checked={i === active}
+                    onChange={() => setActive(i)}
                   />
-                  {i === selected && (
-                    <motion.span
-                      layoutId={`${name}-selection`}
-                      className="bg-fill-tertiary absolute inset-0 -z-10 rounded-xl"
-                    />
+                  {i === active && (
+                    <span className="bg-fill-tertiary absolute inset-0 -z-10 rounded-xl" />
                   )}
                   <span
                     className={cn(
-                      'text-caption-1 grid h-6 w-8 place-items-center rounded-md font-semibold tabular-nums transition-colors',
-                      i === focus
+                      'text-caption-1 grid h-6 w-8 place-items-center rounded-md font-semibold tabular-nums',
+                      i === active
                         ? 'bg-teal text-black'
                         : 'bg-fill-secondary text-label-secondary',
                     )}>
@@ -194,35 +239,31 @@ export function LevelStack() {
 type PlateState = 'focus' | 'rest' | 'ghost'
 
 function Plate({
+  index,
   level,
   z,
   state,
-  selected,
-  onPreview,
-  onSelect,
+  onHover,
 }: {
+  index: number
   level: Level
   z: number
   state: PlateState
-  selected: boolean
-  onPreview: () => void
-  onSelect: () => void
+  onHover: () => void
 }) {
   // Faces fade one by one: opacity on the plate itself would flatten its 3D edges
-  const face = cn(
-    'transition-opacity duration-300',
-    state === 'ghost' && 'opacity-20',
-  )
+  const face = cn('transition-opacity', FADE, state === 'ghost' && 'opacity-20')
 
   return (
+    // A full transform string runs on the compositor; the `z` shorthand would not
     <motion.div
+      data-level={index}
       initial={false}
-      animate={{ z }}
+      animate={{ transform: `translateZ(${z}px)` }}
       onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') onPreview()
+        if (e.pointerType === 'mouse') onHover()
       }}
-      onClick={onSelect}
-      className="absolute -top-20 -left-30 h-40 w-60 cursor-pointer"
+      className="absolute -top-20 -left-30 h-40 w-60"
       style={{ transformStyle: 'preserve-3d' }}>
       {/* Slab edges, hung under the floor */}
       <div
@@ -241,10 +282,9 @@ function Plate({
       />
       <div
         className={cn(
-          'absolute inset-0 rounded-[2px] bg-[light-dark(var(--color-gray-6),var(--color-gray-4))] shadow-[inset_0_0_0_1px_var(--color-separator)] transition-[box-shadow,opacity] duration-300',
-          state === 'focus' &&
-            selected &&
-            'shadow-[inset_0_0_0_2px_var(--color-teal)]',
+          'absolute inset-0 rounded-[2px] bg-[light-dark(var(--color-gray-6),var(--color-gray-4))] shadow-[inset_0_0_0_1px_var(--color-separator)] transition-[box-shadow,opacity]',
+          FADE,
+          state === 'focus' && 'shadow-[inset_0_0_0_2px_var(--color-teal)]',
           face,
         )}>
         <svg
@@ -263,7 +303,8 @@ function Plate({
           <path
             d={`${CORE}${level.walls}`}
             className={cn(
-              'transition-colors duration-300',
+              'transition-colors',
+              FADE,
               state === 'focus' ? 'stroke-label' : 'stroke-label-tertiary',
             )}
             strokeWidth="1.2"
@@ -271,7 +312,8 @@ function Plate({
           <path
             d={level.systems}
             className={cn(
-              'stroke-teal transition-opacity duration-300',
+              'stroke-teal transition-opacity',
+              FADE,
               state === 'focus' ? 'opacity-100' : 'opacity-0',
             )}
             strokeWidth="1.6"
@@ -288,18 +330,7 @@ function Readout({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-footnote text-label-secondary">{label}</dt>
-      <dd className="text-subhead relative grid overflow-hidden font-medium tabular-nums">
-        <AnimatePresence initial={false} mode="popLayout">
-          <motion.span
-            key={value}
-            initial={{ y: '100%', opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: '-100%', opacity: 0 }}
-            transition={{ duration: 0.2, ease: [0.2, 0, 0, 1] }}>
-            {value}
-          </motion.span>
-        </AnimatePresence>
-      </dd>
+      <dd className="text-subhead font-medium tabular-nums">{value}</dd>
     </div>
   )
 }

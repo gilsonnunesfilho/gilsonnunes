@@ -44,8 +44,8 @@ export const experiments: Experiment[] = [
     summary:
       'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
     body: [
-      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath.',
-      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Area and room count roll over as you move between floors. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
+      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath. On a touchscreen, press and slide across the floors or the list to scrub through them like a hover; let go to pick one.',
+      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Only the building moves: the list and the figures switch instantly, because you flick through them too often to wait on a transition. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
     ],
   },
   {
