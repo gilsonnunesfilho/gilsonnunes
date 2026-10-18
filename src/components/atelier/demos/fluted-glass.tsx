@@ -73,13 +73,13 @@ export function FlutedGlassDemo() {
               key={backdrop.label}
               className="relative h-80 w-[70%] shrink-0 snap-center first:ml-[15%] last:mr-[15%] md:h-96"
               style={{ background: backdrop.background }}>
-              <span className="text-caption-1 absolute bottom-3 left-3 rounded-full bg-black/50 px-2.5 py-1 font-medium text-white">
+              <span className="text-caption-1 squircle-full absolute bottom-3 left-3 bg-black/50 px-2.5 py-1 font-medium text-white">
                 {backdrop.label}
               </span>
             </div>
           ))}
         </div>
-        <FlutedGlass className="pointer-events-none absolute inset-y-10 left-1/2 w-[min(60%,22rem)] -translate-x-1/2 rounded-2xl md:inset-y-14" />
+        <FlutedGlass className="squircle-2xl pointer-events-none absolute inset-y-10 left-1/2 w-[min(60%,22rem)] -translate-x-1/2 md:inset-y-14" />
       </div>
       <p className="text-caption-1 text-label-secondary mt-4 text-center font-medium">
         Scroll sideways to slide backgrounds behind the glass.

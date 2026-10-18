@@ -307,7 +307,7 @@ export function MomentumPanel() {
         {/* The viewer stays dark in both themes, so the scan's Model Colors read; the panel is regular UI */}
         <div
           ref={stage}
-          className="relative h-[26rem] overflow-hidden rounded-xl bg-black bg-[radial-gradient(color-mix(in_srgb,var(--color-white)_9%,transparent)_1px,transparent_1px)] bg-size-[16px_16px] select-none sm:h-[28rem]">
+          className="squircle-xl relative h-[26rem] overflow-hidden bg-black bg-[radial-gradient(color-mix(in_srgb,var(--color-white)_9%,transparent)_1px,transparent_1px)] bg-size-[16px_16px] select-none sm:h-[28rem]">
           <svg
             aria-hidden
             viewBox="-6 -6 172 112"
@@ -338,7 +338,7 @@ export function MomentumPanel() {
             {tray !== 'hidden' && !collapsed && (
               <div
                 className={cn(
-                  'text-caption-1 bg-background-tertiary/90 rounded-full border border-dashed px-4 py-1.5 font-medium',
+                  'text-caption-1 bg-background-tertiary/90 squircle-full border border-dashed px-4 py-1.5 font-medium',
                   tray === 'armed'
                     ? 'border-mint text-mint'
                     : 'border-gray text-label-secondary',
@@ -364,7 +364,7 @@ export function MomentumPanel() {
                   exit={{ opacity: 0, transition: { duration: 0.15 } }}
                   transition={FADE}
                   onClick={restore}
-                  className="text-footnote bg-background-tertiary ring-separator focus-visible:ring-mint pointer-events-auto flex items-center gap-2 rounded-full py-1.5 pr-3.5 pl-3 font-medium shadow-[0_8px_24px_rgb(0_0_0/0.35)] ring-1 focus-visible:ring-2 focus-visible:outline-none">
+                  className="text-footnote bg-background-tertiary ring-separator squircle-full pointer-events-auto flex items-center gap-2 py-1.5 pr-3.5 pl-3 font-medium shadow-[0_8px_24px_rgb(0_0_0/0.35)] ring-1">
                   <StackIcon className="size-4" />
                   Classifications
                   <span className="text-label-secondary tabular-nums">
@@ -385,7 +385,7 @@ export function MomentumPanel() {
             onPointerCancel={(e) => onPointerUp(e, true)}
             onClickCapture={onClickCapture}
             className={cn(
-              'bg-background-tertiary/90 ring-separator absolute top-0 left-0 w-48 origin-bottom touch-none rounded-xl shadow-[0_10px_30px_rgb(0_0_0/0.4)] ring-1 will-change-transform sm:w-60',
+              'bg-background-tertiary/90 ring-separator absolute top-0 left-0 w-48 origin-bottom touch-none squircle-xl shadow-[0_10px_30px_rgb(0_0_0/0.4)] ring-1 will-change-transform sm:w-60',
               collapsed && 'pointer-events-none',
             )}>
             <div
@@ -396,7 +396,7 @@ export function MomentumPanel() {
               aria-label={`Classifications, ${CORNER_NAMES[corner].toLowerCase()}`}
               aria-describedby={hintId}
               onKeyDown={onHeaderKeyDown}
-              className="focus-visible:ring-mint flex cursor-grab items-center gap-1.5 rounded-t-xl py-2 pr-1.5 pl-2 focus-visible:ring-2 focus-visible:outline-none active:cursor-grabbing">
+              className="squircle-t-xl flex cursor-grab items-center gap-1.5 py-2 pr-1.5 pl-2 active:cursor-grabbing">
               <DotsSixVerticalIcon
                 aria-hidden
                 weight="bold"
@@ -412,7 +412,7 @@ export function MomentumPanel() {
                 type="button"
                 aria-label="Tuck away"
                 onClick={() => collapse()}
-                className="text-label-secondary hover:bg-fill-tertiary focus-visible:ring-mint grid size-7 place-items-center rounded-lg focus-visible:ring-2 focus-visible:outline-none">
+                className="text-label-secondary hover:bg-fill-tertiary squircle-lg grid size-7 place-items-center">
                 <ArrowLineDownIcon className="size-4" />
               </button>
             </div>
@@ -427,7 +427,7 @@ export function MomentumPanel() {
                 return (
                   <label
                     key={layer.id}
-                    className="hover:bg-fill-tertiary has-focus-visible:ring-mint flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 has-focus-visible:ring-2">
+                    className="hover:bg-fill-tertiary squircle-lg focus-ring-within flex cursor-pointer items-center gap-2 px-2 py-1.5">
                     <input
                       type="checkbox"
                       className="sr-only"
@@ -436,7 +436,7 @@ export function MomentumPanel() {
                     />
                     <span
                       aria-hidden
-                      className="size-2.5 shrink-0 rounded-full"
+                      className="squircle-full size-2.5 shrink-0"
                       // The hairline keeps Architecture's near-white visible on a light panel
                       style={
                         on

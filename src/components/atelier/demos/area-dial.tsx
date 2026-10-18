@@ -318,7 +318,7 @@ export function AreaDial() {
           aria-valuetext={`${shown} square ${unit === 'sqm' ? 'meters' : 'feet'}, ${band.label}`}
           onKeyDown={onKeyDown}
           {...dial}
-          className="focus-visible:ring-brown relative -mx-4 cursor-grab touch-none overflow-hidden rounded-xl outline-none select-none focus-visible:ring-2 active:cursor-grabbing md:-mx-2"
+          className="squircle-xl relative -mx-4 cursor-grab touch-none overflow-hidden select-none active:cursor-grabbing md:-mx-2"
           style={{ height: HEIGHT }}>
           <div className="absolute inset-0 [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]">
             <motion.div
@@ -334,7 +334,7 @@ export function AreaDial() {
             <svg viewBox="0 0 12 7" className="fill-brown w-3">
               <path d="M0 0H12L6 7Z" />
             </svg>
-            <div className="bg-brown h-9 w-0.5 rounded-full" />
+            <div className="bg-brown squircle-full h-9 w-0.5" />
           </div>
         </div>
 
@@ -352,7 +352,7 @@ export function AreaDial() {
                   blocked ? refuse(e.currentTarget) : moveTo(b.min)
                 }
                 className={cn(
-                  'focus-visible:ring-brown grid gap-0.5 rounded-lg px-1 py-1.5 text-center outline-none focus-visible:ring-2',
+                  'grid gap-0.5 squircle-lg px-1 py-1.5 text-center',
                   on && 'bg-fill-tertiary',
                   blocked && 'cursor-not-allowed opacity-40',
                 )}>
@@ -388,7 +388,7 @@ export function AreaDial() {
           <button
             type="button"
             onClick={() => moveTo(MEASURED)}
-            className="text-footnote bg-fill-tertiary focus-visible:ring-brown flex items-center gap-1.5 rounded-full px-3 py-1.5 font-medium tabular-nums outline-none focus-visible:ring-2">
+            className="text-footnote bg-fill-tertiary squircle-full flex items-center gap-1.5 px-3 py-1.5 font-medium tabular-nums">
             {measured ? (
               <CheckCircleIcon weight="fill" className="text-green size-4" />
             ) : (
@@ -527,13 +527,13 @@ function Segmented<T extends string>({
 }) {
   const name = useId()
   return (
-    <fieldset className="bg-fill-tertiary flex rounded-lg p-0.5">
+    <fieldset className="bg-fill-tertiary squircle-lg flex p-0.5">
       <legend className="sr-only">{label}</legend>
       {options.map((option) => (
         <label
           key={option.value}
           className={cn(
-            'text-footnote has-focus-visible:ring-brown cursor-pointer rounded-md px-2.5 py-1 font-medium has-focus-visible:ring-2',
+            'text-footnote cursor-pointer squircle-md px-2.5 py-1 font-medium focus-ring-within',
             option.value === value
               ? 'bg-[light-dark(var(--color-white),var(--color-gray-2))] shadow-[0_1px_3px_rgb(0_0_0/0.12)]'
               : 'text-label-secondary',

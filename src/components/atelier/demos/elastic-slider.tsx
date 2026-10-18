@@ -102,11 +102,11 @@ export function ElasticSlider() {
             marginBottom: margin,
           }}
           className="flex grow">
-          <RadixSlider.Track className="bg-fill relative isolate h-full grow overflow-hidden rounded-full">
+          <RadixSlider.Track className="bg-fill squircle-full relative isolate h-full grow overflow-hidden">
             <RadixSlider.Range className="bg-label absolute h-full" />
           </RadixSlider.Track>
         </motion.div>
-        <RadixSlider.Thumb aria-label="Volume" className="outline-none" />
+        <RadixSlider.Thumb aria-label="Volume" />
       </RadixSlider.Root>
 
       <motion.div

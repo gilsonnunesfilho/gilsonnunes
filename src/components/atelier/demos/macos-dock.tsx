@@ -54,7 +54,7 @@ export function MacosDock() {
           }}
           className="relative isolate mx-auto hidden h-16 w-fit items-end gap-3 px-2 pb-3 sm:flex">
           <motion.div
-            className="border-separator-opaque bg-gray-5 absolute inset-y-0 -z-10 rounded-2xl border"
+            className="border-separator-opaque bg-gray-5 squircle-2xl absolute inset-y-0 -z-10 border"
             style={{ left: leftSpring, right: rightSpring }}
           />
           {APPS.map((app) => (
@@ -64,11 +64,11 @@ export function MacosDock() {
       </Tooltip.Provider>
 
       <div className="sm:hidden">
-        <div className="bg-gray-5 mx-auto flex h-16 max-w-full items-end gap-4 overflow-x-auto rounded-2xl px-4 pb-3">
+        <div className="bg-gray-5 squircle-2xl mx-auto flex h-16 max-w-full items-end gap-4 overflow-x-auto px-4 pb-3">
           {APPS.map((app) => (
             <div
               key={app}
-              className="bg-gray-6 aspect-square w-10 shrink-0 rounded-full"
+              className="bg-gray-6 squircle-full aspect-square w-10 shrink-0"
             />
           ))}
         </div>
@@ -126,7 +126,7 @@ function AppIcon({
               duration: 0.7,
             })
           }}
-          className="block aspect-square w-10 origin-bottom rounded-full bg-white shadow"
+          className="squircle-full block aspect-square w-10 origin-bottom bg-white shadow"
         />
       </Tooltip.Trigger>
       <Tooltip.Portal>

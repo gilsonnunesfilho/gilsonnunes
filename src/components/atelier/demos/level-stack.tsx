@@ -164,7 +164,7 @@ export function LevelStack() {
                 transform: `translateZ(${-height / 2 - 28}px)`,
                 opacity: exploded ? 0.6 : 1,
               }}
-              className="absolute -top-28 -left-40 h-56 w-80 rounded-[50%] bg-[radial-gradient(closest-side,rgb(0_0_0/0.22),transparent)]"
+              className="squircle-[50%] absolute -top-28 -left-40 h-56 w-80 bg-[radial-gradient(closest-side,rgb(0_0_0/0.22),transparent)]"
             />
             {LEVELS.map((plate, i) => (
               <Plate
@@ -193,7 +193,7 @@ export function LevelStack() {
                   onPointerEnter={(e) => {
                     if (e.pointerType === 'mouse') setActive(i)
                   }}
-                  className="has-focus-visible:ring-teal relative isolate flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 has-focus-visible:ring-2">
+                  className="squircle-xl focus-ring-within relative isolate flex cursor-pointer items-center gap-3 px-3 py-2">
                   <input
                     type="radio"
                     name={name}
@@ -202,14 +202,12 @@ export function LevelStack() {
                     onChange={() => setActive(i)}
                   />
                   {i === active && (
-                    <span className="bg-fill-tertiary absolute inset-0 -z-10 rounded-xl" />
+                    <span className="bg-fill-tertiary squircle-xl absolute inset-0 -z-10" />
                   )}
                   <span
                     className={cn(
-                      'text-caption-1 grid h-6 w-8 place-items-center rounded-md font-semibold tabular-nums',
-                      i === active
-                        ? 'bg-teal text-black'
-                        : 'bg-fill-secondary text-label-secondary',
+                      'text-caption-1 bg-fill-secondary grid h-6 w-8 place-items-center squircle-md font-semibold tabular-nums',
+                      i === active ? 'text-label' : 'text-label-secondary',
                     )}>
                     {row.code}
                   </span>
@@ -282,9 +280,8 @@ function Plate({
       />
       <div
         className={cn(
-          'absolute inset-0 rounded-[2px] bg-[light-dark(var(--color-gray-6),var(--color-gray-4))] shadow-[inset_0_0_0_1px_var(--color-separator)] transition-[box-shadow,opacity]',
+          'absolute inset-0 squircle-[2px] bg-[light-dark(var(--color-gray-6),var(--color-gray-4))] shadow-[inset_0_0_0_1px_var(--color-separator)]',
           FADE,
-          state === 'focus' && 'shadow-[inset_0_0_0_2px_var(--color-teal)]',
           face,
         )}>
         <svg

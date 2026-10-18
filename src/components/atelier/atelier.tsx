@@ -41,22 +41,22 @@ export function Atelier() {
               <button
                 type="button"
                 aria-label={experiment.title}
-                className="group grid w-full gap-3 rounded-xl text-start">
+                className="group squircle-3xl grid w-full gap-3 text-start">
                 <ExpandableListShared name="cover">
                   <ExperimentCover
                     experiment={experiment}
                     className="transition-transform duration-150 ease-out group-active:scale-[0.97]"
                   />
                 </ExpandableListShared>
-                <div>
+                <div className="px-5">
                   <div className="text-subhead font-medium">
                     {experiment.title}
                   </div>
-                  <div className="text-subhead text-label-secondary">
+                  {/* <div className="text-subhead text-label-secondary">
                     {experiment.status === 'live'
                       ? experiment.kind
                       : 'Coming soon'}
-                  </div>
+                  </div> */}
                 </div>
               </button>
             </ExpandableListTrigger>

@@ -289,13 +289,13 @@ export function AutoFix() {
             className="pointer-events-none absolute top-1/2 left-1/2 z-10">
             <motion.div
               style={{ scale: ringScale, opacity: ringOpacity }}
-              className="border-cyan bg-cyan/15 absolute -top-4 -left-4 size-8 rounded-full border-2"
+              className="border-cyan bg-cyan/15 squircle-full absolute -top-4 -left-4 size-8 border-2"
             />
             <motion.div
               style={{ scale: cursorScale }}
               className="origin-top-left">
               <CursorArrow />
-              <span className="text-caption-1 bg-cyan absolute top-5 left-3.5 rounded-md px-1.5 py-0.5 font-medium whitespace-nowrap text-black">
+              <span className="text-caption-1 bg-cyan squircle-md absolute top-5 left-3.5 px-1.5 py-0.5 font-medium whitespace-nowrap text-black">
                 Designer
               </span>
             </motion.div>
@@ -359,7 +359,7 @@ function BoundingBox({ selected }: { selected: boolean }) {
             className={cn(handle, '-right-1 -bottom-1 cursor-nwse-resize')}
           />
           <div className={cn(handle, '-bottom-1 -left-1 cursor-nesw-resize')} />
-          <div className="bg-blue absolute top-full left-1/2 mt-2 -translate-x-1/2 rounded-sm px-1 py-px text-[0.625rem] font-medium whitespace-nowrap text-white tabular-nums">
+          <div className="bg-blue squircle-sm absolute top-full left-1/2 mt-2 -translate-x-1/2 px-1 py-px text-[0.625rem] font-medium whitespace-nowrap text-white tabular-nums">
             {size.width} × {size.height}
           </div>
         </>
