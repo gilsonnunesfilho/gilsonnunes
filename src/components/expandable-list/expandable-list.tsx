@@ -41,6 +41,10 @@
  * each Shared element flies to its twin in the panel, Content fades in late, and Reveal'd
  * chrome arrives last. Closing plays it back, chrome leaving first.
  *
+ * Lists nest: a Root rendered inside a Panel opens its own layer on top of the current one.
+ * The layer underneath recedes (`data-stack="behind"`) and anything deeper hides
+ * (`data-stack="hidden"`), so at most two cards show at once. Keys only reach the top layer.
+ *
  * All behaviour lives in `expandableReducer`, a pure function you can unit test without a DOM.
  * The components only translate DOM events into machine events and machine states into DOM.
  */
@@ -445,6 +449,71 @@ function measureIfVisible(el: HTMLElement | undefined): Rect | null {
   return visible ? toRect(r) : null
 }
 
+/**
+ * Measures `el` where it will be once its layer stops receding: a nested list closing back
+ * onto its trigger has to land where the trigger ends up, not where it is mid-transition.
+ */
+function measureAtRest(el: HTMLElement | undefined): Rect | null {
+  const layer = el?.closest<HTMLElement>(
+    '[data-expandable-viewport][data-stack]',
+  )
+  if (!layer) return measureIfVisible(el)
+  const { transform, transition } = layer.style
+  layer.style.transition = 'none'
+  layer.style.transform = 'none'
+  const rect = measureIfVisible(el)
+  layer.style.transform = transform
+  void getComputedStyle(layer).transform // commit the jump back before transitions resume
+  layer.style.transition = transition
+  return rect
+}
+
+/** A card's own parts, skipping those inside the triggers of a list nested in it. */
+function partsOf(card: HTMLElement, attribute: string) {
+  return Array.from(
+    card.querySelectorAll<HTMLElement>(`[${attribute}]`),
+  ).filter((el) => !el.closest('[data-expandable-trigger]'))
+}
+
+/* Page scroll stays locked while any layer is mounted. */
+let scrollLocks = 0
+let unlockedOverflow = ''
+
+function lockScroll() {
+  const html = document.documentElement
+  if (scrollLocks++ === 0) {
+    unlockedOverflow = html.style.overflow
+    html.style.overflow = 'hidden'
+  }
+  return () => {
+    if (--scrollLocks === 0) html.style.overflow = unlockedOverflow
+  }
+}
+
+/*
+ * Open layers, bottom to top. A layer counts while opening or open, so the one beneath
+ * starts coming back as soon as the one above starts closing.
+ */
+const layers: object[] = []
+const layerListeners = new Set<() => void>()
+
+function notifyLayers() {
+  layerListeners.forEach((fn) => fn())
+}
+
+function subscribeLayers(fn: () => void) {
+  layerListeners.add(fn)
+  return () => {
+    layerListeners.delete(fn)
+  }
+}
+
+/** How many open layers sit above `layer` (0 when it's on top or not open). */
+function layersAbove(layer: object) {
+  const i = layers.indexOf(layer)
+  return i < 0 ? 0 : layers.length - 1 - i
+}
+
 type AnyProps = Record<string, any>
 
 function mergeSlotProps(slotProps: AnyProps, childProps: AnyProps) {
@@ -502,6 +571,10 @@ type Ctx = {
   ids: { base: string; panel: (i: number) => string }
   duration: { open: number; close: number }
   reduced: boolean
+  /** How many lists this one is nested in (0 = top level). */
+  depth: number
+  /** How many open layers sit above this one. */
+  covered: number
 }
 
 const ExpandableContext = React.createContext<Ctx | null>(null)
@@ -584,7 +657,7 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
       send({
         type: 'OPEN',
         index,
-        rect: measureIfVisible(originOf(triggers.get(index))),
+        rect: measureAtRest(originOf(triggers.get(index))),
       }),
     [send, triggers],
   )
@@ -596,7 +669,7 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     // If the user paged to an item that is off-screen in the list, bring it into view
     // so the card can land on it. Instant: the overlay hides the jump.
     trigger?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
-    send({ type: 'CLOSE', rect: measureIfVisible(originOf(trigger)) })
+    send({ type: 'CLOSE', rect: measureAtRest(originOf(trigger)) })
   }, [send, stateRef, triggers])
 
   React.useEffect(() => {
@@ -607,17 +680,33 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     if (lastEvent.current) onStateChangeRef.current?.(state, lastEvent.current)
   }, [state, onStateChangeRef])
 
+  // Join the layer stack while opening or open, so lists opened from inside a panel stack up.
+  const layer = React.useRef({}).current
+  const covering = state.status === 'opening' || state.status === 'open'
+  useIsoLayoutEffect(() => {
+    if (!covering) return
+    layers.push(layer)
+    notifyLayers()
+    return () => {
+      layers.splice(layers.indexOf(layer), 1)
+      notifyLayers()
+    }
+  }, [covering, layer])
+  const covered = React.useSyncExternalStore(
+    subscribeLayers,
+    () => layersAbove(layer),
+    () => 0,
+  )
+
   // While the overlay is mounted: lock page scroll, make the list inert, listen to keys.
   const mounted = selectors.isMounted(state)
   React.useEffect(() => {
     if (!mounted) return
-    const html = document.documentElement
-    const prevOverflow = html.style.overflow
-    html.style.overflow = 'hidden'
+    const unlockScroll = lockScroll()
     const root = rootRef.current
     if (root) root.inert = true
     const onKey = (e: KeyboardEvent) => {
-      if (stateRef.current.status !== 'open') return
+      if (stateRef.current.status !== 'open' || layersAbove(layer) > 0) return
       if (e.key === 'Escape') close()
       else if (e.key === 'ArrowRight') send({ type: 'NEXT' })
       else if (e.key === 'ArrowLeft') send({ type: 'PREV' })
@@ -626,11 +715,11 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     }
     window.addEventListener('keydown', onKey)
     return () => {
-      html.style.overflow = prevOverflow
+      unlockScroll()
       if (root) root.inert = false
       window.removeEventListener('keydown', onKey)
     }
-  }, [mounted, close, send, stateRef])
+  }, [mounted, close, send, stateRef, layer])
 
   // Return focus to the trigger we landed on.
   const prevStatus = React.useRef(state.status)
@@ -647,6 +736,7 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     prevStatus.current = state.status
   }, [state, triggers])
 
+  const parent = React.useContext(ExpandableContext)
   const reduced = prefersReducedMotion()
   const ctx: Ctx = {
     state,
@@ -660,6 +750,8 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     ids: { base, panel: (i) => `${base}-panel-${i}` },
     duration: { open: duration?.open ?? 500, close: duration?.close ?? 400 },
     reduced,
+    depth: parent ? parent.depth + 1 : 0,
+    covered,
   }
 
   const Comp: any = asChild ? Slot : 'div'
@@ -706,6 +798,7 @@ const Trigger = React.forwardRef<HTMLButtonElement, TriggerProps>(
           aria-haspopup="dialog"
           aria-expanded={lifted}
           aria-controls={lifted ? ctx.ids.panel(index) : undefined}
+          data-expandable-trigger=""
           data-state={lifted ? 'open' : 'closed'}
           data-status={ctx.state.status}
           {...props}
@@ -808,7 +901,13 @@ function Portal({ children, container }: PortalProps) {
   const ctx = useCtx('Portal')
   if (!selectors.isMounted(ctx.state) || typeof document === 'undefined')
     return null
-  return createPortal(children, container ?? document.body)
+  // Each layer is its own stacking context, so a nested list sits wholly above its parent's.
+  return createPortal(
+    <div data-expandable-layer="" style={{ position: 'relative', zIndex: 50 }}>
+      {children}
+    </div>,
+    container ?? document.body,
+  )
 }
 
 /* ────────────────────────────── Backdrop ────────────────────────────── */
@@ -827,6 +926,7 @@ const Backdrop = React.forwardRef<
       ref={ref}
       aria-hidden
       data-status={ctx.state.status}
+      data-nested={ctx.depth > 0 ? '' : undefined}
       onClick={() => ctx.close()}
       style={{ position: 'fixed', inset: 0, zIndex: 49, ...style }}
       {...props}
@@ -857,6 +957,8 @@ const REST_FULL = {
   transform: 'translateY(0px)',
   clipPath: 'inset(0px 0px 0px 0px round 0px)',
 }
+/** A layer with another one open on top: shrinks a little and peeks out above it. */
+const RECEDED = `translateY(calc(-1 * var(--expandable-stack-offset, 12px))) scale(var(--expandable-stack-scale, 0.95))`
 
 const FRAME_MS = 1000 / 60
 /** Wheel deltas are bigger than finger travel; this maps one to the other. */
@@ -1266,84 +1368,76 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         }
 
         // 3. Content
-        card
-          .querySelectorAll<HTMLElement>('[data-expandable-content]')
-          .forEach((el) => {
-            animations.push(
-              el.animate(
-                entering
-                  ? [
-                      { opacity: 0 },
-                      { opacity: 0, offset: 0.28 },
-                      { opacity: 1, offset: 0.72 },
-                      { opacity: 1 },
-                    ]
-                  : [
-                      { opacity: 1 },
-                      { opacity: 0, offset: 0.16 },
-                      { opacity: 0 },
-                    ],
-                { duration: ms, easing: 'linear', fill: 'both' },
-              ),
-            )
-          })
+        partsOf(card, 'data-expandable-content').forEach((el) => {
+          animations.push(
+            el.animate(
+              entering
+                ? [
+                    { opacity: 0 },
+                    { opacity: 0, offset: 0.28 },
+                    { opacity: 1, offset: 0.72 },
+                    { opacity: 1 },
+                  ]
+                : [
+                    { opacity: 1 },
+                    { opacity: 0, offset: 0.16 },
+                    { opacity: 0 },
+                  ],
+              { duration: ms, easing: 'linear', fill: 'both' },
+            ),
+          )
+        })
 
         // 4. Chrome
-        card
-          .querySelectorAll<HTMLElement>('[data-expandable-reveal]')
-          .forEach((el) => {
-            animations.push(
-              entering
-                ? el.animate(
-                    [
-                      { opacity: 0, transform: 'scale(0.86)' },
-                      { opacity: 1, transform: 'scale(1)' },
-                    ],
-                    {
-                      duration: Math.min(240, ms * 0.45),
-                      delay: ms * 0.7,
-                      easing: EASE_CARD,
-                      fill: 'both',
-                    },
-                  )
-                : el.animate([{ opacity: 1 }, { opacity: 0 }], {
-                    duration: Math.min(120, ms * 0.25),
-                    easing: EASE_OUT,
+        partsOf(card, 'data-expandable-reveal').forEach((el) => {
+          animations.push(
+            entering
+              ? el.animate(
+                  [
+                    { opacity: 0, transform: 'scale(0.86)' },
+                    { opacity: 1, transform: 'scale(1)' },
+                  ],
+                  {
+                    duration: Math.min(240, ms * 0.45),
+                    delay: ms * 0.7,
+                    easing: EASE_CARD,
                     fill: 'both',
-                  }),
-            )
-          })
+                  },
+                )
+              : el.animate([{ opacity: 1 }, { opacity: 0 }], {
+                  duration: Math.min(120, ms * 0.25),
+                  easing: EASE_OUT,
+                  fill: 'both',
+                }),
+          )
+        })
 
         // 2. Shared elements: fly a clone of the panel's (larger) copy so it stays crisp.
-        card
-          .querySelectorAll<HTMLElement>('[data-expandable-shared]')
-          .forEach((dest) => {
-            const name = dest.dataset.expandableShared ?? ''
-            const src = trigger?.querySelector<HTMLElement>(
-              `[data-expandable-shared="${CSS.escape(name)}"]`,
-            )
-            const a = measureIfVisible(src ?? undefined)
-            const b = dest.getBoundingClientRect()
-            if (!src || !a || b.width === 0 || b.height === 0) return
-            const clone = cloneForFlight(dest, b)
-            const atSource = `translate(${a.x - b.left}px, ${a.y - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`
-            animations.push(
-              clone.animate(
-                flip({ transform: atSource }, { transform: 'none' }),
-                {
-                  duration: ms,
-                  easing: entering ? EASE_SHARED : EASE_CLOSE,
-                  fill: 'both',
-                },
-              ),
-            )
-            const hidden = [{ visibility: 'hidden' }, { visibility: 'hidden' }]
-            // The list copy is hidden by React while the item is lifted.
-            animations.push(
-              dest.animate(hidden, { duration: ms, fill: 'both' }),
-            )
-            cleanups.push(() => clone.remove())
-          })
+        partsOf(card, 'data-expandable-shared').forEach((dest) => {
+          const name = dest.dataset.expandableShared ?? ''
+          const src = trigger?.querySelector<HTMLElement>(
+            `[data-expandable-shared="${CSS.escape(name)}"]`,
+          )
+          const a = measureAtRest(src ?? undefined)
+          const b = dest.getBoundingClientRect()
+          if (!src || !a || b.width === 0 || b.height === 0) return
+          const clone = cloneForFlight(dest, b)
+          const atSource = `translate(${a.x - b.left}px, ${a.y - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`
+          animations.push(
+            clone.animate(
+              flip({ transform: atSource }, { transform: 'none' }),
+              {
+                duration: ms,
+                easing: entering ? EASE_SHARED : EASE_CLOSE,
+                fill: 'both',
+              },
+            ),
+          )
+          const hidden = [{ visibility: 'hidden' }, { visibility: 'hidden' }]
+          // The list copy is hidden by React while the item is lifted.
+          animations.push(dest.animate(hidden, { duration: ms, fill: 'both' }))
+          cleanups.push(() => clone.remove())
+        })
         return true
       }
 
@@ -1436,6 +1530,12 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
       if (Math.abs(vp.scrollLeft - left) > 2)
         vp.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' })
     }, [state.status, state.activeIndex, slots, reduced])
+
+    // A layer with another one on top keeps its state but takes no focus or input.
+    const covered = ctx.covered
+    React.useEffect(() => {
+      if (vpRef.current) vpRef.current.inert = covered > 0
+    }, [covered])
 
     // Focus the close button (or the first [data-autofocus]) once open.
     React.useEffect(() => {
@@ -1740,7 +1840,12 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
           role="dialog"
           aria-modal="true"
           aria-label={label}
+          data-expandable-viewport=""
           data-status={state.status}
+          data-nested={ctx.depth > 0 ? '' : undefined}
+          data-stack={
+            covered === 0 ? undefined : covered === 1 ? 'behind' : 'hidden'
+          }
           data-peek={
             state.status === 'open' && state.peek ? state.peek : undefined
           }
@@ -1765,7 +1870,13 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
             scrollbarWidth: 'none',
             paddingInline: `calc((100% - ${PANEL_WIDTH}) / 2)`,
             boxSizing: 'border-box',
-            pointerEvents: state.status === 'open' ? 'auto' : 'none',
+            pointerEvents:
+              state.status === 'open' && covered === 0 ? 'auto' : 'none',
+            // Receding under a nested layer, in step with it opening or closing.
+            transformOrigin: `50% ${CARD_TOP}`,
+            transform: covered > 0 && !reduced ? RECEDED : undefined,
+            opacity: covered > 1 ? 0 : undefined,
+            transition: `transform ${covered > 0 ? duration.open : duration.close}ms ${EASE_CARD}, opacity ${reduced ? 200 : covered > 0 ? duration.open : duration.close}ms ${EASE_OUT}`,
             ...style,
           }}
           {...props}>
@@ -1961,7 +2072,7 @@ function createNav(side: Side) {
   ) {
     const ctx = useCtx(side === 'next' ? 'Next' : 'Prev')
     const { state, send } = ctx
-    const enabled = selectors.canGo(state, side)
+    const enabled = selectors.canGo(state, side) && ctx.covered === 0
     const Comp: any = asChild ? Slot : 'button'
     return (
       <Comp

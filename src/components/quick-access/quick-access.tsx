@@ -48,12 +48,14 @@ function isEditable(target: EventTarget | null) {
 }
 
 /**
- * The menu also renders inside an Atelier sheet, so only the one on top
- * answers: not inert, and inside the open modal when there is one.
+ * The menu also renders inside Atelier sheets, which can stack, so only the
+ * one on top answers: not inert, and inside the topmost open modal if any.
  */
 function ownsShortcuts(nav: HTMLElement) {
   if (nav.closest('[inert]')) return false
-  const modal = document.querySelector('[aria-modal="true"]')
+  const modal = Array.from(document.querySelectorAll('[aria-modal="true"]')).at(
+    -1,
+  )
   return !modal || modal.contains(nav)
 }
 

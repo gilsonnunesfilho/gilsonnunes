@@ -78,9 +78,10 @@ function ExpandableListContent({
       <div
         data-slot="expandable-list-portal"
         className="contents [--expandable-card-radius:2.5rem] [--expandable-card-top:2.5rem] [--expandable-gap:0.25rem] [--expandable-panel-width:min(100vw_-_2rem,48rem)] lg:[--expandable-gap:0.75rem]">
+        {/* A nested layer only lightly dims the card it opens over */}
         <ExpandableListPrimitive.Backdrop
           data-slot="expandable-list-backdrop"
-          className="bg-gray/80 dark:bg-black/80"
+          className="bg-gray/80 data-nested:bg-black/30 dark:bg-black/80 dark:data-nested:bg-black/40"
         />
         <ExpandableListPrimitive.Viewport
           data-slot="expandable-list-viewport"
@@ -122,6 +123,8 @@ function ExpandableListPanel({
         'lg:group-data-[peek=prev]/viewport:data-[position=prev]:translate-x-0',
         'lg:group-data-[peek=next]/viewport:data-[position=next]:opacity-100',
         'lg:group-data-[peek=next]/viewport:data-[position=next]:translate-x-0',
+        // Under a nested layer only the card itself recedes, its neighbors step aside
+        'group-data-stack/viewport:data-[state=inactive]:opacity-0',
         className,
       )}
       {...props}>

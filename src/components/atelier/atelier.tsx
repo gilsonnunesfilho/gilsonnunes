@@ -1,6 +1,5 @@
 'use client'
 
-import { useExpandableList } from '@/components/expandable-list'
 import {
   ExpandableList,
   ExpandableListBody,
@@ -60,27 +59,34 @@ export function Atelier() {
         ))}
       </ul>
 
-      <ExpandableListContent label="Experiment details">
-        {experiments.map((experiment, i) => (
-          <ExpandableListPanel
-            key={experiment.slug}
-            index={i}
-            aria-label={experiment.title}
-            className="bg-(--panel) text-white"
-            style={
-              {
-                '--panel': experimentPanelColor(experiment.color),
-              } as CSSProperties
-            }>
-            <ExpandableListClose className="text-white/70 hover:text-white" />
-            <ExperimentHero experiment={experiment} />
-            <ExpandableListBody className="bg-background-secondary text-label -mx-(--expandable-inset) px-(--expandable-inset)">
-              <ExperimentSheet experiment={experiment} index={i} />
-            </ExpandableListBody>
-          </ExpandableListPanel>
-        ))}
-      </ExpandableListContent>
+      <ExperimentPanels items={experiments} />
     </ExpandableList>
+  )
+}
+
+/** One sheet per experiment; also used by the lists nested inside the sheets */
+function ExperimentPanels({ items }: { items: Experiment[] }) {
+  return (
+    <ExpandableListContent label="Experiment details">
+      {items.map((experiment, i) => (
+        <ExpandableListPanel
+          key={experiment.slug}
+          index={i}
+          aria-label={experiment.title}
+          className="bg-(--panel) text-white"
+          style={
+            {
+              '--panel': experimentPanelColor(experiment.color),
+            } as CSSProperties
+          }>
+          <ExpandableListClose className="text-white/70 hover:text-white" />
+          <ExperimentHero experiment={experiment} />
+          <ExpandableListBody className="bg-background-secondary text-label -mx-(--expandable-inset) px-(--expandable-inset)">
+            <ExperimentSheet experiment={experiment} />
+          </ExpandableListBody>
+        </ExpandableListPanel>
+      ))}
+    </ExpandableListContent>
   )
 }
 
@@ -121,13 +127,7 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
   )
 }
 
-function ExperimentSheet({
-  experiment,
-  index,
-}: {
-  experiment: Experiment
-  index: number
-}) {
+function ExperimentSheet({ experiment }: { experiment: Experiment }) {
   return (
     <div className="mx-auto max-w-4xl px-6 pt-10 pb-32 md:px-12">
       {experiment.slug === 'auto-fix' && (
@@ -186,35 +186,46 @@ function ExperimentSheet({
         </div>
       </dl>
 
-      <MoreFromAtelier currentIndex={index} />
+      <MoreFromAtelier current={experiment} />
     </div>
   )
 }
 
-/** Keeps people browsing: jumps the pager straight to another experiment */
-function MoreFromAtelier({ currentIndex }: { currentIndex: number }) {
-  const { send } = useExpandableList()
+/**
+ * Keeps people browsing: a list of its own, so each one opens on top of
+ * this sheet, and its sheets carry their own list in turn
+ */
+function MoreFromAtelier({ current }: { current: Experiment }) {
+  const others = experiments.filter((e) => e.slug !== current.slug)
 
   return (
     <section className="mt-12">
       <h3 className="text-title-3 font-semibold">More from the Atelier</h3>
-      <ul className="-mx-6 mt-4 grid scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
-        {experiments.map((experiment, i) =>
-          i === currentIndex ? null : (
+      <ExpandableList count={others.length}>
+        <ul className="-mx-6 mt-4 grid scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
+          {others.map((experiment, i) => (
             <li key={experiment.slug} className="@container">
-              <button
-                type="button"
-                onClick={() => send({ type: 'SELECT', index: i })}
-                className="focus-visible:ring-cyan grid w-full cursor-pointer gap-2 rounded-xl text-start outline-none focus-visible:ring-2">
-                <ExperimentCover experiment={experiment} />
-                <span className="text-subhead font-medium">
-                  {experiment.title}
-                </span>
-              </button>
+              <ExpandableListTrigger index={i} asChild>
+                <button
+                  type="button"
+                  aria-label={experiment.title}
+                  className="group grid w-full gap-2 rounded-xl text-start">
+                  <ExpandableListShared name="cover">
+                    <ExperimentCover
+                      experiment={experiment}
+                      className="transition-transform duration-150 ease-out group-active:scale-[0.97]"
+                    />
+                  </ExpandableListShared>
+                  <span className="text-subhead font-medium">
+                    {experiment.title}
+                  </span>
+                </button>
+              </ExpandableListTrigger>
             </li>
-          ),
-        )}
-      </ul>
+          ))}
+        </ul>
+        <ExperimentPanels items={others} />
+      </ExpandableList>
     </section>
   )
 }
