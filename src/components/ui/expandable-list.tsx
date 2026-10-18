@@ -74,9 +74,10 @@ function ExpandableListContent({
   return (
     <ExpandableListPrimitive.Portal>
       {/* Sizes the cards; `contents` keeps the variables inheritable without adding a box */}
+      {/* Phones split the 1rem margin like Apple Books: a tight 4px gap, so neighbors peek 12px */}
       <div
         data-slot="expandable-list-portal"
-        className="contents [--expandable-card-radius:2.5rem] [--expandable-card-top:2.5rem] [--expandable-panel-width:min(100vw_-_2rem,48rem)]">
+        className="contents [--expandable-card-radius:2.5rem] [--expandable-card-top:2.5rem] [--expandable-gap:0.25rem] [--expandable-panel-width:min(100vw_-_2rem,48rem)] lg:[--expandable-gap:0.75rem]">
         <ExpandableListPrimitive.Backdrop
           data-slot="expandable-list-backdrop"
           className="bg-gray/80 dark:bg-black/80"

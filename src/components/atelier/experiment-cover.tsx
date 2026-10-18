@@ -154,6 +154,28 @@ function CoverArt({ slug }: { slug: string }) {
           </svg>
         </div>
       )
+    case 'level-stack':
+      return (
+        <div className="relative aspect-[3/2] w-[60%] translate-y-[45%]">
+          {[0, 1, 2, 3].map((i) => (
+            // Two floors rest low, the two above have lifted off
+            <div
+              key={i}
+              className="absolute inset-0"
+              style={{
+                transform: `translateY(${-(i * 16 + (i > 1 ? 30 : 0))}%)`,
+              }}>
+              <div
+                className={cn(
+                  'size-full rounded-[4%]',
+                  i === 1 ? 'bg-white/85' : glass,
+                )}
+                style={{ transform: 'rotateX(58deg) rotateZ(-38deg)' }}
+              />
+            </div>
+          ))}
+        </div>
+      )
     case 'esc-25-years':
       return <EscLogo />
     case 'quick-access':

@@ -34,6 +34,21 @@ export type Experiment = {
 /** Newest first. Placeholders stay `in-progress` until their demo ships */
 export const experiments: Experiment[] = [
   {
+    slug: 'level-stack',
+    title: 'Level Stack',
+    kind: 'Component · 3D',
+    status: 'live',
+    date: '2026-10',
+    tags: ['CSS 3D', 'Motion', 'Springs', 'Radio group'],
+    color: 'teal',
+    summary:
+      'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
+    body: [
+      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath.',
+      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Area and room count roll over as you move between floors. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
+    ],
+  },
+  {
     slug: 'auto-fix',
     title: 'Auto Fix',
     kind: 'Interaction · Motion',

@@ -21,6 +21,7 @@ import { CSSProperties } from 'react'
 import { AutoFix } from './demos/auto-fix'
 import { FlutedGlassDemo } from './demos/fluted-glass'
 import { ElasticSlider } from './demos/elastic-slider'
+import { LevelStack } from './demos/level-stack'
 import { MacosDock } from './demos/macos-dock'
 import { QuickAccess } from '@/components/quick-access'
 import { ExperimentCover } from './experiment-cover'
@@ -147,6 +148,11 @@ function ExperimentSheet({
       {experiment.slug === 'fluted-glass' && (
         <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl py-8">
           <FlutedGlassDemo />
+        </div>
+      )}
+      {experiment.slug === 'level-stack' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <LevelStack />
         </div>
       )}
       {experiment.slug === 'quick-access' && (
