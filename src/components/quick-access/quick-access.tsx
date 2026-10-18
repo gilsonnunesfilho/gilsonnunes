@@ -60,13 +60,12 @@ function ownsShortcuts(nav: HTMLElement) {
 }
 
 function CurrentMonthYear() {
-  const today = new Date()
+  const today = new Intl.DateTimeFormat(undefined, {
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date())
 
-  return (
-    <span suppressHydrationWarning>
-      {today.getMonth() + 1} / {today.getFullYear()}
-    </span>
-  )
+  return <span suppressHydrationWarning>{today}</span>
 }
 
 export function QuickAccess() {
@@ -150,7 +149,7 @@ export function QuickAccess() {
               />
               <div className="px-2 text-start">
                 <div className="font-bold">Gilson</div>
-                <div className="text-caption-1">Quick access</div>
+                <div className="text-caption-1">Menu</div>
               </div>
               <motion.div
                 animate={{
@@ -221,7 +220,7 @@ export function QuickAccess() {
                     </ul>
                     <div className="flex items-center justify-center gap-2 pb-3">
                       <StarFourIcon weight="bold" />
-                      <span>Available to work</span>
+                      <span>Available for work</span>
                       <span>•</span>
                       <Suspense fallback={<span>- / ----</span>}>
                         <CurrentMonthYear />

@@ -1,26 +1,66 @@
+import { ArrowUpRightIcon } from '@/components/icon'
+import { InlineTooltip } from '@/components/ui/inline-tooltip'
 import Link from 'next/link'
+
+const linkClassName =
+  'text-label decoration-separator underline underline-offset-4 transition-colors hover:decoration-current'
+
+function ExternalLink({
+  href,
+  children,
+}: {
+  href: string
+  children: React.ReactNode
+}) {
+  const isMail = href.startsWith('mailto:')
+
+  return (
+    <a
+      href={href}
+      className={linkClassName}
+      {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}>
+      {children}
+      <ArrowUpRightIcon
+        aria-hidden
+        weight="bold"
+        className="ml-0.5 inline size-3 align-baseline"
+      />
+      {!isMail && <span className="sr-only"> (opens in a new tab)</span>}
+    </a>
+  )
+}
 
 export default function Page() {
   return (
     <div className="mx-auto max-w-xl px-4 pt-24 md:pt-40">
-      <h1 className="font-medium">Gilson Nunes</h1>
-      <p className="text-label-secondary">Design Engineer</p>
-      <div className="text-label-secondary mt-10 space-y-5 text-pretty">
-        <p>Hi, I&rsquo;m Gilson Nunes.</p>
+      <h1 className="text-title-3 font-semibold">Gilson Nunes</h1>
+      <p className="text-label-secondary text-subhead">Design Engineer</p>
+      <div className="text-label-secondary text-body mt-10 space-y-5 text-pretty">
         <p>
-          A Design Engineer and Interaction Designer with over a decade of
-          experience leading design and engineering teams for global products. I
-          care deeply about how an interface looks, feels, and
-          behaves&mdash;bridging high-end design systems with precise frontend
-          execution.
+          I work where interaction design meets frontend engineering. For over a
+          decade, I&rsquo;ve led the teams behind{' '}
+          <InlineTooltip content="Previously at Ford, Volkswagen, HP, Huawei, and a few I can’t name">
+            global products
+          </InlineTooltip>
+          .
         </p>
         <p>
-          What I&rsquo;m currently building and exploring lives in the{' '}
-          <Link
-            href="/atelier"
-            className="text-label decoration-separator underline underline-offset-4 transition-colors hover:decoration-current">
+          I care about how an interface looks, feels, and behaves, from the
+          design system down to the code that ships.
+        </p>
+        <p>
+          My current work and experiments live in the{' '}
+          <Link href="/atelier" className={linkClassName}>
             Atelier
           </Link>
+          .
+        </p>
+        <p>
+          Say hi on <ExternalLink href="https://x.com/gbnfilho">X</ExternalLink>{' '}
+          or at{' '}
+          <ExternalLink href="mailto:hi@gilsonnunes.com">
+            hi@gilsonnunes.com
+          </ExternalLink>
           .
         </p>
       </div>
