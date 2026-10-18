@@ -18,6 +18,11 @@ import {
 import { cn } from '@/utils/cn'
 import { CSSProperties } from 'react'
 import { AutoFix } from './demos/auto-fix'
+import { MomentumPanel } from './demos/momentum-panel'
+import { AreaDial } from './demos/area-dial'
+import { TourSpotlight } from './demos/tour-spotlight'
+import { ScanToPlan } from './demos/scan-to-plan'
+import { BrailleMeterDemo } from './demos/braille-meter'
 import { FlutedGlassDemo } from './demos/fluted-glass'
 import { ElasticSlider } from './demos/elastic-slider'
 import { LevelStack } from './demos/level-stack'
@@ -158,6 +163,31 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
       {experiment.slug === 'quick-access' && (
         <div className="bg-background-tertiary mb-10 grid min-h-96 place-items-center rounded-2xl px-4 py-8">
           <QuickAccess />
+        </div>
+      )}
+      {experiment.slug === 'braille-meter' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <BrailleMeterDemo />
+        </div>
+      )}
+      {experiment.slug === 'scan-to-plan' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <ScanToPlan />
+        </div>
+      )}
+      {experiment.slug === 'tour-spotlight' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <TourSpotlight />
+        </div>
+      )}
+      {experiment.slug === 'area-dial' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <AreaDial />
+        </div>
+      )}
+      {experiment.slug === 'momentum-panel' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
+          <MomentumPanel />
         </div>
       )}
       <h3 className="text-title-3 font-semibold">About this experiment</h3>

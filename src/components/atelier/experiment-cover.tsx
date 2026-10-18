@@ -203,6 +203,158 @@ function CoverArt({ slug }: { slug: string }) {
           <div className="col-span-3 rounded-[10%] bg-white/40" />
         </div>
       )
+    case 'braille-meter':
+      return (
+        <div
+          className={cn(
+            'flex w-[78%] justify-between rounded-[14%/40%] px-[7%] py-[6%]',
+            glass,
+          )}>
+          {[8, 8, 8, 4, 0, 0].map((dots, i) => (
+            // A braille cell: two columns of four dots, filled column-wise
+            <div
+              key={i}
+              className="grid w-[9%] grid-flow-col grid-cols-2 grid-rows-4 gap-[0.18em]">
+              {Array.from({ length: 8 }, (_, d) => (
+                <div
+                  key={d}
+                  className={cn(
+                    'aspect-square rounded-full',
+                    d < dots ? 'bg-white/90' : 'bg-white/30',
+                  )}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
+      )
+    case 'scan-to-plan': {
+      // Scan points, loose at the ends, thickening into a solid L of wall
+      const trail = [
+        [49, 0, 8, 0.85],
+        [57, 1, 7, 0.75],
+        [64, -1.5, 6, 0.68],
+        [71, 2, 5, 0.6],
+        [78, -2.5, 4, 0.52],
+        [84, 3, 3.4, 0.45],
+        [90, -3, 2.8, 0.4],
+        [96, 4, 2.2, 0.34],
+      ]
+      const dots = [
+        ...trail.map(([p, off, s, o]) => [4.5 + off, p, s, o]),
+        ...trail.map(([p, off, s, o]) => [p, 4.5 + off, s, o]),
+        [20, 68, 2, 0.3],
+        [30, 34, 1.6, 0.26],
+        [14, 88, 1.8, 0.28],
+        [66, 22, 1.8, 0.28],
+      ]
+      return (
+        <div className="relative aspect-square w-[58%]">
+          <div className="absolute bottom-0 left-0 h-[9%] w-[46%] rounded-[0.2em] bg-white/85" />
+          <div className="absolute bottom-0 left-0 h-[46%] w-[9%] rounded-[0.2em] bg-white/85" />
+          {dots.map(([x, y, size, opacity], i) => (
+            <div
+              key={i}
+              className="absolute aspect-square -translate-x-1/2 translate-y-1/2 rounded-full bg-white"
+              style={{
+                left: `${x}%`,
+                bottom: `${y}%`,
+                width: `${size}%`,
+                opacity,
+              }}
+            />
+          ))}
+        </div>
+      )
+    }
+    case 'tour-spotlight':
+      return (
+        <div
+          className={cn(
+            'relative aspect-[4/5] w-[60%] overflow-hidden rounded-[12%/9.6%]',
+            glass,
+          )}>
+          {[70, 56, 64, 48].map((w, i) => (
+            <div
+              key={i}
+              className={cn(
+                'absolute left-[12%] h-[8%] rounded-full',
+                i === 1 ? 'bg-white/90' : 'bg-white/60',
+              )}
+              style={{ top: `${14 + i * 17}%`, width: `${w}%` }}
+            />
+          ))}
+          {/* The cutout: a rounded hole in the dim, around the second row */}
+          <div className="absolute top-[26%] left-[6%] h-[20%] w-[70%] rounded-[0.9em] shadow-[0_0_0_30em_rgb(0_0_0/0.28),inset_0_0_0_1px_rgb(255_255_255/0.7)]" />
+          {/* The step card, trailing just below it */}
+          <div className="absolute top-[52%] left-[24%] flex w-[64%] flex-col gap-[0.4em] rounded-[0.7em] bg-white/95 p-[7%] shadow-[0_0.4em_1em_rgb(0_0_0/0.2)]">
+            <div className="h-[0.45em] w-[80%] rounded-full bg-(--panel) opacity-70" />
+            <div className="h-[0.45em] w-[55%] rounded-full bg-(--panel) opacity-35" />
+            <div className="mt-[0.3em] h-[0.9em] w-[38%] self-end rounded-full bg-(--panel)" />
+          </div>
+        </div>
+      )
+    case 'area-dial':
+      return (
+        <div className="relative aspect-square w-[70%] translate-y-[8%]">
+          {/* A curved ruler: ticks fanned around a centre at the bottom */}
+          {Array.from({ length: 19 }, (_, i) => (
+            <div
+              key={i}
+              className="absolute inset-0"
+              style={{
+                transform: `rotate(${(i - 9) * 4}deg)`,
+                transformOrigin: '50% 100%',
+              }}>
+              <div
+                className={cn(
+                  'absolute top-[8%] left-1/2 w-[2.4%] -translate-x-1/2 rounded-full',
+                  i === 9
+                    ? 'h-[26%] bg-white'
+                    : i % 5 === 4
+                      ? 'h-[15%] bg-white/70'
+                      : 'h-[9%] bg-white/45',
+                )}
+              />
+            </div>
+          ))}
+          {/* The notch, over the one long tick */}
+          <svg
+            viewBox="0 0 12 7"
+            className="absolute top-0 left-1/2 w-[10%] -translate-x-1/2 fill-white drop-shadow-sm">
+            <path d="M0 0H12L6 7Z" />
+          </svg>
+        </div>
+      )
+    case 'momentum-panel':
+      return (
+        <div className="relative aspect-[4/3] w-[72%]">
+          <div className="absolute inset-0 rounded-[8%] border border-white/60" />
+          {/* The throw's path, curving up into the corner where the panel came to rest */}
+          <svg
+            viewBox="0 0 100 75"
+            fill="none"
+            className="absolute inset-0 size-full">
+            <path
+              d="M10 66C26 64 40 58 50 46"
+              stroke="white"
+              strokeOpacity={0.6}
+              strokeWidth={2.2}
+              strokeLinecap="round"
+              strokeDasharray="0 6"
+            />
+          </svg>
+          <div
+            className={cn(
+              'absolute top-[8%] right-[6%] flex h-[48%] w-[40%] flex-col gap-[10%] rounded-[12%] p-[6%]',
+              glass,
+            )}>
+            <div className="h-[0.5em] w-[70%] rounded-full bg-white/85" />
+            <div className="h-[0.4em] w-[90%] rounded-full bg-white/50" />
+            <div className="h-[0.4em] w-[60%] rounded-full bg-white/50" />
+          </div>
+        </div>
+      )
     default:
       return null
   }
