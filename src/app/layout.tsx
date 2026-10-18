@@ -1,4 +1,5 @@
 import { cn } from '@/utils/cn'
+import { siteUrl } from '@/utils/site'
 import { Metadata } from 'next'
 import { ReactNode } from 'react'
 import './globals.css'
@@ -7,9 +8,23 @@ type Props = {
   children: ReactNode
 }
 
+const description = 'Design Engineer and Interaction Designer.'
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: 'Gilson Nunes', template: '%s — Gilson Nunes' },
-  description: 'Design Engineer and Interaction Designer.',
+  description,
+  authors: [{ name: 'Gilson Nunes', url: siteUrl }],
+  creator: 'Gilson Nunes',
+  openGraph: {
+    type: 'website',
+    siteName: 'Gilson Nunes',
+    locale: 'en_US',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    creator: '@gbnfilho',
+  },
 }
 
 export default function RootLayout({ children }: Props) {
