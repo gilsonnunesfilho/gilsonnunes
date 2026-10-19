@@ -27,6 +27,7 @@ import { ElasticSlider } from './demos/elastic-slider'
 import { LevelStack } from './demos/level-stack'
 import { MacosDock } from './demos/macos-dock'
 import { BookShelf } from './demos/book-shelf'
+import { StepIndicator } from './demos/step-indicator'
 import { QuickAccess } from '@/components/quick-access'
 import { ExperimentCover } from './experiment-cover'
 
@@ -193,6 +194,11 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
       {experiment.slug === 'momentum-panel' && (
         <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-6 md:px-8">
           <MomentumPanel />
+        </div>
+      )}
+      {experiment.slug === 'step-indicator' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl px-4 py-8 md:px-8 md:py-12">
+          <StepIndicator />
         </div>
       )}
       <h3 className="text-title-3 font-semibold">About this experiment</h3>

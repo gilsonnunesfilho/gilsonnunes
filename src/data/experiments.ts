@@ -34,96 +34,6 @@ export type Experiment = {
 /** In priority order. `hidden` entries are kept but not shown on the shelf */
 export const experiments: Experiment[] = [
   {
-    slug: 'momentum-panel',
-    title: 'Momentum Panel',
-    kind: 'Interaction · Physics',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Springs', 'Momentum', 'Drag', 'Rubber-banding'],
-    color: 'mint',
-    summary:
-      'A floating panel over a building scan that you throw into a corner. It keeps your speed and never ends up covering the model.',
-    body: [
-      'Panels that float over a 3D or point-cloud viewer usually stop dead wherever you let go, often right on top of the part you wanted to see. This one behaves like picture-in-picture on a phone. Throw it and it carries your speed, then settles into the nearest corner. Drag it past an edge and it resists instead of hitting a wall; pull it down far enough and it tucks away into a small pill you tap to bring back. With the header focused, the arrow keys move it one corner over.',
-      'When you let go, it works out where the throw would coast to with the same slowdown iOS uses for scrolling, and picks the corner nearest that point, so even a short flick reaches the corner it points at. A spring takes over at the speed your finger left it, and grabbing the panel mid-flight catches it where it is. Only the panel moves: its position lives outside React and changes by transform alone, and the list inside never animates. The scan underneath is drawn in the discipline colors a BIM viewer uses, and every landing gives a haptic tick on phones.',
-    ],
-  },
-  {
-    slug: 'area-dial',
-    title: 'Area Dial',
-    kind: 'Interaction · Physics',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Logarithmic', 'Detents', 'Momentum', 'Haptics'],
-    color: 'brown',
-    summary:
-      'A sideways picker for floor area, on a log scale from 100 to 10 million sq ft, with detents where the size bands meet.',
-    body: [
-      'Choosing the size of a building means covering five orders of magnitude, from a 100 sq ft room to a 10 million sq ft campus. Here the slider becomes a ruler you drag like an iOS picker turned on its side. Every power of ten gets the same width, so 6,000 sq ft is as easy to land on as 600,000. Flick it and it coasts, then comes to rest on a round number for that size: tens under 1,000, hundreds under 10,000, and so on. Where Small meets Medium, and Medium meets Large, it sticks for a moment and ticks under your thumb.',
-      'The ruler is one SVG moved by a motion value, so dragging, momentum and the bounce never wait on React, while the figure and the band switch instantly. It is a real slider for keyboards and screen readers: the arrow keys step one round unit, and Page Up and Page Down jump a band.',
-    ],
-  },
-  {
-    slug: 'scan-to-plan',
-    title: 'Scan to Plan',
-    kind: 'Motion · Data',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Canvas', 'Point cloud', 'SVG', 'Scrubbing'],
-    color: 'yellow',
-    summary:
-      'A noisy building scan settling into a clean floor plan, one pipeline stage at a time.',
-    body: [
-      'While a floor plan is being drawn you usually wait behind a loader and a percentage. This shows the part worth watching instead. A few thousand scan points start as one noisy cloud, split into two levels, settle onto the walls, ducts and pipes, and take their model colors before the plan draws in over them. Press Run to watch it through, or drag the scrubber, hover the stages, or slide a finger across them to stop at any moment.',
-      'The stages follow a real delivery timeline, from Scan checked to Floor plan drawn, and only the stage that is working shows a braille loader. The points are drawn on a canvas. Each one has its start, its level and its spot on a wall worked out ahead from a seeded random sequence, so every visit scatters the same scan, and each waits a moment before it moves, so the walls fill in rather than land all at once. The plan lines are SVG on top. Labels and figures change instantly; only the scan moves, and with reduced motion it crossfades between stages instead.',
-    ],
-  },
-  {
-    slug: 'level-stack',
-    title: 'Level Stack',
-    kind: 'Component · 3D',
-    status: 'live',
-    date: '2026-10',
-    tags: ['CSS 3D', 'Motion', 'Springs', 'Radio group'],
-    color: 'teal',
-    summary:
-      'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
-    body: [
-      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath. On a touchscreen, press and slide across the floors or the list to scrub through them like a hover; let go to pick one.',
-      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Only the building moves: the list and the figures switch instantly, because you flick through them too often to wait on a transition. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
-    ],
-  },
-  {
-    slug: 'tour-spotlight',
-    title: 'Tour Spotlight',
-    kind: 'Component · Motion',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Spotlight', 'Springs', 'Masks', 'Onboarding'],
-    color: 'blue',
-    summary:
-      'A guided tour where one spotlight travels from step to step, so your eye goes with it instead of finding it again.',
-    body: [
-      'A small Members app with a tour over it. Press Start tour and the dim closes in around the first row, then moves to a role chip, into a member drawer that slides open on the way, and up to the Invite button. The hole changes position, size and corner roundness as it goes, and the step card follows a beat behind, landing on whichever side has room. Hammer Next and it bends toward the new target instead of starting over.',
-      'The cutout is a rect in an SVG mask, driven by springs that keep their speed when you retarget them. Each target is measured live, relative to the app, and again whenever something resizes or scrolls. The radius comes from the target’s own corners plus the padding, so a pill stays a pill. The arrow keys, Enter and Escape act straight away, focus moves to the step card, and screen readers hear “Step 2 of 4”. With reduced motion on, the hole crossfades between steps instead of sliding.',
-    ],
-  },
-  {
-    slug: 'braille-meter',
-    title: 'Braille Meter',
-    kind: 'Component · Type',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Unicode', 'Braille', 'Progress', 'Accessibility'],
-    color: 'green',
-    summary:
-      'Progress drawn in braille cells. Eight dots a cell, so ten cells give 80 steps, and it copies into a terminal as plain text.',
-    body: [
-      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
-      'Each cell is a single Unicode character. Its dots fill down the left column, then the right, so a value is just a string, crisp at any size. The dots step on the same frame the value changes, with no tween. Only the spinner moves, and it stays on its first frame if you prefer reduced motion. Screen readers get a real progress bar or meter with its value in words, and the glyphs themselves are hidden from them.',
-    ],
-  },
-  {
     slug: 'expandable-list',
     title: 'Expandable List',
     kind: 'Component · Motion',
@@ -147,12 +57,72 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Motion', 'Drag', 'Springs', 'Sequencing'],
-    color: 'blue',
+    color: 'cyan',
     summary:
       'Drag the heading anywhere. A designer’s cursor flies in, grabs it and puts it right back.',
     body: [
       'Originally the hero of fluido.design. The heading sits in a Figma-style selection with corner handles, a size label and a dashed outline where it belongs. Move it out of place, and after a moment a cursor labelled Designer comes in to fix it.',
       'The designer checks what is actually wrong. If the heading is tilted, it grabs the corner handle and turns it straight, staying on the corner as it rotates. If it has moved, it grabs the middle and springs it home. Grab the heading while it is being fixed and the designer backs off until you let go.',
+    ],
+  },
+  {
+    slug: 'level-stack',
+    title: 'Level Stack',
+    kind: 'Component · 3D',
+    status: 'live',
+    date: '2026-10',
+    tags: ['CSS 3D', 'Motion', 'Springs', 'Radio group'],
+    color: 'yellow',
+    summary:
+      'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
+    body: [
+      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath. On a touchscreen, press and slide across the floors or the list to scrub through them like a hover; let go to pick one.',
+      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Only the building moves: the list and the figures switch instantly, because you flick through them too often to wait on a transition. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
+    ],
+  },
+  {
+    slug: 'area-dial',
+    title: 'Area Dial',
+    kind: 'Interaction · Physics',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Logarithmic', 'Detents', 'Momentum', 'Haptics'],
+    color: 'purple',
+    summary:
+      'A sideways picker for floor area, on a log scale from 100 to 10 million sq ft, with detents where the size bands meet.',
+    body: [
+      'Choosing the size of a building means covering five orders of magnitude, from a 100 sq ft room to a 10 million sq ft campus. Here the slider becomes a ruler you drag like an iOS picker turned on its side. Every power of ten gets the same width, so 6,000 sq ft is as easy to land on as 600,000. Flick it and it coasts, then comes to rest on a round number for that size: tens under 1,000, hundreds under 10,000, and so on. Where Small meets Medium, and Medium meets Large, it sticks for a moment and ticks under your thumb.',
+      'The ruler is one SVG moved by a motion value, so dragging, momentum and the bounce never wait on React, while the figure and the band switch instantly. It is a real slider for keyboards and screen readers: the arrow keys step one round unit, and Page Up and Page Down jump a band.',
+    ],
+  },
+  {
+    slug: 'scan-to-plan',
+    title: 'Scan to Plan',
+    kind: 'Motion · Data',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Canvas', 'Point cloud', 'SVG', 'Scrubbing'],
+    color: 'green',
+    summary:
+      'A noisy building scan settling into a clean floor plan, one pipeline stage at a time.',
+    body: [
+      'While a floor plan is being drawn you usually wait behind a loader and a percentage. This shows the part worth watching instead. A few thousand scan points start as one noisy cloud, split into two levels, settle onto the walls, ducts and pipes, and take their model colors before the plan draws in over them. Press Run to watch it through, or drag the scrubber, hover the stages, or slide a finger across them to stop at any moment.',
+      'The stages follow a real delivery timeline, from Scan checked to Floor plan drawn, and only the stage that is working shows a braille loader. The points are drawn on a canvas. Each one has its start, its level and its spot on a wall worked out ahead from a seeded random sequence, so every visit scatters the same scan, and each waits a moment before it moves, so the walls fill in rather than land all at once. The plan lines are SVG on top. Labels and figures change instantly; only the scan moves, and with reduced motion it crossfades between stages instead.',
+    ],
+  },
+  {
+    slug: 'braille-meter',
+    title: 'Braille Meter',
+    kind: 'Component · Type',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Unicode', 'Braille', 'Progress', 'Accessibility'],
+    color: 'pink',
+    summary:
+      'Progress drawn in braille cells. Eight dots a cell, so ten cells give 80 steps, and it copies into a terminal as plain text.',
+    body: [
+      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
+      'Each cell is a single Unicode character. Its dots fill down the left column, then the right, so a value is just a string, crisp at any size. The dots step on the same frame the value changes, with no tween. Only the spinner moves, and it stays on its first frame if you prefer reduced motion. Screen readers get a real progress bar or meter with its value in words, and the glyphs themselves are hidden from them.',
     ],
   },
   {
@@ -162,7 +132,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Radix', 'Motion', 'Springs', 'Rubber-banding'],
-    color: 'orange',
+    color: 'blue',
     summary:
       'A volume slider that stretches like rubber when you drag past its ends, then springs back.',
     body: [
@@ -177,12 +147,57 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Radix', 'Motion', 'Keyboard shortcuts'],
-    color: 'gray',
+    color: 'orange',
     summary:
       'A pill that unfolds into the site’s navigation, with staggered links and keyboard shortcuts.',
     body: [
       'The navigation of this site lives in a single pill. Open it and the panel grows to fit its content while the links pop in one after another.',
       'Built on Radix Navigation Menu for keyboard and screen-reader support, with Motion handling the size and stagger. Each link underlines its shortcut letter on larger screens.',
+    ],
+  },
+  {
+    slug: 'tour-spotlight',
+    title: 'Tour Spotlight',
+    kind: 'Component · Motion',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Spotlight', 'Springs', 'Masks', 'Onboarding'],
+    color: 'mint',
+    summary:
+      'A guided tour where one spotlight travels from step to step, so your eye goes with it instead of finding it again.',
+    body: [
+      'A small Members app with a tour over it. Press Start tour and the dim closes in around the first row, then moves to a role chip, into a member drawer that slides open on the way, and up to the Invite button. The hole changes position, size and corner roundness as it goes, and the step card follows a beat behind, landing on whichever side has room. Hammer Next and it bends toward the new target instead of starting over.',
+      'The cutout is a rect in an SVG mask, driven by springs that keep their speed when you retarget them. Each target is measured live, relative to the app, and again whenever something resizes or scrolls. The radius comes from the target’s own corners plus the padding, so a pill stays a pill. The arrow keys, Enter and Escape act straight away, focus moves to the step card, and screen readers hear “Step 2 of 4”. With reduced motion on, the hole crossfades between steps instead of sliding.',
+    ],
+  },
+  {
+    slug: 'momentum-panel',
+    title: 'Momentum Panel',
+    kind: 'Interaction · Physics',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Springs', 'Momentum', 'Drag', 'Rubber-banding'],
+    color: 'indigo',
+    summary:
+      'A floating panel over a building scan that you throw into a corner. It keeps your speed and never ends up covering the model.',
+    body: [
+      'Panels that float over a 3D or point-cloud viewer usually stop dead wherever you let go, often right on top of the part you wanted to see. This one behaves like picture-in-picture on a phone. Throw it and it carries your speed, then settles into the nearest corner. Drag it past an edge and it resists instead of hitting a wall; pull it down far enough and it tucks away into a small pill you tap to bring back. With the header focused, the arrow keys move it one corner over.',
+      'When you let go, it works out where the throw would coast to with the same slowdown iOS uses for scrolling, and picks the corner nearest that point, so even a short flick reaches the corner it points at. A spring takes over at the speed your finger left it, and grabbing the panel mid-flight catches it where it is. Only the panel moves: its position lives outside React and changes by transform alone, and the list inside never animates. The scan underneath is drawn in the discipline colors a BIM viewer uses, and every landing gives a haptic tick on phones.',
+    ],
+  },
+  {
+    slug: 'step-indicator',
+    title: 'Step Indicator',
+    kind: 'Component · Motion',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Motion', 'SVG', 'Path drawing', 'Sequencing'],
+    color: 'teal',
+    summary:
+      'Progress dots for a multi-step form that fill, tick and light the way to the next step.',
+    body: [
+      'A four-step new project flow. Press Continue and the step you just finished fills with blue, its number turns into a tick that draws itself, and a soft halo grows out from behind it. The line to the next step fills in, and that circle lights up as the line arrives. Go back and it all unwinds at once, with nothing to wait for. Finished steps stay clickable, so you can jump straight back to one.',
+      'Each step plays its own short sequence, staggered by a few delays: the fill first, then the tick and the halo together. The tick is an SVG path whose length animates from zero, and it mounts again with every completion, so it draws every time. Colors run on CSS transitions and the halo and line on Motion, so pressing Continue over and over picks up from wherever they are. The step titles and the form change instantly. Screen readers hear “Step 2 of 4: Upload”, and the current circle carries aria-current.',
     ],
   },
   {
@@ -192,7 +207,7 @@ export const experiments: Experiment[] = [
     status: 'live',
     date: '2026-10',
     tags: ['Springs', 'Pointer', 'Magnification'],
-    color: 'cyan',
+    color: 'brown',
     summary:
       'The Dock’s magnification, rebuilt for the web with springs and pointer tracking.',
     body: [

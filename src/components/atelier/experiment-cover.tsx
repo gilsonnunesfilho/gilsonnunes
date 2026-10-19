@@ -2,7 +2,7 @@ import { Experiment, experimentPanelColor } from '@/data/experiments'
 import { cn } from '@/utils/cn'
 import { EscLogo } from './demos/esc-logo'
 import { FlutedGlass } from './demos/fluted-glass'
-import { ComponentProps, CSSProperties } from 'react'
+import { ComponentProps, CSSProperties, Fragment } from 'react'
 
 type Props = ComponentProps<'div'> & {
   experiment: Experiment
@@ -354,6 +354,44 @@ function CoverArt({ slug }: { slug: string }) {
             <div className="squircle-full h-[0.4em] w-[90%] bg-white/50" />
             <div className="squircle-full h-[0.4em] w-[60%] bg-white/50" />
           </div>
+        </div>
+      )
+    case 'step-indicator':
+      return (
+        <div className="flex w-[80%] items-center">
+          {[0, 1, 2, 3].map((i) => (
+            // Two steps done, the third in progress, the last still ahead
+            <Fragment key={i}>
+              {i > 0 && (
+                <div
+                  className={cn(
+                    'mx-[3%] h-[0.2em] flex-1 rounded-full',
+                    i <= 2 ? 'bg-white/85' : 'bg-white/30',
+                  )}
+                />
+              )}
+              <div
+                className={cn(
+                  'grid aspect-square w-[14%] place-items-center rounded-full',
+                  i < 2 &&
+                    'bg-white/90 shadow-[0_0_0_0.3em_rgb(255_255_255/0.28)]',
+                  i === 2 && 'shadow-[inset_0_0_0_0.2em_white]',
+                  i > 2 && glass,
+                )}>
+                {i < 2 && (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    className="w-[62%] stroke-(--panel)"
+                    strokeWidth={3.5}
+                    strokeLinecap="round"
+                    strokeLinejoin="round">
+                    <path d="M5 13l4 4L19 7" />
+                  </svg>
+                )}
+              </div>
+            </Fragment>
+          ))}
         </div>
       )
     default:
