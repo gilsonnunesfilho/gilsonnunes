@@ -32,8 +32,8 @@ export default function Page() {
           <p className="enter-text [--enter-delay:360ms]">
             Say hi on{' '}
             <ExternalLink href="https://x.com/gbnfilho">X</ExternalLink> or at{' '}
-            <ExternalLink href="mailto:hi@gilsonnunes.com">
-              hi@gilsonnunes.com
+            <ExternalLink href="mailto:gilsinho.nunes@gmail.com">
+              gilsinho.nunes@gmail.com
             </ExternalLink>
             .
           </p>
