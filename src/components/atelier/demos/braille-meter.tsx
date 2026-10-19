@@ -21,8 +21,6 @@ import {
   DOTS_PER_CELL,
   meterGlyphs,
   meterSteps,
-  type MeterTone,
-  rateTone,
   SPINNER_FRAMES,
 } from './braille-meter-cells'
 
@@ -44,20 +42,11 @@ const TICK_MS = 120
 /** Megabytes per tick: the rate drifts inside this band, with the odd stall */
 const RATE = { min: 16, max: 56, start: 30, drift: 12, stall: 0.06 }
 
-const TONE: Record<MeterTone, string> = {
-  primary: 'text-label',
-  warning: 'text-orange',
-  critical: 'text-red',
-}
-
 type MeterProps = {
   /** 0–1 */
   value: number
   /** Eight dots each; 10 cells give 80 steps */
   cells?: number
-  tone?: MeterTone
-  /** `meter` for a static share or rate, `progressbar` for work under way */
-  role?: 'progressbar' | 'meter'
   label: string
   valueText?: string
   className?: string
@@ -67,8 +56,6 @@ type MeterProps = {
 export function BrailleMeter({
   value,
   cells = 10,
-  tone = 'primary',
-  role = 'progressbar',
   label,
   valueText,
   className,
@@ -78,7 +65,7 @@ export function BrailleMeter({
 
   return (
     <span
-      role={role}
+      role="progressbar"
       aria-label={label}
       aria-valuemin={0}
       aria-valuemax={100}
@@ -91,9 +78,7 @@ export function BrailleMeter({
           {cell(DOTS_PER_CELL).repeat(cells)}
         </span>
         {/* No transition: dots step on the same frame the value changes */}
-        <span className={cn('col-start-1 row-start-1', TONE[tone])}>
-          {glyphs}
-        </span>
+        <span className={'text-label col-start-1 row-start-1'}>{glyphs}</span>
       </Cells>
     </span>
   )
@@ -146,20 +131,17 @@ function Cells({ children }: { children: ReactNode }) {
   )
 }
 
-/** An upload, a table of rates and a slider, all drawn in braille cells */
+/** An upload and a slider, both drawn in braille cells */
 export function BrailleMeterDemo() {
   const [run, setRun] = useState(0)
 
   return (
     <div className="grid w-full gap-8">
-      <Section title="Original Point Cloud">
+      <Section title="Upload">
         {/* A new key restarts the upload from scratch */}
         <Upload key={run} onReplay={() => setRun((r) => r + 1)} />
       </Section>
-      <Section title="Verification by location">
-        <Locations />
-      </Section>
-      <Section title="Resolution">
+      <Section title="Steps">
         <Resolution />
       </Section>
     </div>
@@ -175,7 +157,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-const FILE = { name: 'Level 2 scan.e57', megabytes: 2800 }
+const FILE = { name: 'archive.zip', megabytes: 2800 }
 
 function Upload({ onReplay }: { onReplay: () => void }) {
   // Unknown size spins; the moment it is known, the spinner becomes the meter
@@ -256,95 +238,6 @@ function Upload({ onReplay }: { onReplay: () => void }) {
 /** Floors, so "2.8 GB of 2.8 GB" only shows once it is all there */
 function formatGB(megabytes: number) {
   return `${(Math.floor(megabytes / 100) / 10).toFixed(1)} GB`
-}
-
-type Location = {
-  name: string
-  area: number
-  /** Share of levels checked against the scan; high is good */
-  verified: number
-}
-
-const LOCATIONS: Location[] = [
-  { name: '140 Broadway', area: 21870, verified: 0.96 },
-  { name: 'Harbour Point', area: 48200, verified: 0.71 },
-  { name: 'Riverside Depot', area: 12400, verified: 0.38 },
-  { name: 'North Campus', area: 64500, verified: 0.83 },
-]
-
-const PORTFOLIO_AREA = LOCATIONS.reduce((sum, l) => sum + l.area, 0)
-
-function Locations() {
-  return (
-    <table className="text-footnote w-full tabular-nums">
-      <caption className="text-footnote text-label-secondary mb-2 text-left">
-        {LOCATIONS.length} locations · {PORTFOLIO_AREA.toLocaleString('en-US')}{' '}
-        sq ft
-      </caption>
-      <thead className="text-label-secondary">
-        <tr>
-          <th scope="col" className="pb-2 text-left font-normal">
-            Location
-          </th>
-          <th scope="col" className="pb-2 text-left font-normal">
-            Share of area
-          </th>
-          <th scope="col" className="pb-2 text-left font-normal">
-            Verified
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {LOCATIONS.map((location) => {
-          const share = location.area / PORTFOLIO_AREA
-          return (
-            <tr key={location.name} className="border-separator border-t">
-              <th scope="row" className="py-2 pr-3 text-left font-medium">
-                {location.name}
-              </th>
-              <td className="py-2 pr-3">
-                {/* A plain share has no good or bad, so it stays primary */}
-                <Rate value={share} label={`${location.name} share of area`} />
-              </td>
-              <td className="py-2">
-                <Rate
-                  value={location.verified}
-                  tone={rateTone(location.verified)}
-                  label={`${location.name} levels verified`}
-                />
-              </td>
-            </tr>
-          )
-        })}
-      </tbody>
-    </table>
-  )
-}
-
-function Rate({
-  value,
-  tone,
-  label,
-}: {
-  value: number
-  tone?: MeterTone
-  label: string
-}) {
-  return (
-    <span className="flex items-center gap-2 whitespace-nowrap">
-      <BrailleMeter
-        role="meter"
-        value={value}
-        cells={5}
-        tone={tone}
-        label={label}
-        className="text-footnote sm:text-subhead"
-      />
-      <span aria-hidden className="min-w-[4ch] text-right">
-        {Math.floor(value * 100)}%
-      </span>
-    </span>
-  )
 }
 
 const RESOLUTION_CELLS = 10

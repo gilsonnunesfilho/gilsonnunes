@@ -87,7 +87,7 @@ describe('adaptive rounding', () => {
 })
 
 describe('bands', () => {
-  test('IPX ranges', () => {
+  test('band ranges', () => {
     expect(bandOf(5_000).label).toBe('Small')
     expect(bandOf(25_000).label).toBe('Medium')
     expect(bandOf(500_000).label).toBe('Large')

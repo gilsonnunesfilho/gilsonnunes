@@ -60,7 +60,7 @@ export const experiments: Experiment[] = [
       'A sideways picker for floor area, on a log scale from 100 to 10 million sq ft, with detents where the size bands meet.',
     body: [
       'Choosing the size of a building means covering five orders of magnitude, from a 100 sq ft room to a 10 million sq ft campus. Here the slider becomes a ruler you drag like an iOS picker turned on its side. Every power of ten gets the same width, so 6,000 sq ft is as easy to land on as 600,000. Flick it and it coasts, then comes to rest on a round number for that size: tens under 1,000, hundreds under 10,000, and so on. Where Small meets Medium, and Medium meets Large, it sticks for a moment and ticks under your thumb.',
-      'Pick BIMIT100 or BIMIT200 and a wall appears at 100,000 sq ft. The dial stretches against it and springs back, and the bands past it dim and shake off a tap. The measured chip jumps the dial to the area read from the point cloud. The ruler is one SVG moved by a motion value, so dragging, momentum and the bounce never wait on React, while the figure and the band switch instantly. It is a real slider for keyboards and screen readers: the arrow keys step one round unit, and Page Up and Page Down jump a band.',
+      'The ruler is one SVG moved by a motion value, so dragging, momentum and the bounce never wait on React, while the figure and the band switch instantly. It is a real slider for keyboards and screen readers: the arrow keys step one round unit, and Page Up and Page Down jump a band.',
     ],
   },
   {
@@ -119,7 +119,7 @@ export const experiments: Experiment[] = [
     summary:
       'Progress drawn in braille cells. Eight dots a cell, so ten cells give 80 steps, and it copies into a terminal as plain text.',
     body: [
-      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. The same cells sit in a table of locations: a plain share of area stays in the primary color, while a verification rate turns amber under 75% and red under 50%. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
+      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
       'Each cell is a single Unicode character. Its dots fill down the left column, then the right, so a value is just a string, crisp at any size. The dots step on the same frame the value changes, with no tween. Only the spinner moves, and it stays on its first frame if you prefer reduced motion. Screen readers get a real progress bar or meter with its value in words, and the glyphs themselves are hidden from them.',
     ],
   },

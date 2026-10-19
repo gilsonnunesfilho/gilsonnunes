@@ -7,7 +7,7 @@
 
 export const MIN_AREA = 100
 export const MAX_AREA = 10_000_000
-/** Square feet in a square metre, as IPX converts */
+/** Square feet in a square metre */
 export const SQM = 10.764
 /** Pixels per power of ten: five decades make a 1,400 px ruler */
 export const DECADE = 280
@@ -22,7 +22,7 @@ const ELASTICITY = 0.55
 
 export type Band = { id: string; label: string; min: number; max: number }
 
-/** IPX's size categories, in square feet */
+/** Size categories, in square feet */
 export const BANDS: Band[] = [
   { id: 'small', label: 'Small', min: 100, max: 25_000 },
   { id: 'medium', label: 'Medium', min: 25_000, max: 100_000 },
@@ -97,7 +97,7 @@ export function bandStep(area: number, direction: 1 | -1, ceiling = MAX_AREA) {
 
 /**
  * The band an area reads as. At the ceiling it reads as the band the ceiling
- * falls in, so 100,000 under a 100,000 cap is still Medium, as in IPX.
+ * falls in, so 100,000 under a 100,000 cap is still Medium.
  */
 export function bandOf(area: number, ceiling = MAX_AREA): Band {
   if (area >= ceiling) {

@@ -3,7 +3,6 @@ import {
   cell,
   meterGlyphs,
   meterSteps,
-  rateTone,
   SPINNER_FRAMES,
 } from './braille-meter-cells'
 
@@ -59,16 +58,6 @@ describe('meterSteps', () => {
   test('clamps out-of-range values', () => {
     expect(meterSteps(-1, 10)).toBe(0)
     expect(meterSteps(2, 10)).toBe(80)
-  })
-})
-
-describe('rateTone', () => {
-  test('amber under 75%, red under 50%', () => {
-    expect(rateTone(0.92)).toBe('primary')
-    expect(rateTone(0.75)).toBe('primary')
-    expect(rateTone(0.74)).toBe('warning')
-    expect(rateTone(0.5)).toBe('warning')
-    expect(rateTone(0.49)).toBe('critical')
   })
 })
 

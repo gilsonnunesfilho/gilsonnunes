@@ -1,8 +1,7 @@
 'use client'
 
-import { CheckCircleIcon, ScanIcon } from '@/components/icon'
 import { cn } from '@/utils/cn'
-import { haptic, hapticBuzz } from '@/utils/haptics'
+import { haptic } from '@/utils/haptics'
 import {
   animate,
   motion,
@@ -36,7 +35,6 @@ import {
   formatArea,
   formatCompact,
   formatRange,
-  isBlocked,
   landing,
   positionOf,
   readout,
@@ -46,13 +44,11 @@ import {
   type Tick,
 } from './area-dial-math'
 
-/** Where the demo opens: Medium, a short way under the BIMIT100 wall */
+/** Where the demo opens: in Medium */
 const START = 40_000
-/** What the point cloud measured, as in IPX's own demo */
-const MEASURED = 6_028
-/** Rare jumps (measured chip, band tap, product cap): a quick spring */
+/** Rare jumps (band tap): a quick spring */
 const SNAP = { type: 'spring', visualDuration: 0.3, bounce: 0.15 } as const
-/** The wall and the ends: a firm spring with a small bounce */
+/** The ends: a firm spring with a small bounce */
 const BOUNCE = { bounceStiffness: 400, bounceDamping: 36 } as const
 /** Pixels the ruler nudges when a key pushes against an end */
 const NUDGE = 8
@@ -65,31 +61,18 @@ const HEIGHT = 64
 
 type Unit = 'sqft' | 'sqm'
 
-const PRODUCTS = [
-  { value: 'bimit100', label: 'BIMIT100', ceiling: 100_000 },
-  { value: 'bimit200', label: 'BIMIT200', ceiling: 100_000 },
-  { value: 'bimit300', label: 'BIMIT300', ceiling: MAX_AREA },
-] as const
-
-type Product = (typeof PRODUCTS)[number]['value']
-
-const ceilingOf = (product: Product) =>
-  PRODUCTS.find((p) => p.value === product)?.ceiling ?? MAX_AREA
-
-/** A sideways picker on a log scale, with detents where IPX's size bands meet */
+/** A sideways picker on a log scale, with detents where the size bands meet */
 export function AreaDial() {
   const reduceMotion = useReducedMotion()
   const [unit, setUnit] = useState<Unit>('sqft')
-  const [product, setProduct] = useState<Product>('bimit100')
   // The value under the notch: the readout, the band and aria all read this
   const [area, setArea] = useState(START)
 
   const factor = unit === 'sqm' ? SQM : 1
   const unitLabel = unit === 'sqm' ? 'm²' : 'sq ft'
-  const ceiling = ceilingOf(product)
-  const end = positionOf(ceiling)
-  const detents = detentsBelow(ceiling)
-  const band = bandOf(area, ceiling)
+  const end = positionOf(MAX_AREA)
+  const detents = detentsBelow()
+  const band = bandOf(area)
 
   // Ruler position in pixels; drag, momentum and bounce never touch React state
   const pos = useMotionValue(positionOf(START))
@@ -104,23 +87,18 @@ export function AreaDial() {
   } | null>(null)
   /** An exact value set on purpose (keys, chip, band); rounding leaves it be */
   const pinned = useRef<number | null>(null)
-  const lastBand = useRef(bandOf(START, ceiling).id)
-  const atWall = useRef(false)
+  const lastBand = useRef(bandOf(START).id)
 
-  function show(next: number, cap = ceiling) {
+  function show(next: number) {
     setArea(next)
-    const id = bandOf(next, cap).id
+    const id = bandOf(next).id
     // A tick per band crossed, where the browser supports it
     if (id !== lastBand.current) haptic()
     lastBand.current = id
   }
 
   useMotionValueEvent(pos, 'change', (x) => {
-    // A soft double tick the moment the dial runs into the product's cap
-    const over = ceiling < MAX_AREA && x > end + 2
-    if (over && !atWall.current) hapticBuzz()
-    atWall.current = over
-    if (pinned.current === null) show(readout(x, ceiling, factor))
+    if (pinned.current === null) show(readout(x, MAX_AREA, factor))
   })
 
   /** Coast with the release velocity, then come to rest on a round value */
@@ -132,16 +110,16 @@ export function AreaDial() {
       timeConstant: TIME_CONSTANT,
       min: 0,
       max: end,
-      modifyTarget: (ideal) => landing(ideal, ceiling, factor),
+      modifyTarget: (ideal) => landing(ideal, MAX_AREA, factor),
       ...BOUNCE,
     })
   }
 
   /** Rare jumps animate; the readout shows the destination straight away */
-  function moveTo(target: number, cap = ceiling) {
+  function moveTo(target: number) {
     pos.stop()
     pinned.current = target
-    show(target, cap)
+    show(target)
     if (reduceMotion) pos.jump(positionOf(target))
     else animate(pos, positionOf(target), SNAP)
   }
@@ -164,14 +142,14 @@ export function AreaDial() {
 
   function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
     const keys: Record<string, [number, 1 | -1]> = {
-      ArrowRight: [stepArea(area, 1, ceiling, factor), 1],
-      ArrowUp: [stepArea(area, 1, ceiling, factor), 1],
-      ArrowLeft: [stepArea(area, -1, ceiling, factor), -1],
-      ArrowDown: [stepArea(area, -1, ceiling, factor), -1],
-      PageUp: [bandStep(area, 1, ceiling), 1],
-      PageDown: [bandStep(area, -1, ceiling), -1],
+      ArrowRight: [stepArea(area, 1, MAX_AREA, factor), 1],
+      ArrowUp: [stepArea(area, 1, MAX_AREA, factor), 1],
+      ArrowLeft: [stepArea(area, -1, MAX_AREA, factor), -1],
+      ArrowDown: [stepArea(area, -1, MAX_AREA, factor), -1],
+      PageUp: [bandStep(area, 1), 1],
+      PageDown: [bandStep(area, -1), -1],
       Home: [MIN_AREA, -1],
-      End: [ceiling, 1],
+      End: [MAX_AREA, 1],
     }
     const key = keys[e.key]
     if (!key) return
@@ -247,42 +225,13 @@ export function AreaDial() {
     }
   }, [])
 
-  function chooseProduct(next: Product) {
-    const cap = ceilingOf(next)
-    setProduct(next)
-    // A lower cap pulls the dial back to the new wall
-    if (area > cap) moveTo(cap, cap)
-    else lastBand.current = bandOf(area, cap).id
-  }
-
-  function refuse(el: HTMLElement) {
-    hapticBuzz()
-    if (reduceMotion) return
-    animate(
-      el,
-      {
-        transform: [
-          'translateX(0px)',
-          'translateX(-4px)',
-          'translateX(4px)',
-          'translateX(-2px)',
-          'translateX(0px)',
-        ],
-      },
-      { duration: 0.3 },
-    )
-  }
-
   const shown = formatArea(area, factor)
-  const measured = Math.round(area) === MEASURED
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="mx-auto grid w-full max-w-xl gap-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-subhead font-medium">
-            Estimated square {unit === 'sqm' ? 'meters' : 'feet'} in scope
-          </h3>
+          <h3 className="text-subhead font-medium">Floor area</h3>
           <Segmented
             label="Unit"
             value={unit}
@@ -313,7 +262,7 @@ export function AreaDial() {
           aria-label="Floor area"
           aria-orientation="horizontal"
           aria-valuemin={Math.round(MIN_AREA / factor)}
-          aria-valuemax={Math.round(ceiling / factor)}
+          aria-valuemax={Math.round(MAX_AREA / factor)}
           aria-valuenow={Math.round(area / factor)}
           aria-valuetext={`${shown} square ${unit === 'sqm' ? 'meters' : 'feet'}, ${band.label}`}
           onKeyDown={onKeyDown}
@@ -324,7 +273,7 @@ export function AreaDial() {
             <motion.div
               className="absolute top-0 left-1/2"
               style={{ transform }}>
-              <Ruler factor={factor} ceiling={ceiling} />
+              <Ruler factor={factor} />
             </motion.div>
           </div>
           {/* The notch: fixed, the ruler slides under it */}
@@ -340,21 +289,16 @@ export function AreaDial() {
 
         <div className="grid grid-cols-4 gap-1">
           {BANDS.map((b) => {
-            const blocked = isBlocked(b, ceiling)
             const on = b.id === band.id
             return (
               <button
                 key={b.id}
                 type="button"
-                aria-disabled={blocked || undefined}
                 aria-current={on || undefined}
-                onClick={(e) =>
-                  blocked ? refuse(e.currentTarget) : moveTo(b.min)
-                }
+                onClick={() => moveTo(b.min)}
                 className={cn(
                   'grid gap-0.5 squircle-lg px-1 py-1.5 text-center',
                   on && 'bg-fill-tertiary',
-                  blocked && 'cursor-not-allowed opacity-40',
                 )}>
                 <span
                   className={cn(
@@ -370,45 +314,13 @@ export function AreaDial() {
             )
           })}
         </div>
-
-        <div className="border-separator flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-          <div className="grid gap-1.5">
-            <Segmented
-              label="Product"
-              value={product}
-              onChange={chooseProduct}
-              options={PRODUCTS}
-            />
-            <p className="text-caption-1 text-label-secondary">
-              {ceiling < MAX_AREA
-                ? `Takes projects up to ${formatArea(ceiling, factor)} ${unitLabel}`
-                : 'Any size of project'}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => moveTo(MEASURED)}
-            className="text-footnote bg-fill-tertiary squircle-full flex items-center gap-1.5 px-3 py-1.5 font-medium tabular-nums">
-            {measured ? (
-              <CheckCircleIcon weight="fill" className="text-green size-4" />
-            ) : (
-              <ScanIcon className="text-label-secondary size-4" />
-            )}
-            Measured: {formatArea(MEASURED, factor)} {unitLabel}
-          </button>
-        </div>
       </div>
     </MotionConfig>
   )
 }
 
 /** Static ticks and labels; only its transform changes while you drag */
-function Ruler({ factor, ceiling }: { factor: number; ceiling: number }) {
-  const hatch = useId()
-  const end = px(positionOf(ceiling))
-  const all = ticks(factor)
-  const capped = ceiling < MAX_AREA
-
+function Ruler({ factor }: { factor: number }) {
   return (
     <svg
       aria-hidden
@@ -417,46 +329,9 @@ function Ruler({ factor, ceiling }: { factor: number; ceiling: number }) {
       viewBox={`${-PAD} 0 ${WIDTH} ${HEIGHT}`}
       className="block"
       style={{ marginLeft: -PAD }}>
-      <defs>
-        <pattern
-          id={hatch}
-          width="6"
-          height="6"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(45)">
-          <path
-            d="M0 0V6"
-            className="stroke-label-quaternary"
-            strokeWidth="2"
-          />
-        </pattern>
-      </defs>
-      <TickMarks ticks={all.filter((t) => !capped || t.x <= end + 0.5)} />
-      {capped && (
-        <>
-          {/* Past the cap: dimmed, and hatched like an unbuildable zone */}
-          <g opacity={0.3}>
-            <TickMarks ticks={all.filter((t) => t.x > end + 0.5)} />
-          </g>
-          <rect
-            x={end}
-            y={10}
-            width={5 * DECADE - end}
-            height={30}
-            fill={`url(#${hatch})`}
-          />
-          <rect
-            x={end}
-            y={6}
-            width={3}
-            height={40}
-            rx={1.5}
-            className="fill-label"
-          />
-        </>
-      )}
+      <TickMarks ticks={ticks(factor)} />
       {/* Band boundaries, where the dial sticks */}
-      {detentsBelow(ceiling).map((x) => (
+      {detentsBelow().map((x) => (
         <rect
           key={x}
           x={px(x - 1)}

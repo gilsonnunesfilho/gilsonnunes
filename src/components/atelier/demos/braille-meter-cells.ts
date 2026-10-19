@@ -2,7 +2,7 @@
 const BLANK = 0x2800
 
 /**
- * Dot bits in fill order, column-wise like IPX's `fill` loader: the left
+ * Dot bits in fill order, column-wise: the left
  * column top to bottom (dots 1, 2, 3, 7), then the right one (4, 5, 6, 8)
  */
 const FILL_ORDER = [0x01, 0x02, 0x04, 0x40, 0x08, 0x10, 0x20, 0x80]
@@ -39,13 +39,4 @@ export function meterGlyphs(steps: number, cells: number) {
       Math.min(Math.max(steps - i * DOTS_PER_CELL, 0), DOTS_PER_CELL),
     )
   return text
-}
-
-export type MeterTone = 'primary' | 'warning' | 'critical'
-
-/** Meter Bar's rule for a "high is good" rate: amber under 75%, red under 50% */
-export function rateTone(value: number): MeterTone {
-  if (value < 0.5) return 'critical'
-  if (value < 0.75) return 'warning'
-  return 'primary'
 }
