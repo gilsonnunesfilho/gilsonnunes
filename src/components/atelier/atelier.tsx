@@ -12,10 +12,9 @@ import {
 import {
   Experiment,
   experimentPanelColor,
-  experiments,
   formatExperimentDate,
+  liveExperiments,
 } from '@/data/experiments'
-import { cn } from '@/utils/cn'
 import { CSSProperties } from 'react'
 import { AutoFix } from './demos/auto-fix'
 import { MomentumPanel } from './demos/momentum-panel'
@@ -33,9 +32,9 @@ import { ExperimentCover } from './experiment-cover'
 /** The Atelier shelf: every experiment expands into its own sheet */
 export function Atelier() {
   return (
-    <ExpandableList count={experiments.length}>
+    <ExpandableList count={liveExperiments.length}>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-        {experiments.map((experiment, i) => (
+        {liveExperiments.map((experiment, i) => (
           <li key={experiment.slug} className="@container">
             <ExpandableListTrigger index={i} asChild>
               <button
@@ -53,9 +52,7 @@ export function Atelier() {
                     {experiment.title}
                   </div>
                   <div className="text-subhead text-label-secondary">
-                    {experiment.status === 'live'
-                      ? experiment.kind
-                      : 'Coming soon'}
+                    {experiment.kind}
                   </div>
                 </div>
               </button>
@@ -64,7 +61,7 @@ export function Atelier() {
         ))}
       </ul>
 
-      <ExperimentPanels items={experiments} />
+      <ExperimentPanels items={liveExperiments} />
     </ExpandableList>
   )
 }
@@ -114,14 +111,8 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
           {experiment.summary}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-auto md:justify-start md:pt-8">
-          <span
-            className={cn(
-              'rounded-full px-4 py-1.5 text-subhead font-semibold',
-              experiment.status === 'live'
-                ? 'bg-white text-black'
-                : 'bg-white/15 text-white',
-            )}>
-            {experiment.status === 'live' ? 'Live on this page' : 'Coming soon'}
+          <span className="text-subhead rounded-full bg-white px-4 py-1.5 font-semibold text-black">
+            Live on this page
           </span>
           <span className="text-subhead text-white/60">
             {formatExperimentDate(experiment.date)}
@@ -206,9 +197,7 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
         </div>
         <div>
           <dt className="text-subhead text-label-secondary">Status</dt>
-          <dd className="mt-0.5 font-medium">
-            {experiment.status === 'live' ? 'Live' : 'In progress'}
-          </dd>
+          <dd className="mt-0.5 font-medium">Live</dd>
         </div>
         <div>
           <dt className="text-subhead text-label-secondary">Built with</dt>
@@ -226,7 +215,7 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
  * this sheet, and its sheets carry their own list in turn
  */
 function MoreFromAtelier({ current }: { current: Experiment }) {
-  const others = experiments.filter((e) => e.slug !== current.slug)
+  const others = liveExperiments.filter((e) => e.slug !== current.slug)
 
   return (
     <section className="mt-12">

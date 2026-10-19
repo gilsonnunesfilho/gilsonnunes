@@ -358,7 +358,7 @@ export function AreaDial() {
                 )}>
                 <span
                   className={cn(
-                    'text-footnote font-medium',
+                    'text-footnote font-medium whitespace-nowrap',
                     on ? 'text-label' : 'text-label-secondary',
                   )}>
                   {b.label}

@@ -63,7 +63,7 @@ export function MacosDock() {
         </motion.div>
       </Tooltip.Provider>
 
-      <div className="sm:hidden">
+      <div className="w-full min-w-0 sm:hidden">
         <div className="bg-gray-5 mx-auto flex h-16 max-w-full items-end gap-4 overflow-x-auto rounded-2xl px-4 pb-3">
           {APPS.map((app) => (
             <div
@@ -73,8 +73,8 @@ export function MacosDock() {
           ))}
         </div>
         <p className="text-caption-1 text-label-secondary mt-4 text-center font-medium">
-          View at 640px with a mouse
-          <br /> to see the interaction.
+          The magnification follows a mouse,
+          <br /> so try this one on a computer.
         </p>
       </div>
     </>
