@@ -254,7 +254,7 @@ export function ScanToPlan() {
         <button
           type="button"
           onClick={play}
-          className="bg-fill-secondary focus-visible:ring-label text-subhead flex shrink-0 items-center gap-1.5 rounded-full py-1.5 pr-4 pl-3 font-medium outline-none focus-visible:ring-2">
+          className="bg-fill-secondary text-subhead squircle-full flex shrink-0 items-center gap-1.5 py-1.5 pr-4 pl-3 font-medium">
           {running ? (
             <StopIcon weight="fill" className="size-4" />
           ) : (
@@ -275,13 +275,13 @@ export function ScanToPlan() {
           }}
           onKeyDown={onSliderKey}
           className="relative flex h-8 grow cursor-pointer touch-none items-center select-none">
-          <RadixSlider.Track className="bg-fill-secondary relative h-1 grow rounded-full">
-            <RadixSlider.Range className="bg-label absolute h-full rounded-full" />
+          <RadixSlider.Track className="bg-fill-secondary squircle-full relative h-1 grow">
+            <RadixSlider.Range className="bg-label squircle-full absolute h-full" />
           </RadixSlider.Track>
           <RadixSlider.Thumb
             aria-label="Pipeline"
             aria-valuetext={STAGES[active].name}
-            className="focus-visible:ring-label block size-4 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.25)] outline-none focus-visible:ring-2"
+            className="squircle-full block size-4 bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.25)]"
           />
         </RadixSlider.Root>
       </div>
@@ -307,7 +307,7 @@ export function ScanToPlan() {
                   // Hover picks a stage, but never knocks Run off course
                   if (e.pointerType === 'mouse' && !running) pick(i)
                 }}
-                className="has-focus-visible:ring-label relative isolate flex cursor-pointer gap-2.5 rounded-xl px-3 py-2 has-focus-visible:ring-2">
+                className="squircle-xl focus-ring-within relative isolate flex cursor-pointer gap-2.5 px-3 py-2">
                 <input
                   type="radio"
                   name={name}
@@ -319,7 +319,7 @@ export function ScanToPlan() {
                   }}
                 />
                 {i === active && (
-                  <span className="bg-fill-tertiary absolute inset-0 -z-10 rounded-xl" />
+                  <span className="bg-fill-tertiary squircle-xl absolute inset-0 -z-10" />
                 )}
                 <span className="text-subhead grid h-[1lh] w-4 shrink-0 place-items-center">
                   {status === 'done' && (
@@ -327,7 +327,7 @@ export function ScanToPlan() {
                   )}
                   {status === 'doing' && <Braille label={stage.doing} />}
                   {status === 'pending' && (
-                    <span className="bg-label-tertiary size-1 rounded-full" />
+                    <span className="bg-label-tertiary squircle-full size-1" />
                   )}
                 </span>
                 <span className="grid min-w-0">
@@ -517,7 +517,7 @@ function Viewer({ t, done }: { t: number; done: number }) {
     <div
       ref={box}
       aria-hidden
-      className="relative grid aspect-[3/4] grid-rows-[1fr_1fr_auto] gap-x-6 gap-y-3 overflow-hidden rounded-xl p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] sm:aspect-[2/1] sm:grid-cols-2 sm:grid-rows-[1fr_auto] sm:p-6"
+      className="squircle-xl relative grid aspect-[3/4] grid-rows-[1fr_1fr_auto] gap-x-6 gap-y-3 overflow-hidden p-4 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.06)] sm:aspect-[2/1] sm:grid-cols-2 sm:grid-rows-[1fr_auto] sm:p-6"
       style={{ background: VIEWER }}>
       <canvas
         ref={canvas}
@@ -563,7 +563,7 @@ function Viewer({ t, done }: { t: number; done: number }) {
         {(Object.keys(MODEL) as Kind[]).map((kind) => (
           <li key={kind} className="flex items-center gap-1.5">
             <span
-              className="size-1.5 rounded-full"
+              className="squircle-full size-1.5"
               style={{ background: `rgb(${MODEL[kind].join(' ')})` }}
             />
             {LEGEND[kind]}

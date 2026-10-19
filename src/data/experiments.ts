@@ -45,7 +45,7 @@ export const experiments: Experiment[] = [
       'A floating panel over a building scan that you throw into a corner. It keeps your speed and never ends up covering the model.',
     body: [
       'Panels that float over a 3D or point-cloud viewer usually stop dead wherever you let go, often right on top of the part you wanted to see. This one behaves like picture-in-picture on a phone. Throw it and it carries your speed, then settles into the nearest corner. Drag it past an edge and it resists instead of hitting a wall; pull it down far enough and it tucks away into a small pill you tap to bring back. With the header focused, the arrow keys move it one corner over.',
-      'When you let go, it works out where the throw would coast to with the same slowdown iOS uses for scrolling, and picks the corner nearest that point, so even a short flick reaches the corner it points at. A spring takes over at the speed your finger left it, and grabbing the panel mid-flight catches it where it is. Only the panel moves: its position lives outside React and changes by transform alone, and the list inside never animates. The scan underneath is drawn in the discipline colours a BIM viewer uses, and every landing gives a haptic tick on phones.',
+      'When you let go, it works out where the throw would coast to with the same slowdown iOS uses for scrolling, and picks the corner nearest that point, so even a short flick reaches the corner it points at. A spring takes over at the speed your finger left it, and grabbing the panel mid-flight catches it where it is. Only the panel moves: its position lives outside React and changes by transform alone, and the list inside never animates. The scan underneath is drawn in the discipline colors a BIM viewer uses, and every landing gives a haptic tick on phones.',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const experiments: Experiment[] = [
     summary:
       'Progress drawn in braille cells. Eight dots a cell, so ten cells give 80 steps, and it copies into a terminal as plain text.',
     body: [
-      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. The same cells sit in a table of locations: a plain share of area stays in the primary colour, while a verification rate turns amber under 75% and red under 50%. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
+      'A braille spinner is good for “working on it”, but it can’t say how far along you are. This meter can. An upload spins while it checks the file size, and the moment the size is known the spinner becomes a row of cells filling dot by dot: “1.2 GB of 2.8 GB · 42% complete”. The same cells sit in a table of locations: a plain share of area stays in the primary color, while a verification rate turns amber under 75% and red under 50%. Drag the slider to step through all 80 dots, or copy the meter and paste it anywhere.',
       'Each cell is a single Unicode character. Its dots fill down the left column, then the right, so a value is just a string, crisp at any size. The dots step on the same frame the value changes, with no tween. Only the spinner moves, and it stays on its first frame if you prefer reduced motion. Screen readers get a real progress bar or meter with its value in words, and the glyphs themselves are hidden from them.',
     ],
   },
@@ -181,7 +181,7 @@ export const experiments: Experiment[] = [
     body: [
       'You are looking at it. Every card on this page is a trigger: the cover flies to its twin, the card grows out of it, the content fades in late and the chrome arrives last. Closing plays it back, chrome leaving first.',
       'Once open it behaves like a pager. Swipe or use the side arrows to move between items, drag up to grow the card to full screen on phones, or pull down to dismiss it.',
-      'All behaviour lives in a pure reducer you can unit test without a DOM. The components only translate DOM events into machine events and machine states into the DOM, through WAAPI, clip-path and refs, outside React’s render cycle.',
+      'All behavior lives in a pure reducer you can unit test without a DOM. The components only translate DOM events into machine events and machine states into the DOM, through WAAPI, clip-path and refs, outside React’s render cycle.',
     ],
   },
   {
@@ -225,7 +225,7 @@ export const experiments: Experiment[] = [
     summary:
       'The Dock’s magnification, rebuilt for the web with springs and pointer tracking.',
     body: [
-      'A study of the macOS Dock: icons swell under the pointer along a smooth falloff, neighbours get nudged aside, and the shelf stretches to make room, all driven by springs.',
+      'A study of the macOS Dock: icons swell under the pointer along a smooth falloff, neighbors get nudged aside, and the shelf stretches to make room, all driven by springs.',
       'Click an icon to see the launch bounce. The magnification needs a mouse, so on touch screens the Dock stays still.',
     ],
   },
@@ -260,6 +260,9 @@ export const experiments: Experiment[] = [
     ],
   },
 ]
+
+/** What visitors see: in-progress entries stay hidden until their demo ships */
+export const liveExperiments = experiments.filter((e) => e.status === 'live')
 
 /** The open panel's background: the accent pulled toward black */
 export function experimentPanelColor(color: ExperimentColor) {

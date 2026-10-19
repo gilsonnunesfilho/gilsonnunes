@@ -15,7 +15,7 @@ export function ExperimentCover({ experiment, className, ...props }: Props) {
       aria-hidden
       className={cn(
         // Pinned: the artwork is sized in `em`, so it must not follow the body's fluid size
-        'gradient-(color:--cover) @container relative aspect-[4/5] overflow-hidden rounded-[8%/6.4%] text-[1rem] select-none',
+        'gradient-(color:--cover) @container relative aspect-4/5 overflow-hidden squircle-3xl text-[1rem] select-none',
         'shadow-[0_1px_2px_rgb(0_0_0/0.18),0_12px_28px_-10px_rgb(0_0_0/0.35)]',
         className,
       )}
@@ -44,7 +44,7 @@ function CoverArt({ slug }: { slug: string }) {
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className={cn('absolute inset-0 rounded-[14%]', glass)}
+              className={cn('absolute inset-0 squircle-[14%]', glass)}
               style={{
                 transform: `translate(${(i - 1) * 14}%, ${(1 - i) * 10}%) rotate(${(i - 1) * 8}deg)`,
                 opacity: 0.55 + i * 0.2,
@@ -58,14 +58,14 @@ function CoverArt({ slug }: { slug: string }) {
       return (
         <div
           className={cn(
-            'flex items-end gap-[3%] rounded-[18%/40%] p-[4%]',
+            'flex items-end gap-[3%] squircle-[18%]/[40%] p-[4%]',
             glass,
           )}
           style={{ width: '82%' }}>
           {sizes.map((s, i) => (
             <div
               key={i}
-              className="flex-1 rounded-[24%] bg-white/80"
+              className="squircle-[24%] flex-1 bg-white/80"
               style={{
                 aspectRatio: '1',
                 transform: `scale(${s})`,
@@ -79,32 +79,32 @@ function CoverArt({ slug }: { slug: string }) {
     case 'elastic-slider':
       return (
         <div className="flex w-[72%] items-center gap-[6%]">
-          <div className="aspect-square w-[10%] rounded-full bg-white/80" />
+          <div className="squircle-full aspect-square w-[10%] bg-white/80" />
           <div
             className={cn(
-              'h-[0.7em] flex-1 overflow-hidden rounded-full',
+              'h-[0.7em] flex-1 overflow-hidden squircle-full',
               glass,
             )}
             style={{
               transform: 'scaleX(1.12) scaleY(0.85)',
               transformOrigin: 'left',
             }}>
-            <div className="h-full w-[85%] rounded-full bg-white/85" />
+            <div className="squircle-full h-full w-[85%] bg-white/85" />
           </div>
-          <div className="aspect-square w-[10%] translate-x-[40%] scale-125 rounded-full bg-white/80" />
+          <div className="squircle-full aspect-square w-[10%] translate-x-[40%] scale-125 bg-white/80" />
         </div>
       )
     case 'ios-menu':
       return (
         <div
           className={cn(
-            'flex w-[60%] flex-col gap-[6%] rounded-[12%] p-[8%]',
+            'flex w-[60%] flex-col gap-[6%] squircle-[12%] p-[8%]',
             glass,
           )}>
           {[1, 0.7, 0.85, 0.6].map((w, i) => (
             <div
               key={i}
-              className="h-[0.6em] rounded-full bg-white/80"
+              className="squircle-full h-[0.6em] bg-white/80"
               style={{ width: `${w * 100}%` } as CSSProperties}
             />
           ))}
@@ -113,15 +113,15 @@ function CoverArt({ slug }: { slug: string }) {
     case 'fluted-glass':
       return (
         <div className="relative aspect-square w-[64%]">
-          <div className="bg-yellow absolute top-[8%] left-[6%] size-[46%] rounded-full" />
-          <div className="bg-pink absolute right-[4%] bottom-[10%] size-[40%] rounded-full" />
-          <FlutedGlass className="absolute inset-[12%] rounded-[12%] [&>div:first-child]:bg-[repeating-linear-gradient(to_right,rgb(255_255_255/0.25)_0.0625rem,transparent_0.6rem)]" />
+          <div className="bg-yellow squircle-full absolute top-[8%] left-[6%] size-[46%]" />
+          <div className="bg-pink squircle-full absolute right-[4%] bottom-[10%] size-[40%]" />
+          <FlutedGlass className="squircle-[12%] absolute inset-[12%] [&>div:first-child]:bg-[repeating-linear-gradient(to_right,rgb(255_255_255/0.25)_0.0625rem,transparent_0.6rem)]" />
         </div>
       )
     case 'auto-fix':
       return (
         <div className="relative aspect-[3/2] w-[64%]">
-          <div className="absolute inset-0 rounded-[6%] border border-dashed border-white/70" />
+          <div className="squircle-[6%] absolute inset-0 border border-dashed border-white/70" />
           <div
             className="absolute inset-0 border border-white bg-white/30"
             style={{ transform: 'translate(-8%, 22%) rotate(8deg)' }}>
@@ -167,7 +167,7 @@ function CoverArt({ slug }: { slug: string }) {
               }}>
               <div
                 className={cn(
-                  'size-full rounded-[4%]',
+                  'size-full squircle-[4%]',
                   i === 1 ? 'bg-white/85' : glass,
                 )}
                 style={{ transform: 'rotateX(58deg) rotateZ(-38deg)' }}
@@ -182,32 +182,32 @@ function CoverArt({ slug }: { slug: string }) {
       return (
         <div
           className={cn(
-            'flex w-[62%] items-center gap-[6%] rounded-[20%/50%] p-[4%]',
+            'flex w-[62%] items-center gap-[6%] squircle-[20%]/[50%] p-[4%]',
             glass,
           )}>
-          <div className="aspect-square w-[22%] rounded-[28%] bg-white/80" />
+          <div className="squircle-[28%] aspect-square w-[22%] bg-white/80" />
           <div className="flex flex-1 flex-col gap-[0.35em]">
-            <div className="h-[0.55em] w-[60%] rounded-full bg-white/80" />
-            <div className="h-[0.4em] w-[85%] rounded-full bg-white/50" />
+            <div className="squircle-full h-[0.55em] w-[60%] bg-white/80" />
+            <div className="squircle-full h-[0.4em] w-[85%] bg-white/50" />
           </div>
-          <div className="aspect-square w-[14%] rounded-full bg-white/80" />
+          <div className="squircle-full aspect-square w-[14%] bg-white/80" />
         </div>
       )
     case 'layout-components':
       return (
         <div className="grid aspect-square w-[64%] grid-cols-3 grid-rows-3 gap-[5%]">
-          <div className="col-span-2 rounded-[14%] bg-white/80" />
-          <div className={cn('row-span-2 rounded-[14%]', glass)} />
-          <div className={cn('rounded-[14%]', glass)} />
-          <div className="rounded-[14%] bg-white/55" />
-          <div className="col-span-3 rounded-[10%] bg-white/40" />
+          <div className="squircle-[14%] col-span-2 bg-white/80" />
+          <div className={cn('row-span-2 squircle-[14%]', glass)} />
+          <div className={cn('squircle-[14%]', glass)} />
+          <div className="squircle-[14%] bg-white/55" />
+          <div className="squircle-[10%] col-span-3 bg-white/40" />
         </div>
       )
     case 'braille-meter':
       return (
         <div
           className={cn(
-            'flex w-[78%] justify-between rounded-[14%/40%] px-[7%] py-[6%]',
+            'flex w-[78%] justify-between squircle-[14%]/[40%] px-[7%] py-[6%]',
             glass,
           )}>
           {[8, 8, 8, 4, 0, 0].map((dots, i) => (
@@ -219,7 +219,7 @@ function CoverArt({ slug }: { slug: string }) {
                 <div
                   key={d}
                   className={cn(
-                    'aspect-square rounded-full',
+                    'aspect-square squircle-full',
                     d < dots ? 'bg-white/90' : 'bg-white/30',
                   )}
                 />
@@ -250,12 +250,12 @@ function CoverArt({ slug }: { slug: string }) {
       ]
       return (
         <div className="relative aspect-square w-[58%]">
-          <div className="absolute bottom-0 left-0 h-[9%] w-[46%] rounded-[0.2em] bg-white/85" />
-          <div className="absolute bottom-0 left-0 h-[46%] w-[9%] rounded-[0.2em] bg-white/85" />
+          <div className="squircle-[0.2em] absolute bottom-0 left-0 h-[9%] w-[46%] bg-white/85" />
+          <div className="squircle-[0.2em] absolute bottom-0 left-0 h-[46%] w-[9%] bg-white/85" />
           {dots.map(([x, y, size, opacity], i) => (
             <div
               key={i}
-              className="absolute aspect-square -translate-x-1/2 translate-y-1/2 rounded-full bg-white"
+              className="squircle-full absolute aspect-square -translate-x-1/2 translate-y-1/2 bg-white"
               style={{
                 left: `${x}%`,
                 bottom: `${y}%`,
@@ -271,26 +271,26 @@ function CoverArt({ slug }: { slug: string }) {
       return (
         <div
           className={cn(
-            'relative aspect-[4/5] w-[60%] overflow-hidden rounded-[12%/9.6%]',
+            'relative aspect-[4/5] w-[60%] overflow-hidden squircle-[12%]/[9.6%]',
             glass,
           )}>
           {[70, 56, 64, 48].map((w, i) => (
             <div
               key={i}
               className={cn(
-                'absolute left-[12%] h-[8%] rounded-full',
+                'absolute left-[12%] h-[8%] squircle-full',
                 i === 1 ? 'bg-white/90' : 'bg-white/60',
               )}
               style={{ top: `${14 + i * 17}%`, width: `${w}%` }}
             />
           ))}
           {/* The cutout: a rounded hole in the dim, around the second row */}
-          <div className="absolute top-[26%] left-[6%] h-[20%] w-[70%] rounded-[0.9em] shadow-[0_0_0_30em_rgb(0_0_0/0.28),inset_0_0_0_1px_rgb(255_255_255/0.7)]" />
+          <div className="squircle-[0.9em] absolute top-[26%] left-[6%] h-[20%] w-[70%] shadow-[0_0_0_30em_rgb(0_0_0/0.28),inset_0_0_0_1px_rgb(255_255_255/0.7)]" />
           {/* The step card, trailing just below it */}
-          <div className="absolute top-[52%] left-[24%] flex w-[64%] flex-col gap-[0.4em] rounded-[0.7em] bg-white/95 p-[7%] shadow-[0_0.4em_1em_rgb(0_0_0/0.2)]">
-            <div className="h-[0.45em] w-[80%] rounded-full bg-(--panel) opacity-70" />
-            <div className="h-[0.45em] w-[55%] rounded-full bg-(--panel) opacity-35" />
-            <div className="mt-[0.3em] h-[0.9em] w-[38%] self-end rounded-full bg-(--panel)" />
+          <div className="squircle-[0.7em] absolute top-[52%] left-[24%] flex w-[64%] flex-col gap-[0.4em] bg-white/95 p-[7%] shadow-[0_0.4em_1em_rgb(0_0_0/0.2)]">
+            <div className="squircle-full h-[0.45em] w-[80%] bg-(--panel) opacity-70" />
+            <div className="squircle-full h-[0.45em] w-[55%] bg-(--panel) opacity-35" />
+            <div className="squircle-full mt-[0.3em] h-[0.9em] w-[38%] self-end bg-(--panel)" />
           </div>
         </div>
       )
@@ -308,7 +308,7 @@ function CoverArt({ slug }: { slug: string }) {
               }}>
               <div
                 className={cn(
-                  'absolute top-[8%] left-1/2 w-[2.4%] -translate-x-1/2 rounded-full',
+                  'absolute top-[8%] left-1/2 w-[2.4%] -translate-x-1/2 squircle-full',
                   i === 9
                     ? 'h-[26%] bg-white'
                     : i % 5 === 4
@@ -329,7 +329,7 @@ function CoverArt({ slug }: { slug: string }) {
     case 'momentum-panel':
       return (
         <div className="relative aspect-[4/3] w-[72%]">
-          <div className="absolute inset-0 rounded-[8%] border border-white/60" />
+          <div className="squircle-[8%] absolute inset-0 border border-white/60" />
           {/* The throw's path, curving up into the corner where the panel came to rest */}
           <svg
             viewBox="0 0 100 75"
@@ -346,12 +346,12 @@ function CoverArt({ slug }: { slug: string }) {
           </svg>
           <div
             className={cn(
-              'absolute top-[8%] right-[6%] flex h-[48%] w-[40%] flex-col gap-[10%] rounded-[12%] p-[6%]',
+              'absolute top-[8%] right-[6%] flex h-[48%] w-[40%] flex-col gap-[10%] squircle-[12%] p-[6%]',
               glass,
             )}>
-            <div className="h-[0.5em] w-[70%] rounded-full bg-white/85" />
-            <div className="h-[0.4em] w-[90%] rounded-full bg-white/50" />
-            <div className="h-[0.4em] w-[60%] rounded-full bg-white/50" />
+            <div className="squircle-full h-[0.5em] w-[70%] bg-white/85" />
+            <div className="squircle-full h-[0.4em] w-[90%] bg-white/50" />
+            <div className="squircle-full h-[0.4em] w-[60%] bg-white/50" />
           </div>
         </div>
       )

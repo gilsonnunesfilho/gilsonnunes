@@ -199,6 +199,49 @@
   --gradient-bottom-mix: light-dark(black 25%, black 15%);
 }
 
+/*
+ * Focus ring: one indicator for every control. Keyboard and assistive-tech focus only,
+ * so a click never leaves a ring behind. The blue clears 3:1 on both the light and dark
+ * surfaces; the gap keeps it readable on top of a blue-filled control.
+ */
+:root {
+  --focus-ring: var(--color-blue);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+@layer base {
+  :focus-visible {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  /* Inline links have no radius of their own; round the ring so it doesn't read as a box */
+  a:focus-visible {
+    border-radius: 0.25rem;
+  }
+
+  /* Visually hidden inputs hand the ring to their label: see focus-ring-within */
+  input.sr-only:focus-visible {
+    outline: none;
+  }
+
+  /* Rings are decoration; forced-colors users get the system focus color */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}
+
+/* A wrapper (usually a label around an sr-only input) wears the ring for what's inside */
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    outline: var(--focus-ring-width) solid var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}
+
 /* Typography plugin defaults to its own gray palette; point it at the iOS tokens */
 .prose {
   --tw-prose-body: var(--color-label);
@@ -239,12 +282,17 @@
  * (1 - 1/sqrt(2)) / (1 - 2^(-1/4)).
  * Each utility only reshapes the corners it sets, so rounded-xl squircle-t-2xl keeps
  * round bottom corners.
+ * Elliptical corners take the vertical radius as a modifier, squircle-[8%]/[6.4%], since
+ * a slash inside the value would turn into a division in the scaled-up calc().
  */
 @utility squircle-* {
   border-radius: --value(--radius-*, --squircle-radius-*, [*]);
+  border-radius: --value(--radius-*, --squircle-radius-*, [*]) / --modifier([*]);
 
   @supports (corner-shape: squircle) {
     border-radius: calc(--value(--radius-*, --squircle-radius-*, [*]) * 1.84);
+    border-radius: calc(--value(--radius-*, --squircle-radius-*, [*]) * 1.84) /
+      calc(--modifier([*]) * 1.84);
     corner-shape: squircle;
   }
 }
@@ -460,6 +508,56 @@
     auto-fill,
     minmax(min(calc(var(--spacing) * --value(integer)), 100%), 1fr)
   );
+}
+
+/*
+ * Gutters and bleed: a column pads itself with `gutter-*` and publishes that inset as
+ * --gutter; any descendant can `bleed` back out to the edge, so scrollers run edge to
+ * edge while their first and last items still line up with the text.
+ *
+ *   <div class="gutter-6 md:gutter-12 gutter-max-4xl">
+ *     <ul class="bleed flex overflow-x-auto">…</ul>
+ *   </div>
+ *
+ * `gutter-max-*` centers the column like `mx-auto max-w-*`, but stays full width so the
+ * bleed reaches the container edge. It measures `100cqi`, so the column should span its
+ * size container (or the viewport when there is none).
+ */
+
+/* Typed so it computes to a length where it is declared, not re-resolved in descendants */
+@property --gutter {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@utility gutter-* {
+  --gutter-base: calc(var(--spacing) * --value(integer));
+  --gutter-base: --value([length]);
+  --gutter: max(
+    var(--gutter-base),
+    (100cqi - var(--gutter-max, 100cqi)) / 2 + var(--gutter-base)
+  );
+  padding-inline: var(--gutter);
+}
+@utility gutter-max-* {
+  --gutter-max: --value(--container-*, [length]);
+}
+
+@utility bleed {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  scroll-padding-inline: var(--gutter);
+}
+@utility bleed-s {
+  margin-inline-start: calc(var(--gutter) * -1);
+  padding-inline-start: var(--gutter);
+  scroll-padding-inline-start: var(--gutter);
+}
+@utility bleed-e {
+  margin-inline-end: calc(var(--gutter) * -1);
+  padding-inline-end: var(--gutter);
+  scroll-padding-inline-end: var(--gutter);
 }
 
 /* Small / large / dynamic viewport height utilities */

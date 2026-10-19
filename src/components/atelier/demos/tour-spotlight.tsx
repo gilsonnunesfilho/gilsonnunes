@@ -316,7 +316,7 @@ export function TourSpotlight() {
       <div className="w-full" onKeyDown={onKeyDown}>
         <div
           ref={frame}
-          className="relative isolate overflow-hidden rounded-xl bg-[light-dark(var(--color-white),var(--color-gray-6))] text-left shadow-[0_0_0_1px_var(--color-separator)]">
+          className="squircle-xl relative isolate overflow-hidden bg-[light-dark(var(--color-white),var(--color-gray-6))] text-left shadow-[0_0_0_1px_var(--color-separator)]">
           <div inert={running}>
             <div className="bg-blue/10 flex items-center gap-3 px-4 py-2.5">
               <p className="text-footnote flex-1">
@@ -326,7 +326,7 @@ export function TourSpotlight() {
                 ref={startButton}
                 type="button"
                 onClick={start}
-                className="text-footnote text-blue focus-visible:ring-blue -my-1 shrink-0 rounded-md px-2 py-1 font-semibold outline-none focus-visible:ring-2">
+                className="text-footnote text-blue squircle-md -my-1 shrink-0 px-2 py-1 font-semibold">
                 {toured ? 'Replay tour' : 'Start tour'}
               </button>
             </div>
@@ -340,7 +340,7 @@ export function TourSpotlight() {
               </div>
               <span
                 data-tour-id="invite"
-                className="text-footnote bg-blue rounded-lg px-3 py-1.5 font-semibold text-white">
+                className="text-footnote bg-blue squircle-lg px-3 py-1.5 font-semibold text-white">
                 Invite
               </span>
             </div>
@@ -421,7 +421,7 @@ export function TourSpotlight() {
                 transition={FADE}
                 // Springs in JS, so the card can retarget mid-flight like the hole
                 style={{ x: cardX, y: cardY }}
-                className="focus-visible:ring-blue absolute top-0 left-0 z-20 w-60 max-w-[calc(100%-1.5rem)] rounded-2xl bg-[light-dark(var(--color-white),var(--color-gray-5))] p-4 shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-8px_rgb(0_0_0/0.35)] outline-none focus-visible:ring-2">
+                className="squircle-2xl absolute top-0 left-0 z-20 w-60 max-w-[calc(100%-1.5rem)] bg-[light-dark(var(--color-white),var(--color-gray-5))] p-4 shadow-[0_1px_2px_rgb(0_0_0/0.12),0_12px_32px_-8px_rgb(0_0_0/0.35)]">
                 <div className="flex items-center justify-between">
                   {/* Instant, like every readout */}
                   <span className="text-caption-1 text-label-secondary font-medium tabular-nums">
@@ -431,7 +431,7 @@ export function TourSpotlight() {
                     type="button"
                     onClick={end}
                     aria-label="End tour"
-                    className="text-label-secondary hover:bg-fill-tertiary focus-visible:ring-blue -m-1.5 grid size-7 place-items-center rounded-full outline-none focus-visible:ring-2">
+                    className="text-label-secondary hover:bg-fill-tertiary squircle-full -m-1.5 grid size-7 place-items-center">
                     <XIcon size={14} weight="bold" />
                   </button>
                 </div>
@@ -448,7 +448,7 @@ export function TourSpotlight() {
                     <button
                       type="button"
                       onClick={() => go(step - 1)}
-                      className="text-footnote hover:bg-fill-tertiary focus-visible:ring-blue rounded-lg px-3 py-1.5 font-semibold outline-none focus-visible:ring-2">
+                      className="text-footnote hover:bg-fill-tertiary squircle-lg px-3 py-1.5 font-semibold">
                       Back
                     </button>
                   )}
@@ -456,7 +456,7 @@ export function TourSpotlight() {
                   <button
                     type="button"
                     onClick={() => go(step + 1)}
-                    className="text-footnote bg-blue focus-visible:ring-blue rounded-lg px-3 py-1.5 font-semibold text-white outline-none focus-visible:ring-2 focus-visible:ring-offset-2">
+                    className="text-footnote bg-blue squircle-lg px-3 py-1.5 font-semibold text-white">
                     {step === STEPS.length - 1 ? 'Done' : 'Next'}
                   </button>
                 </div>
@@ -576,7 +576,7 @@ function MemberDrawer({ open }: { open: boolean }) {
 
       <section
         data-tour-id="drawer-grants"
-        className="bg-fill-quaternary mt-4 rounded-xl p-3">
+        className="bg-fill-quaternary squircle-xl mt-4 p-3">
         <h5 className="text-caption-1 text-label-secondary font-medium">
           Explicit grants
         </h5>
@@ -608,7 +608,7 @@ function RoleChip({ role, ...props }: { role: Role } & ComponentProps<'span'>) {
   return (
     <span
       className={cn(
-        'text-caption-1 inline-block rounded-full px-2 py-0.5 font-medium',
+        'text-caption-1 inline-block squircle-full px-2 py-0.5 font-medium',
         ROLE_CHIP[role],
       )}
       {...props}>
@@ -623,7 +623,7 @@ function Avatar({ name }: { name: string }) {
     .map((part) => part[0])
     .join('')
   return (
-    <span className="text-caption-2 bg-fill-secondary grid size-7 shrink-0 place-items-center rounded-full font-semibold">
+    <span className="text-caption-2 bg-fill-secondary squircle-full grid size-7 shrink-0 place-items-center font-semibold">
       {initials}
     </span>
   )

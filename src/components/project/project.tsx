@@ -41,10 +41,10 @@ export function Project() {
               <a
                 href={`/works/${client.slug}`}
                 aria-label={client.name}
-                className="relative rounded-xl select-none">
+                className="squircle-xl relative select-none">
                 <ProjectCover
                   client={client}
-                  className="border-separator absolute inset-0 rounded-xl border"
+                  className="border-separator squircle-xl absolute inset-0 border"
                 />
               </a>
             </ExpandableListTrigger>

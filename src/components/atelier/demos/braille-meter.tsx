@@ -219,7 +219,7 @@ function Upload({ onReplay }: { onReplay: () => void }) {
             haptic()
             onReplay()
           }}
-          className="text-footnote text-label-secondary hover:text-label bg-fill-tertiary focus-visible:ring-teal flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 outline-none focus-visible:ring-2">
+          className="text-footnote text-label-secondary hover:text-label bg-fill-tertiary squircle-full flex shrink-0 items-center gap-1.5 px-3 py-1">
           <ArrowCounterClockwiseIcon aria-hidden weight="bold" />
           Replay
         </button>
@@ -397,7 +397,7 @@ function Resolution() {
         <button
           type="button"
           onClick={copy}
-          className="text-footnote text-label-secondary hover:text-label bg-fill-tertiary focus-visible:ring-teal flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 outline-none focus-visible:ring-2">
+          className="text-footnote text-label-secondary hover:text-label bg-fill-tertiary squircle-full flex shrink-0 items-center gap-1.5 px-3 py-1">
           {copied ? (
             <CheckIcon aria-hidden weight="bold" />
           ) : (
@@ -422,13 +422,13 @@ function Resolution() {
           setSteps(next)
         }}
         className="relative flex h-6 w-full cursor-pointer touch-none items-center select-none">
-        <RadixSlider.Track className="bg-fill relative h-1.5 grow overflow-hidden rounded-full">
+        <RadixSlider.Track className="bg-fill squircle-full relative h-1.5 grow overflow-hidden">
           <RadixSlider.Range className="bg-label absolute h-full" />
         </RadixSlider.Track>
         <RadixSlider.Thumb
           aria-label="Dots"
           aria-valuetext={`${steps} of ${RESOLUTION_STEPS} dots`}
-          className="focus-visible:ring-teal block size-5 rounded-full bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.2)] outline-none focus-visible:ring-2"
+          className="squircle-full block size-5 bg-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.12),0_2px_6px_rgb(0_0_0/0.2)]"
         />
       </RadixSlider.Root>
       <p className="text-footnote text-label-secondary tabular-nums">

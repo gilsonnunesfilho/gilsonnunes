@@ -195,6 +195,17 @@ describe('expandableReducer', () => {
     expect(selectors.position(s, 1)).toBe('next')
     expect(selectors.position(s, 3)).toBe('after')
   })
+
+  it('brings the list copy back at once when a close has nothing to land on', () => {
+    const s = opened(0)
+    expect(selectors.leavesGap(s, 0)).toBe(true)
+    expect(selectors.leavesGap(reduce(s, { type: 'CLOSE', rect }), 0)).toBe(
+      true,
+    )
+    const dropped = reduce(s, { type: 'CLOSE', rect: null })
+    expect(selectors.isLifted(dropped, 0)).toBe(true)
+    expect(selectors.leavesGap(dropped, 0)).toBe(false)
+  })
 })
 
 describe('motion helpers', () => {

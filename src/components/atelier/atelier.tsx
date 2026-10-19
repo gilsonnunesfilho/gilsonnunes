@@ -12,10 +12,9 @@ import {
 import {
   Experiment,
   experimentPanelColor,
-  experiments,
   formatExperimentDate,
+  liveExperiments,
 } from '@/data/experiments'
-import { cn } from '@/utils/cn'
 import { CSSProperties } from 'react'
 import { AutoFix } from './demos/auto-fix'
 import { MomentumPanel } from './demos/momentum-panel'
@@ -33,30 +32,28 @@ import { ExperimentCover } from './experiment-cover'
 /** The Atelier shelf: every experiment expands into its own sheet */
 export function Atelier() {
   return (
-    <ExpandableList count={experiments.length}>
+    <ExpandableList count={liveExperiments.length}>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-        {experiments.map((experiment, i) => (
+        {liveExperiments.map((experiment, i) => (
           <li key={experiment.slug} className="@container">
             <ExpandableListTrigger index={i} asChild>
               <button
                 type="button"
                 aria-label={experiment.title}
-                className="group grid w-full gap-3 rounded-xl text-start">
+                className="group squircle-3xl grid w-full gap-3 text-start">
                 <ExpandableListShared name="cover">
                   <ExperimentCover
                     experiment={experiment}
                     className="transition-transform duration-150 ease-out group-active:scale-[0.97]"
                   />
                 </ExpandableListShared>
-                <div>
+                <div className="px-5">
                   <div className="text-subhead font-medium">
                     {experiment.title}
                   </div>
-                  <div className="text-subhead text-label-secondary">
-                    {experiment.status === 'live'
-                      ? experiment.kind
-                      : 'Coming soon'}
-                  </div>
+                  {/* <div className="text-subhead text-label-secondary">
+                    {experiment.kind}
+                  </div> */}
                 </div>
               </button>
             </ExpandableListTrigger>
@@ -64,7 +61,7 @@ export function Atelier() {
         ))}
       </ul>
 
-      <ExperimentPanels items={experiments} />
+      <ExperimentPanels items={liveExperiments} />
     </ExpandableList>
   )
 }
@@ -114,14 +111,8 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
           {experiment.summary}
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:mt-auto md:justify-start md:pt-8">
-          <span
-            className={cn(
-              'rounded-full px-4 py-1.5 text-subhead font-semibold',
-              experiment.status === 'live'
-                ? 'bg-white text-black'
-                : 'bg-white/15 text-white',
-            )}>
-            {experiment.status === 'live' ? 'Live on this page' : 'Coming soon'}
+          <span className="text-subhead rounded-full bg-white px-4 py-1.5 font-semibold text-black">
+            Live on this page
           </span>
           <span className="text-subhead text-white/60">
             {formatExperimentDate(experiment.date)}
@@ -134,7 +125,7 @@ function ExperimentHero({ experiment }: { experiment: Experiment }) {
 
 function ExperimentSheet({ experiment }: { experiment: Experiment }) {
   return (
-    <div className="mx-auto max-w-4xl px-6 pt-10 pb-32 md:px-12">
+    <div className="gutter-6 gutter-max-4xl md:gutter-12 pt-10 pb-32">
       {experiment.slug === 'auto-fix' && (
         <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl">
           <AutoFix />
@@ -206,9 +197,7 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
         </div>
         <div>
           <dt className="text-subhead text-label-secondary">Status</dt>
-          <dd className="mt-0.5 font-medium">
-            {experiment.status === 'live' ? 'Live' : 'In progress'}
-          </dd>
+          <dd className="mt-0.5 font-medium">Live</dd>
         </div>
         <div>
           <dt className="text-subhead text-label-secondary">Built with</dt>
@@ -226,15 +215,15 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
  * this sheet, and its sheets carry their own list in turn
  */
 function MoreFromAtelier({ current }: { current: Experiment }) {
-  const others = experiments.filter((e) => e.slug !== current.slug)
+  const others = liveExperiments.filter((e) => e.slug !== current.slug)
 
   return (
     <section className="mt-12">
       <h3 className="text-title-3 font-semibold">More from the Atelier</h3>
       <ExpandableList count={others.length}>
-        <ul className="-mx-6 mt-4 grid scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto px-6 pb-2 md:mx-0 md:px-0">
+        <ul className="bleed mt-4 grid snap-x snap-mandatory scrollbar-none auto-cols-34 grid-flow-col gap-4 overflow-x-auto overscroll-x-contain pb-2">
           {others.map((experiment, i) => (
-            <li key={experiment.slug} className="@container">
+            <li key={experiment.slug} className="@container snap-start">
               <ExpandableListTrigger index={i} asChild>
                 <button
                   type="button"
