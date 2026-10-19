@@ -39,7 +39,7 @@ export default function Page() {
           </p>
         </div>
       </div>
-      <div className="mx-auto mt-24 max-w-5xl px-4">
+      <div className="mx-auto mt-24 max-w-5xl px-4 pb-24 md:pb-40">
         <Atelier />
       </div>
     </>
