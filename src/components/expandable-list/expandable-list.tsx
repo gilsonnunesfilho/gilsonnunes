@@ -44,6 +44,7 @@
  * Lists nest: a Root rendered inside a Panel opens its own layer on top of the current one.
  * The layer underneath recedes (`data-stack="behind"`) and anything deeper hides
  * (`data-stack="hidden"`), so at most two cards show at once. Keys only reach the top layer.
+ * A hidden layer skips rendering altogether once two layers above it have finished opening.
  *
  * All behaviour lives in `expandableReducer`, a pure function you can unit test without a DOM.
  * The components only translate DOM events into machine events and machine states into DOM.
@@ -497,7 +498,8 @@ function lockScroll() {
  * Open layers, bottom to top. A layer counts while opening or open, so the one beneath
  * starts coming back as soon as the one above starts closing.
  */
-const layers: object[] = []
+type Layer = { settled: boolean }
+const layers: Layer[] = []
 const layerListeners = new Set<() => void>()
 
 function notifyLayers() {
@@ -512,9 +514,18 @@ function subscribeLayers(fn: () => void) {
 }
 
 /** How many open layers sit above `layer` (0 when it's on top or not open). */
-function layersAbove(layer: object) {
+function layersAbove(layer: Layer) {
   const i = layers.indexOf(layer)
   return i < 0 ? 0 : layers.length - 1 - i
+}
+
+/** Like `layersAbove`, counting only layers that have finished opening. */
+function settledLayersAbove(layer: Layer) {
+  const i = layers.indexOf(layer)
+  if (i < 0) return 0
+  let n = 0
+  for (let j = i + 1; j < layers.length; j++) if (layers[j].settled) n++
+  return n
 }
 
 type AnyProps = Record<string, any>
@@ -578,6 +589,8 @@ type Ctx = {
   depth: number
   /** How many open layers sit above this one. */
   covered: number
+  /** How many layers above this one have finished opening. */
+  buried: number
 }
 
 const ExpandableContext = React.createContext<Ctx | null>(null)
@@ -663,8 +676,6 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
   const panels = React.useRef(new Map<number, HTMLElement>()).current
   const slots = React.useRef(new Map<number, HTMLElement>()).current
   const backdrop = React.useRef<HTMLElement | null>(null)
-  const rootRef = React.useRef<HTMLDivElement | null>(null)
-  const ref = useComposedRefs(forwardedRef, rootRef)
   const base = 'expandable-' + React.useId().replace(/:/g, '')
 
   const send = React.useCallback((event: ExpandableEvent) => {
@@ -707,7 +718,7 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
   }, [state, onStateChangeRef])
 
   // Join the layer stack while opening or open, so lists opened from inside a panel stack up.
-  const layer = React.useRef({}).current
+  const layer = React.useRef<Layer>({ settled: false }).current
   const covering = state.status === 'opening' || state.status === 'open'
   useIsoLayoutEffect(() => {
     if (!covering) return
@@ -718,19 +729,28 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
       notifyLayers()
     }
   }, [covering, layer])
+  // Layers below wait for this one to finish opening before they put anything away.
+  const settled = state.status === 'open'
+  useIsoLayoutEffect(() => {
+    layer.settled = settled
+    notifyLayers()
+  }, [settled, layer])
   const covered = React.useSyncExternalStore(
     subscribeLayers,
     () => layersAbove(layer),
     () => 0,
   )
+  const buried = React.useSyncExternalStore(
+    subscribeLayers,
+    () => settledLayersAbove(layer),
+    () => 0,
+  )
 
-  // While the overlay is mounted: lock page scroll, make the list inert, listen to keys.
+  // While the overlay is mounted: lock page scroll and listen to keys. The list goes inert below.
   const mounted = selectors.isMounted(state)
   React.useEffect(() => {
     if (!mounted) return
     const unlockScroll = lockScroll()
-    const root = rootRef.current
-    if (root) root.inert = true
     const onKey = (e: KeyboardEvent) => {
       if (stateRef.current.status !== 'open' || layersAbove(layer) > 0) return
       if (e.key === 'Escape') close()
@@ -742,7 +762,6 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     window.addEventListener('keydown', onKey)
     return () => {
       unlockScroll()
-      if (root) root.inert = false
       window.removeEventListener('keydown', onKey)
     }
   }, [mounted, close, send, stateRef, layer])
@@ -778,12 +797,18 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     reduced,
     depth: parent ? parent.depth + 1 : 0,
     covered,
+    buried,
   }
 
   const Comp: any = asChild ? Slot : 'div'
   return (
     <ExpandableContext.Provider value={ctx}>
-      <Comp ref={ref} data-status={state.status} {...props}>
+      <Comp
+        ref={forwardedRef}
+        data-status={state.status}
+        // Set while rendering, not in an effect, so it lands in the same style pass as the overlay.
+        inert={mounted || undefined}
+        {...props}>
         {children}
       </Comp>
     </ExpandableContext.Provider>
@@ -1587,11 +1612,8 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
         vp.scrollTo({ left, behavior: reduced ? 'auto' : 'smooth' })
     }, [state.status, state.activeIndex, slots, reduced])
 
-    // A layer with another one on top keeps its state but takes no focus or input.
+    // A layer with another one on top keeps its state but takes no focus or input (inert, below).
     const covered = ctx.covered
-    React.useEffect(() => {
-      if (vpRef.current) vpRef.current.inert = covered > 0
-    }, [covered])
 
     // Focus the close button (or the first [data-autofocus]) once open.
     React.useEffect(() => {
@@ -1907,6 +1929,7 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
           }
           data-sheet={state.status === 'open' ? state.sheet : undefined}
           data-dragging={dragging ?? undefined}
+          inert={covered > 0 || undefined}
           onClick={(e: React.MouseEvent<HTMLDivElement>) => {
             onClick?.(e)
             // A tap on the empty area around the cards closes, like tapping outside a sheet.
@@ -1932,6 +1955,9 @@ const Viewport = React.forwardRef<HTMLDivElement, ViewportProps>(
             transformOrigin: `50% ${CARD_TOP}`,
             transform: covered > 0 && !reduced ? RECEDED : undefined,
             opacity: covered > 1 ? 0 : undefined,
+            // Two finished layers above: this one has faded out, so the browser skips rendering
+            // it. Its DOM and scroll positions stay; nested layers are portals, so they're unaffected.
+            contentVisibility: ctx.buried > 1 ? 'hidden' : undefined,
             transition: `transform ${covered > 0 ? duration.open : duration.close}ms ${EASE_CARD}, opacity ${reduced ? 200 : covered > 0 ? duration.open : duration.close}ms ${EASE_OUT}`,
             ...style,
           }}
@@ -1976,10 +2002,8 @@ const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel(
   const ctx = useCtx('Panel')
   const { panels, slots, state, send } = ctx
   const { grow } = React.useContext(ViewportContext)
-  const cardRef = React.useRef<HTMLDivElement | null>(null)
   const registerCard = React.useCallback(
     (el: HTMLDivElement | null) => {
-      cardRef.current = el
       if (el) panels.set(index, el)
       else panels.delete(index)
     },
@@ -2009,11 +2033,6 @@ const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel(
         })
       : null
   const item = React.useMemo(() => ({ index, kind: 'panel' as const }), [index])
-
-  // Peeking neighbours are visible but not focusable.
-  React.useEffect(() => {
-    if (cardRef.current) cardRef.current.inert = !active
-  }, [active])
 
   const Comp: any = asChild ? Slot : 'div'
   return (
@@ -2052,6 +2071,8 @@ const Panel = React.forwardRef<HTMLDivElement, PanelProps>(function Panel(
           data-position={selectors.position(state, index)}
           data-status={state.status}
           data-sheet={sheet}
+          // Peeking neighbours are visible but not focusable.
+          inert={!active || undefined}
           tabIndex={-1}
           onClickCapture={(e: React.MouseEvent<HTMLDivElement>) => {
             onClickCapture?.(e)
