@@ -27,7 +27,8 @@ export function ExperimentCover({ experiment, className, ...props }: Props) {
       }
       {...props}>
       <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_20%_0%,rgb(255_255_255/0.35),transparent_60%)]" />
-      <div className="absolute inset-0 grid place-items-center">
+      {/* Hook for the home entrance, which settles the art a beat after the card */}
+      <div data-cover-art className="absolute inset-0 grid place-items-center">
         <CoverArt slug={experiment.slug} />
       </div>
     </div>

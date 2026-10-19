@@ -598,6 +598,71 @@
   max-height: 100dvh;
 }
 
+/*
+ * Home entrance: plays once per load. CSS keyframes so it starts on first paint and
+ * stays smooth while the page hydrates. Each element sets --enter-delay; `backwards`
+ * holds the start pose through the delay, then hands the element back to its own
+ * styles, so press transforms and shared-element flights are untouched once it lands.
+ * The curve is the strong ease-out the expandable list uses (EASE_OUT).
+ * Reduced motion keeps the sequence as a plain fade: no blur, no travel, no tilt.
+ */
+@keyframes enter-text {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(0.4em);
+  }
+}
+@keyframes enter-card {
+  from {
+    opacity: 0;
+    transform: perspective(60em) translateY(2.5rem) rotateX(20deg) scale(0.94);
+  }
+}
+@keyframes enter-art {
+  from {
+    opacity: 0;
+    transform: translateY(8%) scale(0.92);
+  }
+}
+@keyframes enter-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Words and paragraphs blur up into focus */
+@utility enter-text {
+  animation: enter-text 800ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: var(--enter-delay, 0ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: enter-fade;
+    animation-duration: 400ms;
+  }
+}
+
+/* A card stands up off the table, then its artwork settles inside it */
+@utility enter-card {
+  transform-origin: 50% 100%;
+  animation: enter-card 1000ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  animation-delay: var(--enter-delay, 0ms);
+
+  & [data-cover-art] {
+    animation: enter-art 800ms cubic-bezier(0.23, 1, 0.32, 1) backwards;
+    animation-delay: calc(var(--enter-delay, 0ms) + 120ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: enter-fade;
+    animation-duration: 400ms;
+
+    & [data-cover-art] {
+      animation: none;
+    }
+  }
+}
+
 a,
 button,
 input,

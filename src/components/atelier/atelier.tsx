@@ -36,7 +36,15 @@ export function Atelier() {
     <ExpandableList count={liveExperiments.length}>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
         {liveExperiments.map((experiment, i) => (
-          <li key={experiment.slug} className="@container">
+          <li
+            key={experiment.slug}
+            className="enter-card @container"
+            // Picks up after the intro text; capped so cards further down never wait long
+            style={
+              {
+                '--enter-delay': `${400 + Math.min(i, 7) * 60}ms`,
+              } as CSSProperties
+            }>
             <ExpandableListTrigger index={i} asChild>
               <button
                 type="button"
