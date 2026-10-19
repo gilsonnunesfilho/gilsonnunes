@@ -26,6 +26,7 @@ import { FlutedGlassDemo } from './demos/fluted-glass'
 import { ElasticSlider } from './demos/elastic-slider'
 import { LevelStack } from './demos/level-stack'
 import { MacosDock } from './demos/macos-dock'
+import { BookShelf } from './demos/book-shelf'
 import { QuickAccess } from '@/components/quick-access'
 import { ExperimentCover } from './experiment-cover'
 
@@ -129,6 +130,11 @@ function ExperimentSheet({ experiment }: { experiment: Experiment }) {
       {experiment.slug === 'auto-fix' && (
         <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl">
           <AutoFix />
+        </div>
+      )}
+      {experiment.slug === 'expandable-list' && (
+        <div className="bg-background-tertiary mb-10 overflow-hidden rounded-2xl py-6 md:py-8">
+          <BookShelf />
         </div>
       )}
       {experiment.slug === 'macos-dock' && (

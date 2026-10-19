@@ -134,7 +134,8 @@ export const experiments: Experiment[] = [
     summary:
       'A headless "tap to expand into a pager" primitive inspired by the Apple Books store sheet.',
     body: [
-      'You are looking at it. Every card on this page is a trigger: the cover flies to its twin, the card grows out of it, the content fades in late and the chrome arrives last. Closing plays it back, chrome leaving first.',
+      'Open a book above. Its cover flies to its twin, the card grows out of it, the content fades in late and the chrome arrives last. Closing plays it back, chrome leaving first. The book’s sheet has nowhere else to go, so close it to get back here.',
+      'Lists nest: this sheet opened from the Atelier shelf, and the books open on top of it. Every card on this page works the same way.',
       'Once open it behaves like a pager. Swipe or use the side arrows to move between items, drag up to grow the card to full screen on phones, or pull down to dismiss it.',
       'All behavior lives in a pure reducer you can unit test without a DOM. The components only translate DOM events into machine events and machine states into the DOM, through WAAPI, clip-path and refs, outside React’s render cycle.',
     ],
