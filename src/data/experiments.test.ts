@@ -8,9 +8,9 @@ describe('liveExperiments', () => {
     )
   })
 
-  test('hides the in-progress placeholders', () => {
+  test('hides ESC 25 Years and Fluted Glass for now', () => {
     const slugs = liveExperiments.map((e) => e.slug)
-    expect(slugs).not.toContain('ios-menu')
-    expect(slugs).not.toContain('layout-components')
+    expect(slugs).not.toContain('esc-25-years')
+    expect(slugs).not.toContain('fluted-glass')
   })
 })

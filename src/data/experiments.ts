@@ -14,7 +14,7 @@ export type ExperimentColor =
   | 'brown'
   | 'gray'
 
-export type ExperimentStatus = 'live' | 'in-progress'
+export type ExperimentStatus = 'live' | 'hidden'
 
 export type Experiment = {
   slug: string
@@ -31,7 +31,7 @@ export type Experiment = {
   body: string[]
 }
 
-/** Newest first. Placeholders stay `in-progress` until their demo ships */
+/** In priority order. `hidden` entries are kept but not shown on the shelf */
 export const experiments: Experiment[] = [
   {
     slug: 'momentum-panel',
@@ -64,21 +64,6 @@ export const experiments: Experiment[] = [
     ],
   },
   {
-    slug: 'tour-spotlight',
-    title: 'Tour Spotlight',
-    kind: 'Component · Motion',
-    status: 'live',
-    date: '2026-10',
-    tags: ['Spotlight', 'Springs', 'Masks', 'Onboarding'],
-    color: 'blue',
-    summary:
-      'A guided tour where one spotlight travels from step to step, so your eye goes with it instead of finding it again.',
-    body: [
-      'A small Members app with a tour over it. Press Start tour and the dim closes in around the first row, then moves to a role chip, into a member drawer that slides open on the way, and up to the Invite button. The hole changes position, size and corner roundness as it goes, and the step card follows a beat behind, landing on whichever side has room. Hammer Next and it bends toward the new target instead of starting over.',
-      'The cutout is a rect in an SVG mask, driven by springs that keep their speed when you retarget them. Each target is measured live, relative to the app, and again whenever something resizes or scrolls. The radius comes from the target’s own corners plus the padding, so a pill stays a pill. The arrow keys, Enter and Escape act straight away, focus moves to the step card, and screen readers hear “Step 2 of 4”. With reduced motion on, the hole crossfades between steps instead of sliding.',
-    ],
-  },
-  {
     slug: 'scan-to-plan',
     title: 'Scan to Plan',
     kind: 'Motion · Data',
@@ -91,6 +76,36 @@ export const experiments: Experiment[] = [
     body: [
       'While a floor plan is being drawn you usually wait behind a loader and a percentage. This shows the part worth watching instead. A few thousand scan points start as one noisy cloud, split into two levels, settle onto the walls, ducts and pipes, and take their model colors before the plan draws in over them. Press Run to watch it through, or drag the scrubber, hover the stages, or slide a finger across them to stop at any moment.',
       'The stages follow a real delivery timeline, from Scan checked to Floor plan drawn, and only the stage that is working shows a braille loader. The points are drawn on a canvas. Each one has its start, its level and its spot on a wall worked out ahead from a seeded random sequence, so every visit scatters the same scan, and each waits a moment before it moves, so the walls fill in rather than land all at once. The plan lines are SVG on top. Labels and figures change instantly; only the scan moves, and with reduced motion it crossfades between stages instead.',
+    ],
+  },
+  {
+    slug: 'level-stack',
+    title: 'Level Stack',
+    kind: 'Component · 3D',
+    status: 'live',
+    date: '2026-10',
+    tags: ['CSS 3D', 'Motion', 'Springs', 'Radio group'],
+    color: 'teal',
+    summary:
+      'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
+    body: [
+      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath. On a touchscreen, press and slide across the floors or the list to scrub through them like a hover; let go to pick one.',
+      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Only the building moves: the list and the figures switch instantly, because you flick through them too often to wait on a transition. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
+    ],
+  },
+  {
+    slug: 'tour-spotlight',
+    title: 'Tour Spotlight',
+    kind: 'Component · Motion',
+    status: 'live',
+    date: '2026-10',
+    tags: ['Spotlight', 'Springs', 'Masks', 'Onboarding'],
+    color: 'blue',
+    summary:
+      'A guided tour where one spotlight travels from step to step, so your eye goes with it instead of finding it again.',
+    body: [
+      'A small Members app with a tour over it. Press Start tour and the dim closes in around the first row, then moves to a role chip, into a member drawer that slides open on the way, and up to the Invite button. The hole changes position, size and corner roundness as it goes, and the step card follows a beat behind, landing on whichever side has room. Hammer Next and it bends toward the new target instead of starting over.',
+      'The cutout is a rect in an SVG mask, driven by springs that keep their speed when you retarget them. Each target is measured live, relative to the app, and again whenever something resizes or scrolls. The radius comes from the target’s own corners plus the padding, so a pill stays a pill. The arrow keys, Enter and Escape act straight away, focus moves to the step card, and screen readers hear “Step 2 of 4”. With reduced motion on, the hole crossfades between steps instead of sliding.',
     ],
   },
   {
@@ -109,18 +124,19 @@ export const experiments: Experiment[] = [
     ],
   },
   {
-    slug: 'level-stack',
-    title: 'Level Stack',
-    kind: 'Component · 3D',
+    slug: 'expandable-list',
+    title: 'Expandable List',
+    kind: 'Component · Motion',
     status: 'live',
     date: '2026-10',
-    tags: ['CSS 3D', 'Motion', 'Springs', 'Radio group'],
-    color: 'teal',
+    tags: ['React', 'WAAPI', 'Gestures', 'State machine'],
+    color: 'red',
     summary:
-      'A building taken apart floor by floor. Pick a level and the ones above lift off to show its plan.',
+      'A headless "tap to expand into a pager" primitive inspired by the Apple Books store sheet.',
     body: [
-      'Floor plans usually sit behind a row of tabs, so you lose track of where a level is in the building. Here the levels stay stacked in an isometric view. Hover the stack and it spreads apart; point at a floor, or pick one from the list, and every floor above it rises and turns to glass so you can read the plan underneath. On a touchscreen, press and slide across the floors or the list to scrub through them like a hover; let go to pick one.',
-      'The focused floor draws its walls in full and lights up its ducts and pipes, the way a BIM viewer colors building systems. Only the building moves: the list and the figures switch instantly, because you flick through them too often to wait on a transition. It is all CSS 3D transforms with springs on depth only. The list is a native radio group, so the arrow keys move between floors and screen readers announce each one.',
+      'You are looking at it. Every card on this page is a trigger: the cover flies to its twin, the card grows out of it, the content fades in late and the chrome arrives last. Closing plays it back, chrome leaving first.',
+      'Once open it behaves like a pager. Swipe or use the side arrows to move between items, drag up to grow the card to full screen on phones, or pull down to dismiss it.',
+      'All behavior lives in a pure reducer you can unit test without a DOM. The components only translate DOM events into machine events and machine states into the DOM, through WAAPI, clip-path and refs, outside React’s render cycle.',
     ],
   },
   {
@@ -154,37 +170,6 @@ export const experiments: Experiment[] = [
     ],
   },
   {
-    slug: 'fluted-glass',
-    title: 'Fluted Glass',
-    kind: 'Material · CSS',
-    status: 'live',
-    date: '2026-10',
-    tags: ['backdrop-filter', 'Gradients', 'CSS'],
-    color: 'purple',
-    summary:
-      'Reeded glass in pure CSS: blur, saturation and repeating highlights that bend whatever sits behind them.',
-    body: [
-      'A pane of fluted glass held still while different backgrounds slide behind it: soft gradients, hard stripes, dots and blobs. Each one shows a different side of how the glass picks up and spreads color.',
-      'It is only a few layers: a backdrop blur with boosted saturation, a repeating linear gradient for the reeds, and a light wash on top. No images, no canvas.',
-    ],
-  },
-  {
-    slug: 'expandable-list',
-    title: 'Expandable List',
-    kind: 'Component · Motion',
-    status: 'live',
-    date: '2026-10',
-    tags: ['React', 'WAAPI', 'Gestures', 'State machine'],
-    color: 'red',
-    summary:
-      'A headless "tap to expand into a pager" primitive inspired by the Apple Books store sheet.',
-    body: [
-      'You are looking at it. Every card on this page is a trigger: the cover flies to its twin, the card grows out of it, the content fades in late and the chrome arrives last. Closing plays it back, chrome leaving first.',
-      'Once open it behaves like a pager. Swipe or use the side arrows to move between items, drag up to grow the card to full screen on phones, or pull down to dismiss it.',
-      'All behavior lives in a pure reducer you can unit test without a DOM. The components only translate DOM events into machine events and machine states into the DOM, through WAAPI, clip-path and refs, outside React’s render cycle.',
-    ],
-  },
-  {
     slug: 'quick-access',
     title: 'Quick Access',
     kind: 'Navigation · Motion',
@@ -197,21 +182,6 @@ export const experiments: Experiment[] = [
     body: [
       'The navigation of this site lives in a single pill. Open it and the panel grows to fit its content while the links pop in one after another.',
       'Built on Radix Navigation Menu for keyboard and screen-reader support, with Motion handling the size and stagger. Each link underlines its shortcut letter on larger screens.',
-    ],
-  },
-  {
-    slug: 'esc-25-years',
-    title: 'ESC 25 Years',
-    kind: 'Motion · Identity',
-    status: 'live',
-    date: '2026-10',
-    tags: ['SVG', 'Motion', 'Path drawing', 'Masks'],
-    color: 'indigo',
-    summary:
-      'An animated reveal for ESC’s 25th anniversary mark, drawn stroke by stroke in SVG.',
-    body: [
-      'ESC is an engineering firm serving the Brazilian electrical sector, and this is the mark made for its 25th anniversary.',
-      'The letters trace their outlines before filling in, the rays light up one after another through an SVG mask and keep breathing, and the tagline and years arrive once the name has landed. It replays whenever it scrolls back into view.',
     ],
   },
   {
@@ -230,38 +200,38 @@ export const experiments: Experiment[] = [
     ],
   },
   {
-    slug: 'ios-menu',
-    title: 'iOS Menu',
-    kind: 'Component · Gestures',
-    status: 'in-progress',
-    date: '2026-11',
-    tags: ['Context menu', 'Long press', 'Blur'],
-    color: 'pink',
+    slug: 'esc-25-years',
+    title: 'ESC 25 Years',
+    kind: 'Motion · Identity',
+    status: 'hidden',
+    date: '2026-10',
+    tags: ['SVG', 'Motion', 'Path drawing', 'Masks'],
+    color: 'indigo',
     summary:
-      'The iOS context menu: long press, lift, and a menu that grows out of your finger.',
+      'An animated reveal for ESC’s 25th anniversary mark, drawn stroke by stroke in SVG.',
     body: [
-      'Recreating the iOS context menu: the press that lifts the element, the backdrop that recedes, and a menu that scales out from its anchor and tracks your finger to choose.',
-      'This one is still on the workbench. Check back soon.',
+      'ESC is an engineering firm serving the Brazilian electrical sector, and this is the mark made for its 25th anniversary.',
+      'The letters trace their outlines before filling in, the rays light up one after another through an SVG mask and keep breathing, and the tagline and years arrive once the name has landed. It replays whenever it scrolls back into view.',
     ],
   },
   {
-    slug: 'layout-components',
-    title: 'Layout Components',
-    kind: 'Design system · Layout',
-    status: 'in-progress',
-    date: '2027-01',
-    tags: ['CSS Grid', 'Container queries', 'Tokens'],
-    color: 'green',
+    slug: 'fluted-glass',
+    title: 'Fluted Glass',
+    kind: 'Material · CSS',
+    status: 'hidden',
+    date: '2026-10',
+    tags: ['backdrop-filter', 'Gradients', 'CSS'],
+    color: 'purple',
     summary:
-      'Stack, Cluster, Grid and friends: the layout primitives a design system is built on.',
+      'Reeded glass in pure CSS: blur, saturation and repeating highlights that bend whatever sits behind them.',
     body: [
-      'A small set of layout primitives — Stack, Cluster, Sidebar, Grid, Cover — that hold up when content is long, translated or resized, built on CSS Grid and container queries.',
-      'This one is still on the workbench. Check back soon.',
+      'A pane of fluted glass held still while different backgrounds slide behind it: soft gradients, hard stripes, dots and blobs. Each one shows a different side of how the glass picks up and spreads color.',
+      'It is only a few layers: a backdrop blur with boosted saturation, a repeating linear gradient for the reeds, and a light wash on top. No images, no canvas.',
     ],
   },
 ]
 
-/** What visitors see: in-progress entries stay hidden until their demo ships */
+/** What visitors see: hidden entries stay off the shelf */
 export const liveExperiments = experiments.filter((e) => e.status === 'live')
 
 /** The open panel's background: the accent pulled toward black */

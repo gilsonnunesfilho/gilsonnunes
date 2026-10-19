@@ -33,7 +33,7 @@ import { ExperimentCover } from './experiment-cover'
 export function Atelier() {
   return (
     <ExpandableList count={liveExperiments.length}>
-      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+      <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
         {liveExperiments.map((experiment, i) => (
           <li key={experiment.slug} className="@container">
             <ExpandableListTrigger index={i} asChild>
