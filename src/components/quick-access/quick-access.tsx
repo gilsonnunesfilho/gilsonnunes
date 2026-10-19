@@ -1,8 +1,13 @@
 'use client'
 
 import {
+  CalendarBlankIcon,
   CaretCircleDownIcon,
   EnvelopeIcon,
+  FolderIcon,
+  GearIcon,
+  ImageIcon,
+  NoteIcon,
   StarFourIcon,
 } from '@/components/icon'
 import {
@@ -15,13 +20,16 @@ import {
 } from '@/components/navigation-menu'
 import { AnimatePresence, motion } from 'motion/react'
 import Image from 'next/image'
-import Link from 'next/link'
-import { useRouter } from 'next/navigation'
 import { Suspense, useEffect, useRef, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
-const quickAccessLinks = [
-  { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
+const quickAccessActions = [
+  { id: 'mail', label: 'Mail', icon: EnvelopeIcon, shortcut: 'M' },
+  { id: 'calendar', label: 'Calendar', icon: CalendarBlankIcon, shortcut: 'C' },
+  { id: 'notes', label: 'Notes', icon: NoteIcon, shortcut: 'N' },
+  { id: 'photos', label: 'Photos', icon: ImageIcon, shortcut: 'P' },
+  { id: 'files', label: 'Files', icon: FolderIcon, shortcut: 'F' },
+  { id: 'settings', label: 'Settings', icon: GearIcon, shortcut: 'S' },
 ]
 
 function isEditable(target: EventTarget | null) {
@@ -57,9 +65,8 @@ export function QuickAccess() {
   const isOpen = currentOpen === 'quickAccess'
   const navRef = useRef<HTMLElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const router = useRouter()
 
-  // `/` toggles the menu; while it's open, the underlined letter follows a link
+  // `/` toggles the menu; while it's open, the underlined letter follows an action
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.repeat) return
@@ -79,18 +86,17 @@ export function QuickAccess() {
       }
 
       if (!isOpen) return
-      const link = quickAccessLinks.find(
+      const action = quickAccessActions.find(
         ({ shortcut }) => shortcut.toLowerCase() === event.key.toLowerCase(),
       )
-      if (!link) return
+      if (!action) return
       event.preventDefault()
       setCurrentOpen('')
-      router.push(link.href)
     }
 
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [isOpen, router])
+  }, [isOpen])
 
   function renderLabelWithShortcut(label: string, shortcut: string) {
     const index = label.indexOf(shortcut)
@@ -169,10 +175,10 @@ export function QuickAccess() {
                     animate="visible"
                     exit="hidden">
                     <ul className="grid w-[min(100vw-2.5rem,25.5rem)] grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-2 p-4">
-                      {quickAccessLinks.map(
-                        ({ label, href, shortcut, icon: Icon }) => (
+                      {quickAccessActions.map(
+                        ({ id, label, shortcut, icon: Icon }) => (
                           <motion.li
-                            key={href}
+                            key={id}
                             className="grid"
                             variants={{
                               hidden: {
@@ -187,8 +193,9 @@ export function QuickAccess() {
                               },
                             }}>
                             <NavigationMenuLink asChild>
-                              <Link
-                                href={href}
+                              <button
+                                type="button"
+                                onClick={() => setCurrentOpen('')}
                                 aria-keyshortcuts={shortcut.toUpperCase()}
                                 className="text-caption-1 hover:bg-background/10 squircle-2xl grid justify-items-center gap-1 px-3 py-2 whitespace-nowrap">
                                 <Icon className="text-title-1" />
@@ -198,7 +205,7 @@ export function QuickAccess() {
                                   aria-label={label}>
                                   {renderLabelWithShortcut(label, shortcut)}
                                 </div>
-                              </Link>
+                              </button>
                             </NavigationMenuLink>
                           </motion.li>
                         ),
