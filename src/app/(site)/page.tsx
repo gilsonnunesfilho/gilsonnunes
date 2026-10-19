@@ -1,34 +1,6 @@
-import { ArrowUpRightIcon } from '@/components/icon'
+import { ExternalLink, textLinkClassName } from '@/components/ui/external-link'
 import { InlineTooltip } from '@/components/ui/inline-tooltip'
 import Link from 'next/link'
-
-const linkClassName =
-  'text-label decoration-separator underline underline-offset-4 transition-colors hover:decoration-current'
-
-function ExternalLink({
-  href,
-  children,
-}: {
-  href: string
-  children: React.ReactNode
-}) {
-  const isMail = href.startsWith('mailto:')
-
-  return (
-    <a
-      href={href}
-      className={linkClassName}
-      {...(!isMail && { target: '_blank', rel: 'noopener noreferrer' })}>
-      {children}
-      <ArrowUpRightIcon
-        aria-hidden
-        weight="bold"
-        className="ml-0.5 inline align-baseline text-[length:1cap]"
-      />
-      {!isMail && <span className="sr-only"> (opens in a new tab)</span>}
-    </a>
-  )
-}
 
 export default function Page() {
   return (
@@ -50,7 +22,7 @@ export default function Page() {
         </p>
         <p>
           My current work and experiments live in the{' '}
-          <Link href="/atelier" className={linkClassName}>
+          <Link href="/atelier" className={textLinkClassName}>
             Atelier
           </Link>
           .

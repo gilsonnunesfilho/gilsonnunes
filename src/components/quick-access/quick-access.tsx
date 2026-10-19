@@ -3,11 +3,7 @@
 import {
   CaretCircleDownIcon,
   EnvelopeIcon,
-  CursorClickIcon,
-  ShapesIcon,
-  FileTextIcon,
   FlaskIcon,
-  UsersIcon,
   StarFourIcon,
 } from '@/components/icon'
 import {
@@ -27,16 +23,6 @@ import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
   { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 'A' },
-  { href: '/works', label: 'Works', icon: CursorClickIcon, shortcut: 'W' },
-  { href: '/writing', label: 'Writing', icon: FileTextIcon, shortcut: 'r' },
-  { href: '/consulting', label: 'Consulting', icon: UsersIcon, shortcut: 'o' },
-  { href: '/goodies', label: 'Goodies', icon: ShapesIcon, shortcut: 'G' },
-  // {
-  //   href: '/about',
-  //   label: 'About',
-  //   icon: IdentificationCardIcon,
-  //   shortcut: 'A',
-  // },
   { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
 ]
 

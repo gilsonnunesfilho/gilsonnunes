@@ -3,6 +3,8 @@ import { clients, clientSchema } from '@/data/clients'
 import { Metadata, Viewport } from 'next'
 import { notFound } from 'next/navigation'
 
+// Hidden until the case studies are written: the `_` prefix opts this folder
+// out of routing, so /works/[slug] 404s. Rename it to `works` to bring it back
 type Props = {
   params: Promise<{ slug: string }>
 }
