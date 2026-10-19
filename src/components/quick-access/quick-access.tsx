@@ -3,7 +3,6 @@
 import {
   CaretCircleDownIcon,
   EnvelopeIcon,
-  FlaskIcon,
   StarFourIcon,
 } from '@/components/icon'
 import {
@@ -22,7 +21,6 @@ import { Suspense, useEffect, useRef, useState } from 'react'
 import AVATAR from './avatar.jpg'
 
 const quickAccessLinks = [
-  { href: '/atelier', label: 'Atelier', icon: FlaskIcon, shortcut: 'A' },
   { href: '/contact', label: 'Contact', icon: EnvelopeIcon, shortcut: 'C' },
 ]
 
