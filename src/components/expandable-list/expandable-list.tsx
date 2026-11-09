@@ -52,6 +52,12 @@
 import * as React from 'react'
 import { createPortal } from 'react-dom'
 
+/** Default durations in ms; Root's duration prop can override them. */
+const DEFAULT_OPEN_DURATION_MS = 380
+const DEFAULT_CLOSE_DURATION_MS = 400
+/** Opening easing for shared elements; the card and closing keep their own curves. */
+const EASE_SHARED = 'cubic-bezier(0.36, 1.16, 0.37, 1.05)'
+
 /* ────────────────────────────── State machine (pure) ────────────────────────────── */
 
 export type Rect = { x: number; y: number; width: number; height: number }
@@ -793,7 +799,10 @@ const Root = React.forwardRef<HTMLDivElement, RootProps>(function Root(
     slots,
     backdrop,
     ids: { base, panel: (i) => `${base}-panel-${i}` },
-    duration: { open: duration?.open ?? 500, close: duration?.close ?? 400 },
+    duration: {
+      open: duration?.open ?? DEFAULT_OPEN_DURATION_MS,
+      close: duration?.close ?? DEFAULT_CLOSE_DURATION_MS,
+    },
     reduced,
     depth: parent ? parent.depth + 1 : 0,
     covered,
@@ -987,9 +996,8 @@ const Backdrop = React.forwardRef<
 
 /* ────────────────────────────── Viewport (the pager) ────────────────────────────── */
 
-/** iOS-like ease for the card; a slightly softer one for the flying cover. */
+/** iOS-like ease for the card. */
 const EASE_CARD = 'cubic-bezier(0.32, 0.72, 0, 1)'
-const EASE_SHARED = 'cubic-bezier(0.25, 0.8, 0.25, 1)'
 /** Closing starts gently so the content has faded before the card visibly shrinks. */
 const EASE_CLOSE = 'cubic-bezier(0.4, 0, 0.15, 1)'
 const EASE_OUT = 'cubic-bezier(0.23, 1, 0.32, 1)'
